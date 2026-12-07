@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Самозанятость: телефон, график дохода и налог 6 процентов">
+
+<defs>
+  <linearGradient id="bgsmz" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#171717"/><stop offset=".55" stop-color="#0e0e0e"/><stop offset="1" stop-color="#080808"/>
+  </linearGradient>
+  <radialGradient id="glowsmz" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#3a3a3a" stop-opacity=".55"/><stop offset="1" stop-color="#3a3a3a" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="gridsmz" width="80" height="80" patternUnits="userSpaceOnUse">
+    <path d="M80 0H0V80" fill="none" stroke="#1c1c1c" stroke-width="1"/>
+  </pattern>
+  <filter id="grainsmz">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".09"/></feComponentTransfer>
+  </filter>
+  <filter id="blursmz"><feGaussianBlur stdDeviation="26"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#bgsmz)"/>
+<rect width="1600" height="900" fill="url(#gridsmz)" opacity=".7"/>
+
+<circle cx="1180" cy="470" r="400" fill="url(#glowsmz)"/>
+<g transform="translate(1010 150)">
+  <rect x="-170" y="0" width="340" height="620" rx="46" fill="#111" stroke="#e8e5de" stroke-width="2"/>
+  <rect x="-140" y="50" width="280" height="500" rx="6" fill="#0b0b0b" stroke="#2a2a2a"/>
+  <line x1="-60" y1="22" x2="60" y2="22" stroke="#8b8880" stroke-width="3"/>
+  <g stroke="#2a2a2a" stroke-width="1">
+    <line x1="-120" y1="150" x2="120" y2="150"/><line x1="-120" y1="230" x2="120" y2="230"/>
+    <line x1="-120" y1="310" x2="120" y2="310"/><line x1="-120" y1="390" x2="120" y2="390"/>
+  </g>
+  <path d="M-120 470 L-40 420 L30 440 L120 330" fill="none" stroke="#c9ff4d" stroke-width="4"/>
+  <circle cx="120" cy="330" r="9" fill="#c9ff4d"/>
+  <rect x="-120" y="500" width="120" height="12" fill="#8b8880" opacity=".5"/>
+</g>
+<g transform="translate(260 330)">
+  <rect x="0" y="270" width="520" height="24" fill="#1b1b1b" stroke="#2a2a2a"/>
+  <rect x="40" y="0" width="250" height="270" fill="#141414" stroke="#e8e5de" stroke-width="2"/>
+  <rect x="70" y="40" width="120" height="10" fill="#c9ff4d" opacity=".8"/>
+  <g fill="#8b8880" opacity=".5">
+    <rect x="70" y="80" width="190" height="8"/><rect x="70" y="104" width="150" height="8"/>
+    <rect x="70" y="128" width="180" height="8"/><rect x="70" y="152" width="130" height="8"/>
+  </g>
+  <circle cx="420" cy="210" r="42" fill="none" stroke="#c9ff4d" stroke-width="2"/>
+  <text x="420" y="220" text-anchor="middle" font-family="monospace" font-size="24" fill="#c9ff4d">6%</text>
+</g>
+<text x="120" y="170" font-family="monospace" font-size="20" letter-spacing="5" fill="#8b8880">САМОЗАНЯТОСТЬ / СВОЁ ДЕЛО</text>
+
+<rect width="1600" height="900" filter="url(#grainsmz)" opacity=".55"/>
+</svg>

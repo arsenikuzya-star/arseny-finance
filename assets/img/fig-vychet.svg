@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="Лимиты основных налоговых вычетов">
+<defs>
+<linearGradient id="bfi4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161616"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
+<pattern id="gfi4" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#1c1c1c"/></pattern>
+<filter id="nfi4"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer></filter>
+</defs><rect width="1200" height="640" fill="url(#bfi4)"/><rect width="1200" height="640" fill="url(#gfi4)" opacity=".7"/>
+<text x="110" y="100" font-family="monospace" font-size="20" fill="#8b8880">ЛИМИТЫ ВЫЧЕТОВ</text>
+<g font-family="monospace" font-size="18" fill="#e8e5de">
+  <text x="110" y="190">Имущественный</text><text x="1090" y="190" text-anchor="end" fill="#c9ff4d">до 2 млн ₽</text>
+  <rect x="110" y="205" width="900" height="10" fill="#2a2a2a"/><rect x="110" y="205" width="760" height="10" fill="#e8e5de" opacity=".8"/>
+  <text x="110" y="270">Проценты по ипотеке</text><text x="1090" y="270" text-anchor="end" fill="#c9ff4d">до 3 млн ₽</text>
+  <rect x="110" y="285" width="900" height="10" fill="#2a2a2a"/><rect x="110" y="285" width="880" height="10" fill="#e8e5de" opacity=".8"/>
+  <text x="110" y="350">Социальный</text><text x="1090" y="350" text-anchor="end" fill="#c9ff4d">до 150 тыс ₽</text>
+  <rect x="110" y="365" width="900" height="10" fill="#2a2a2a"/><rect x="110" y="365" width="420" height="10" fill="#e8e5de" opacity=".8"/>
+  <text x="110" y="430">ИИС</text><text x="1090" y="430" text-anchor="end" fill="#c9ff4d">до 400 тыс ₽</text>
+  <rect x="110" y="445" width="900" height="10" fill="#2a2a2a"/><rect x="110" y="445" width="520" height="10" fill="#e8e5de" opacity=".8"/>
+</g>
+<text x="110" y="530" font-family="monospace" font-size="16" fill="#5c5a55">СУММЫ МОГУТ МЕНЯТЬСЯ — ПРОВЕРЯЙТЕ НК РФ И ФНС</text>
+<rect width="1200" height="640" filter="url(#nfi4)" opacity=".5"/></svg>

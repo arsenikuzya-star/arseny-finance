@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="Схема личного бюджета: доход, обязательные расходы, гибкие траты и резерв">
+<defs>
+<linearGradient id="bfb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161616"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
+<pattern id="gfb1" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#1c1c1c"/></pattern>
+<filter id="nfb1"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer></filter>
+</defs><rect width="1200" height="640" fill="url(#bfb1)"/><rect width="1200" height="640" fill="url(#gfb1)" opacity=".7"/>
+<text x="110" y="100" font-family="monospace" font-size="20" fill="#8b8880">ДОХОД → РАСХОДЫ → РЕЗЕРВ</text>
+<g>
+  <rect x="110" y="170" width="280" height="250" fill="none" stroke="#e8e5de" stroke-width="2"/>
+  <text x="140" y="215" font-family="monospace" font-size="17" fill="#8b8880">ДОХОД</text>
+  <text x="140" y="300" font-family="monospace" font-size="64" fill="#c9ff4d">100%</text>
+  <path d="M410 295 L500 295" stroke="#c9ff4d" stroke-width="2"/><path d="M490 287 L502 295 L490 303" fill="none" stroke="#c9ff4d" stroke-width="2"/>
+  <rect x="520" y="170" width="280" height="250" fill="none" stroke="#e8e5de" stroke-width="2"/>
+  <text x="550" y="215" font-family="monospace" font-size="17" fill="#8b8880">ОБЯЗАТЕЛЬНОЕ</text>
+  <rect x="550" y="250" width="220" height="14" fill="#e8e5de" opacity=".8"/><text x="550" y="300" font-family="monospace" font-size="22" fill="#e8e5de">50–60%</text>
+  <text x="550" y="345" font-family="monospace" font-size="13" fill="#5c5a55">ЖИЛЬЁ, ЕДА, ТРАНСПОРТ</text>
+  <rect x="830" y="170" width="280" height="250" fill="none" stroke="#e8e5de" stroke-width="2"/>
+  <text x="860" y="215" font-family="monospace" font-size="17" fill="#8b8880">ГИБКОЕ</text>
+  <rect x="860" y="250" width="120" height="14" fill="#e8e5de" opacity=".5"/><text x="860" y="300" font-family="monospace" font-size="22" fill="#e8e5de">20–30%</text>
+  <text x="860" y="345" font-family="monospace" font-size="13" fill="#5c5a55">ЖЕЛАНИЯ И СВОБОДА</text>
+</g>
+<rect x="110" y="470" width="1000" height="70" fill="#c9ff4d" opacity=".9"/>
+<text x="140" y="515" font-family="monospace" font-size="18" fill="#0b0b0b">РЕЗЕРВ И НАКОПЛЕНИЯ — ОТДЕЛЬНАЯ СТРОКА, А НЕ ОСТАТОК</text>
+<rect width="1200" height="640" filter="url(#nfb1)" opacity=".5"/></svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Выход из долгов: цепь и график восстановления">
+
+<defs>
+  <linearGradient id="bgdlg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#171717"/><stop offset=".55" stop-color="#0e0e0e"/><stop offset="1" stop-color="#080808"/>
+  </linearGradient>
+  <radialGradient id="glowdlg" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#3a3a3a" stop-opacity=".55"/><stop offset="1" stop-color="#3a3a3a" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="griddlg" width="80" height="80" patternUnits="userSpaceOnUse">
+    <path d="M80 0H0V80" fill="none" stroke="#1c1c1c" stroke-width="1"/>
+  </pattern>
+  <filter id="graindlg">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".09"/></feComponentTransfer>
+  </filter>
+  <filter id="blurdlg"><feGaussianBlur stdDeviation="26"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#bgdlg)"/>
+<rect width="1600" height="900" fill="url(#griddlg)" opacity=".7"/>
+
+<circle cx="500" cy="450" r="380" fill="url(#glowdlg)"/>
+<g fill="none" stroke-width="26" opacity=".95">
+  <g stroke="#e8e5de" transform="translate(230 260) rotate(-8)">
+    <rect x="0" y="0" width="230" height="150" rx="75"/>
+  </g>
+  <g stroke="#e8e5de" opacity=".8" transform="translate(380 330) rotate(12)">
+    <rect x="0" y="0" width="230" height="150" rx="75"/>
+  </g>
+  <g stroke="#e8e5de" opacity=".6" transform="translate(530 410) rotate(-10)">
+    <rect x="0" y="0" width="230" height="150" rx="75"/>
+  </g>
+  <g stroke="#c9ff4d" transform="translate(680 490) rotate(14)">
+    <rect x="0" y="0" width="230" height="150" rx="75"/>
+  </g>
+</g>
+<g transform="translate(1000 590)" opacity=".9">
+  <path d="M0 120 L110 40 L220 90 L360 -30" fill="none" stroke="#c9ff4d" stroke-width="4"/>
+  <circle cx="360" cy="-30" r="10" fill="#c9ff4d"/>
+  <path d="M0 120 L0 0" stroke="#2a2a2a"/>
+  <path d="M0 120 L360 120" stroke="#2a2a2a"/>
+</g>
+<text x="120" y="170" font-family="monospace" font-size="20" letter-spacing="5" fill="#8b8880">ВЫХОД ИЗ ДОЛГОВ / ПЛАН</text>
+
+<rect width="1600" height="900" filter="url(#graindlg)" opacity=".55"/>
+</svg>

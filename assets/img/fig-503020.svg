@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="Правило 50/30/20: распределение дохода">
+<defs>
+<linearGradient id="bfb4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161616"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
+<pattern id="gfb4" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#1c1c1c"/></pattern>
+<filter id="nfb4"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer></filter>
+</defs><rect width="1200" height="640" fill="url(#bfb4)"/><rect width="1200" height="640" fill="url(#gfb4)" opacity=".7"/>
+<text x="110" y="100" font-family="monospace" font-size="20" fill="#8b8880">ПРАВИЛО 50 / 30 / 20</text>
+<g>
+  <rect x="110" y="170" width="500" height="110" fill="#e8e5de" opacity=".85"/>
+  <text x="140" y="235" font-family="monospace" font-size="22" fill="#0b0b0b">50% ОБЯЗАТЕЛЬНОЕ</text>
+  <rect x="610" y="170" width="300" height="110" fill="#e8e5de" opacity=".45"/>
+  <text x="635" y="235" font-family="monospace" font-size="22" fill="#0b0b0b">30% ЖЕЛАНИЯ</text>
+  <rect x="910" y="170" width="200" height="110" fill="#c9ff4d"/>
+  <text x="935" y="235" font-family="monospace" font-size="22" fill="#0b0b0b">20%</text>
+</g>
+<g font-family="monospace" font-size="17" fill="#8b8880">
+  <text x="110" y="360">Пропорция — ориентир, а не закон.</text>
+  <text x="110" y="395">Если обязательные расходы выше 50%,</text>
+  <text x="110" y="430">схему адаптируют под реальность.</text>
+</g>
+<text x="110" y="520" font-family="monospace" font-size="16" fill="#5c5a55">ГЛАВНОЕ — КОНТРОЛЬ СТРУКТУРЫ, А НЕ ИДЕАЛЬНЫЕ ПРОЦЕНТЫ.</text>
+<rect width="1200" height="640" filter="url(#nfb4)" opacity=".5"/></svg>

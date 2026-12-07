@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="Кредитная история: платежи и просрочка">
+<defs>
+<linearGradient id="bfb3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161616"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
+<pattern id="gfb3" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#1c1c1c"/></pattern>
+<filter id="nfb3"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer></filter>
+</defs><rect width="1200" height="640" fill="url(#bfb3)"/><rect width="1200" height="640" fill="url(#gfb3)" opacity=".7"/>
+<text x="110" y="100" font-family="monospace" font-size="20" fill="#8b8880">ИСТОРИЯ ПЛАТЕЖЕЙ</text>
+<line x1="130" y1="260" x2="1090" y2="260" stroke="#2a2a2a" stroke-width="3"/>
+<g>
+  <circle cx="200" cy="260" r="15" fill="#e8e5de"/><circle cx="380" cy="260" r="15" fill="#e8e5de"/><circle cx="560" cy="260" r="15" fill="#e8e5de"/>
+  <circle cx="740" cy="260" r="15" fill="#e8e5de"/><circle cx="920" cy="260" r="15" fill="#c9ff4d"/>
+  <text x="200" y="320" text-anchor="middle" font-family="monospace" font-size="15" fill="#8b8880">ВОВРЕМЯ</text>
+  <text x="380" y="320" text-anchor="middle" font-family="monospace" font-size="15" fill="#8b8880">ВОВРЕМЯ</text>
+  <text x="560" y="320" text-anchor="middle" font-family="monospace" font-size="15" fill="#8b8880">ВОВРЕМЯ</text>
+  <text x="740" y="320" text-anchor="middle" font-family="monospace" font-size="15" fill="#8b8880">ВОВРЕМЯ</text>
+  <text x="920" y="320" text-anchor="middle" font-family="monospace" font-size="15" fill="#c9ff4d">ПРОСРОЧКА</text>
+</g>
+<text x="110" y="440" font-family="monospace" font-size="18" fill="#e8e5de">Даже одна просрочка остаётся в отчёте и влияет на решение банка.</text>
+<text x="110" y="480" font-family="monospace" font-size="16" fill="#5c5a55">ПРОВЕРЯЙТЕ ОТЧЁТЫ БКИ И ИСПРАВЛЯЙТЕ ОШИБКИ.</text>
+<rect width="1200" height="640" filter="url(#nfb3)" opacity=".5"/></svg>

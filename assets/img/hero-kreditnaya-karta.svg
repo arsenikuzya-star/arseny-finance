@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Кредитная карта с льготным периодом">
+
+<defs>
+  <linearGradient id="bgkrd" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#171717"/><stop offset=".55" stop-color="#0e0e0e"/><stop offset="1" stop-color="#080808"/>
+  </linearGradient>
+  <radialGradient id="glowkrd" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#3a3a3a" stop-opacity=".55"/><stop offset="1" stop-color="#3a3a3a" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="gridkrd" width="80" height="80" patternUnits="userSpaceOnUse">
+    <path d="M80 0H0V80" fill="none" stroke="#1c1c1c" stroke-width="1"/>
+  </pattern>
+  <filter id="grainkrd">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".09"/></feComponentTransfer>
+  </filter>
+  <filter id="blurkrd"><feGaussianBlur stdDeviation="26"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#bgkrd)"/>
+<rect width="1600" height="900" fill="url(#gridkrd)" opacity=".7"/>
+
+<circle cx="1090" cy="430" r="380" fill="url(#glowkrd)"/>
+<g transform="translate(800 450) rotate(-13)">
+  <rect x="-360" y="-215" width="720" height="430" rx="34" fill="#141414" stroke="#e8e5de" stroke-width="2"/>
+  <rect x="-360" y="-215" width="720" height="430" rx="34" fill="none" stroke="#c9ff4d" stroke-width="1" opacity=".35"/>
+  <rect x="-310" y="-120" width="96" height="72" rx="10" fill="none" stroke="#c9ff4d" stroke-width="2"/>
+  <g stroke="#8b8880" stroke-width="2" opacity=".8">
+    <line x1="210" y1="-150" x2="290" y2="-150"/>
+    <line x1="210" y1="-130" x2="290" y2="-130"/>
+    <line x1="210" y1="-110" x2="290" y2="-110"/>
+  </g>
+  <g fill="#e8e5de" opacity=".75">
+    <circle cx="-280" cy="60" r="8"/><circle cx="-240" cy="60" r="8"/><circle cx="-200" cy="60" r="8"/><circle cx="-160" cy="60" r="8"/>
+    <circle cx="-110" cy="60" r="8"/><circle cx="-70" cy="60" r="8"/><circle cx="-30" cy="60" r="8"/><circle cx="10" cy="60" r="8"/>
+  </g>
+  <text x="-280" y="150" font-family="monospace" font-size="26" letter-spacing="5" fill="#8b8880">•••• 2026</text>
+  <rect x="-360" y="190" width="720" height="25" fill="#c9ff4d" opacity=".9"/>
+</g>
+<g stroke="#e8e5de" opacity=".18" fill="none" stroke-width="1">
+  <path d="M120 640 C 380 520, 520 700, 760 600"/>
+  <path d="M120 700 C 400 600, 560 760, 800 660"/>
+</g>
+<text x="120" y="170" font-family="monospace" font-size="20" letter-spacing="5" fill="#8b8880">КРЕДИТНАЯ КАРТА / ЛЬГОТНЫЙ ПЕРИОД</text>
+
+<rect width="1600" height="900" filter="url(#grainkrd)" opacity=".55"/>
+</svg>

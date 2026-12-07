@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Страхование как защита от риска: зонт">
+
+<defs>
+  <linearGradient id="bgstr" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#171717"/><stop offset=".55" stop-color="#0e0e0e"/><stop offset="1" stop-color="#080808"/>
+  </linearGradient>
+  <radialGradient id="glowstr" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#3a3a3a" stop-opacity=".55"/><stop offset="1" stop-color="#3a3a3a" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="gridstr" width="80" height="80" patternUnits="userSpaceOnUse">
+    <path d="M80 0H0V80" fill="none" stroke="#1c1c1c" stroke-width="1"/>
+  </pattern>
+  <filter id="grainstr">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".09"/></feComponentTransfer>
+  </filter>
+  <filter id="blurstr"><feGaussianBlur stdDeviation="26"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#bgstr)"/>
+<rect width="1600" height="900" fill="url(#gridstr)" opacity=".7"/>
+
+<circle cx="800" cy="430" r="400" fill="url(#glowstr)"/>
+<g transform="translate(800 250)">
+  <path d="M-360 170 A360 360 0 0 1 360 170 Z" fill="#171717" stroke="#e8e5de" stroke-width="3"/>
+  <path d="M-300 170 A300 300 0 0 1 300 170" fill="none" stroke="#8b8880" stroke-width="1" opacity=".5"/>
+  <g stroke="#c9ff4d" stroke-width="3">
+    <line x1="0" y1="-190" x2="0" y2="170"/>
+    <line x1="-360" y1="170" x2="360" y2="170"/>
+  </g>
+  <path d="M0 170 q0 130 90 130 q70 0 70 -80" fill="none" stroke="#c9ff4d" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-220 230 l-14 60" stroke="#8b8880" stroke-width="2"/>
+  <path d="M180 250 l-12 54" stroke="#8b8880" stroke-width="2"/>
+  <path d="M-90 300 l-8 40" stroke="#8b8880" stroke-width="2"/>
+</g>
+<g stroke="#8b8880" opacity=".45" stroke-width="2">
+  <line x1="300" y1="620" x2="300" y2="690"/><line x1="380" y1="660" x2="380" y2="730"/>
+  <line x1="1180" y1="640" x2="1180" y2="710"/><line x1="1260" y1="600" x2="1260" y2="670"/>
+</g>
+<text x="120" y="800" font-family="monospace" font-size="20" letter-spacing="5" fill="#8b8880">СТРАХОВАНИЕ / ЗАЩИТА ОТ РИСКА</text>
+
+<rect width="1600" height="900" filter="url(#grainstr)" opacity=".55"/>
+</svg>

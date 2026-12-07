@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="Структура ипотечного платежа: тело кредита и проценты">
+<defs>
+<linearGradient id="bfi2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161616"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
+<pattern id="gfi2" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#1c1c1c"/></pattern>
+<filter id="nfi2"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer></filter>
+</defs><rect width="1200" height="640" fill="url(#bfi2)"/><rect width="1200" height="640" fill="url(#gfi2)" opacity=".7"/>
+<text x="110" y="120" font-family="monospace" font-size="20" fill="#8b8880">ИЗ ЧЕГО СОСТОИТ ПЛАТЁЖ</text>
+<g>
+  <rect x="110" y="180" width="640" height="74" fill="#e8e5de" opacity=".85"/>
+  <rect x="750" y="180" width="340" height="74" fill="#c9ff4d"/>
+  <text x="130" y="226" font-family="monospace" font-size="19" fill="#0b0b0b">ТЕЛО КРЕДИТА</text>
+  <text x="770" y="226" font-family="monospace" font-size="19" fill="#0b0b0b">ПРОЦЕНТЫ</text>
+</g>
+<g font-family="monospace" fill="#8b8880" font-size="18">
+  <text x="110" y="310">Чем короче срок и больше взнос —</text>
+  <text x="110" y="340">тем меньше переплата.</text>
+  <text x="110" y="400" fill="#c9ff4d">Досрочные платежи сначала гасят проценты,</text>
+  <text x="110" y="430">поэтому уточняйте схему в договоре.</text>
+</g>
+<g stroke="#2a2a2a"><line x1="110" y1="480" x2="1090" y2="480"/></g>
+<text x="110" y="530" font-family="monospace" font-size="16" fill="#5c5a55">ПРИМЕР УСЛОВНЫЙ, НЕ РАСЧЁТ БАНКА</text>
+<rect width="1200" height="640" filter="url(#nfi2)" opacity=".5"/></svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="Красные флаги финансового мошенничества">
+<defs>
+<linearGradient id="bfb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161616"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
+<pattern id="gfb2" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#1c1c1c"/></pattern>
+<filter id="nfb2"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer></filter>
+</defs><rect width="1200" height="640" fill="url(#bfb2)"/><rect width="1200" height="640" fill="url(#gfb2)" opacity=".7"/>
+<text x="110" y="100" font-family="monospace" font-size="20" fill="#8b8880">КРАСНЫЕ ФЛАГИ</text>
+<g font-family="monospace" font-size="19" fill="#e8e5de">
+  <g><circle cx="140" cy="180" r="8" fill="#c9ff4d"/><text x="175" y="187">Обещают гарантированную доходность выше рынка</text></g>
+  <g><circle cx="140" cy="250" r="8" fill="#c9ff4d"/><text x="175" y="257">Торопят и не дают времени подумать</text></g>
+  <g><circle cx="140" cy="320" r="8" fill="#c9ff4d"/><text x="175" y="327">Просят перевести деньги на «безопасный счёт»</text></g>
+  <g><circle cx="140" cy="390" r="8" fill="#c9ff4d"/><text x="175" y="397">Требуют код из СМС или доступ к приложению</text></g>
+  <g><circle cx="140" cy="460" r="8" fill="#c9ff4d"/><text x="175" y="467">Присылают ссылку на «официальный» сайт</text></g>
+</g>
+<g transform="translate(980 300)">
+  <path d="M0 -150 L130 -100 V40 C130 130 60 180 0 210 C-60 180 -130 130 -130 40 V-100 Z" fill="none" stroke="#e8e5de" stroke-width="3"/>
+  <path d="M-45 30 L-10 65 L55 -10" fill="none" stroke="#c9ff4d" stroke-width="8"/>
+</g>
+<rect width="1200" height="640" filter="url(#nfb2)" opacity=".5"/></svg>

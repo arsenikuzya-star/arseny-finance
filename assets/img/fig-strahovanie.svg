@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="Матрица рисков: что стоит страховать">
+<defs>
+<linearGradient id="bfi6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161616"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
+<pattern id="gfi6" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#1c1c1c"/></pattern>
+<filter id="nfi6"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer></filter>
+</defs><rect width="1200" height="640" fill="url(#bfi6)"/><rect width="1200" height="640" fill="url(#gfi6)" opacity=".7"/>
+<text x="110" y="100" font-family="monospace" font-size="20" fill="#8b8880">РИСК И СТРАХОВАНИЕ</text>
+<g font-family="monospace" font-size="17">
+  <text x="110" y="175" fill="#5c5a55">РЕДКИЙ, НО ДОРОГОЙ РИСК</text>
+  <rect x="110" y="195" width="800" height="14" fill="#2a2a2a"/>
+  <rect x="110" y="195" width="620" height="14" fill="#c9ff4d" opacity=".9"/>
+  <text x="930" y="207" fill="#c9ff4d">СТРАХОВАТЬ</text>
+  <text x="110" y="275" fill="#5c5a55">ЧАСТЫЙ, НО МЕЛКИЙ РИСК</text>
+  <rect x="110" y="295" width="800" height="14" fill="#2a2a2a"/>
+  <rect x="110" y="295" width="120" height="14" fill="#e8e5de" opacity=".7"/>
+  <text x="930" y="307" fill="#8b8880">НЕ СТРАХОВАТЬ</text>
+  <text x="110" y="375" fill="#5c5a55">КАТАСТРОФИЧЕСКИЙ РИСК</text>
+  <rect x="110" y="395" width="800" height="14" fill="#2a2a2a"/>
+  <rect x="110" y="395" width="760" height="14" fill="#e8e5de" opacity=".75"/>
+  <text x="930" y="407" fill="#e8e5de">ОБЯЗАТЕЛЬНО</text>
+</g>
+<text x="110" y="530" font-family="monospace" font-size="17" fill="#5c5a55">СМЫСЛ СТРАХОВАНИЯ — ЗАЩИТИТЬ ОТ ТОГО, ЧТО ВЫ НЕ ПЕРЕЖИВЁТЕ ФИНАНСОВО.</text>
+<rect width="1200" height="640" filter="url(#nfi6)" opacity=".5"/></svg>

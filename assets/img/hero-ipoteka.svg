@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Ипотека: дом и финансовая нагрузка">
+
+<defs>
+  <linearGradient id="bgipo" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#171717"/><stop offset=".55" stop-color="#0e0e0e"/><stop offset="1" stop-color="#080808"/>
+  </linearGradient>
+  <radialGradient id="glowipo" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#3a3a3a" stop-opacity=".55"/><stop offset="1" stop-color="#3a3a3a" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="gridipo" width="80" height="80" patternUnits="userSpaceOnUse">
+    <path d="M80 0H0V80" fill="none" stroke="#1c1c1c" stroke-width="1"/>
+  </pattern>
+  <filter id="grainipo">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".09"/></feComponentTransfer>
+  </filter>
+  <filter id="bluripo"><feGaussianBlur stdDeviation="26"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#bgipo)"/>
+<rect width="1600" height="900" fill="url(#gridipo)" opacity=".7"/>
+
+<circle cx="520" cy="430" r="360" fill="url(#glowipo)"/>
+<g transform="translate(560 190)">
+  <path d="M0 300 L330 110 L660 300" fill="none" stroke="#e8e5de" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 300 L60 620 L600 620 L600 300" fill="#121212" stroke="#e8e5de" stroke-width="3"/>
+  <path d="M0 300 L330 110 L660 300 L600 350 L330 190 L60 350 Z" fill="#1c1c1c" opacity=".8"/>
+  <rect x="430" y="420" width="120" height="200" fill="#c9ff4d" opacity=".85"/>
+  <rect x="110" y="400" width="120" height="100" fill="none" stroke="#8b8880" stroke-width="2"/>
+  <line x1="170" y1="400" x2="170" y2="500" stroke="#8b8880" stroke-width="2"/>
+  <line x1="110" y1="450" x2="230" y2="450" stroke="#8b8880" stroke-width="2"/>
+  <rect x="330" y="0" width="1" height="120" stroke="#8b8880"/>
+</g>
+<g font-family="monospace" fill="#8b8880" font-size="20" letter-spacing="4">
+  <text x="130" y="170">ИПОТЕКА</text><text x="130" y="202" fill="#c9ff4d">2026</text>
+</g>
+<g stroke="#2a2a2a" stroke-width="2">
+  <line x1="120" y1="760" x2="1480" y2="760"/>
+  <line x1="120" y1="700" x2="1480" y2="700" stroke-dasharray="2 12"/>
+</g>
+
+<rect width="1600" height="900" filter="url(#grainipo)" opacity=".55"/>
+</svg>
