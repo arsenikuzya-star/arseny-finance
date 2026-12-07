@@ -9,3 +9,12 @@ menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expa
 document.querySelector('.signup')?.addEventListener('submit', (event) => { event.preventDefault(); const button = event.currentTarget.querySelector('button'); button.textContent = '✓'; button.setAttribute('aria-label', 'Заявка принята'); });
 // Яндекс Метрика: после получения счётчика вставьте его код перед закрывающим </head>.
 // События для партнёрских ссылок можно отправлять через ym(ID, 'reachGoal', 'partner_click').
+
+// Affiliate/partner link goal
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a');
+  if (!link) return;
+  if (link.dataset.goal === 'partner_click' || link.hasAttribute('data-affiliate')) {
+    if (typeof ym === 'function') ym(114938252, 'reachGoal', 'partner_click');
+  }
+});
