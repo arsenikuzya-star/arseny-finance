@@ -1,0 +1,6 @@
+# Служебные и временные файлы
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+node_modules/

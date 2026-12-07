@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.ru/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://example.ru/about.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://example.ru/disclosure.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://example.ru/privacy.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://example.ru/contacts.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://example.ru/articles/lichnyj-byudzhet.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.ru/articles/finansovaya-podushka.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.ru/articles/debetovaya-ili-kreditnaya-karta.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.ru/articles/pervaya-investiciya.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://example.ru/articles/finansovaya-bezopasnost.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+</urlset>
