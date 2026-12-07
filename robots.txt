@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://example.ru/sitemap.xml
+Sitemap: https://arsenikuzya-star.github.io/arseny-finance/sitemap.xml
