@@ -32,10 +32,10 @@
   <rect x="600" y="520" width="90" height="180" fill="#1c1c1c" stroke="#e8e5de" stroke-width="2"/>
   <rect x="750" y="420" width="90" height="280" fill="#1c1c1c" stroke="#e8e5de" stroke-width="2"/>
   <rect x="900" y="360" width="90" height="340" fill="#1c1c1c" stroke="#e8e5de" stroke-width="2"/>
-  <rect x="1050" y="280" width="90" height="420" fill="#c9ff4d" opacity=".9"/>
+  <rect x="1050" y="280" width="90" height="420" fill="#2589FF" opacity=".9"/>
 </g>
-<path d="M310 540 L470 470 L620 500 L790 390 L940 330 L1120 240" fill="none" stroke="#c9ff4d" stroke-width="4" stroke-dasharray="1 0"/>
-<g fill="#c9ff4d"><circle cx="310" cy="540" r="7"/><circle cx="470" cy="470" r="7"/><circle cx="620" cy="500" r="7"/><circle cx="790" cy="390" r="7"/><circle cx="940" cy="330" r="7"/><circle cx="1120" cy="240" r="11"/></g>
+<path d="M310 540 L470 470 L620 500 L790 390 L940 330 L1120 240" fill="none" stroke="#2589FF" stroke-width="4" stroke-dasharray="1 0"/>
+<g fill="#2589FF"><circle cx="310" cy="540" r="7"/><circle cx="470" cy="470" r="7"/><circle cx="620" cy="500" r="7"/><circle cx="790" cy="390" r="7"/><circle cx="940" cy="330" r="7"/><circle cx="1120" cy="240" r="11"/></g>
 <text x="120" y="150" font-family="monospace" font-size="20" letter-spacing="5" fill="#8b8880">ПОРТФЕЛЬ / РИСК И ДОХОДНОСТЬ</text>
 
 <rect width="1600" height="900" filter="url(#grainprt)" opacity=".55"/>

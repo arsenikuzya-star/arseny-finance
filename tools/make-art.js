@@ -5,7 +5,7 @@ fs.mkdirSync(dir, { recursive: true });
 
 const INK = '#0d0d0d';
 const PAPER = '#e8e5de';
-const LIME = '#c9ff4d';
+const ELECTRIC_BLUE = '#2589FF';
 const GRAY = '#8b8880';
 const LINE = '#2a2a2a';
 
@@ -59,9 +59,9 @@ art['hero-inflyaciya'] = frame('inf', `
   <circle cx="900" cy="650" r="5"/><circle cx="960" cy="712" r="3"/><circle cx="1020" cy="676" r="4"/>
   <circle cx="1080" cy="730" r="3"/><circle cx="1130" cy="700" r="2.5"/>
 </g>
-<circle cx="1180" cy="330" r="128" fill="none" stroke="${LIME}" stroke-width="2"/>
-<circle cx="1180" cy="330" r="100" fill="${LIME}" opacity=".08"/>
-<text x="1180" y="352" text-anchor="middle" font-family="monospace" font-size="58" fill="${LIME}">−15%</text>
+<circle cx="1180" cy="330" r="128" fill="none" stroke="${ELECTRIC_BLUE}" stroke-width="2"/>
+<circle cx="1180" cy="330" r="100" fill="${ELECTRIC_BLUE}" opacity=".08"/>
+<text x="1180" y="352" text-anchor="middle" font-family="monospace" font-size="58" fill="${ELECTRIC_BLUE}">−15%</text>
 <text x="304" y="190" font-family="monospace" font-size="22" letter-spacing="6" fill="${GRAY}">ПОКУПАТЕЛЬНАЯ СПОСОБНОСТЬ</text>
 <line x1="290" y1="742" x2="1310" y2="742" stroke="${LINE}" stroke-width="2"/>
 `, 'Инфляция: покупательная способность денег снижается');
@@ -72,14 +72,14 @@ art['hero-ipoteka'] = frame('ipo', `
   <path d="M0 300 L330 110 L660 300" fill="none" stroke="${PAPER}" stroke-width="3" stroke-linejoin="round"/>
   <path d="M60 300 L60 620 L600 620 L600 300" fill="#121212" stroke="${PAPER}" stroke-width="3"/>
   <path d="M0 300 L330 110 L660 300 L600 350 L330 190 L60 350 Z" fill="#1c1c1c" opacity=".8"/>
-  <rect x="430" y="420" width="120" height="200" fill="${LIME}" opacity=".85"/>
+  <rect x="430" y="420" width="120" height="200" fill="${ELECTRIC_BLUE}" opacity=".85"/>
   <rect x="110" y="400" width="120" height="100" fill="none" stroke="${GRAY}" stroke-width="2"/>
   <line x1="170" y1="400" x2="170" y2="500" stroke="${GRAY}" stroke-width="2"/>
   <line x1="110" y1="450" x2="230" y2="450" stroke="${GRAY}" stroke-width="2"/>
   <rect x="330" y="0" width="1" height="120" stroke="${GRAY}"/>
 </g>
 <g font-family="monospace" fill="${GRAY}" font-size="20" letter-spacing="4">
-  <text x="130" y="170">ИПОТЕКА</text><text x="130" y="202" fill="${LIME}">2026</text>
+  <text x="130" y="170">ИПОТЕКА</text><text x="130" y="202" fill="${ELECTRIC_BLUE}">2026</text>
 </g>
 <g stroke="${LINE}" stroke-width="2">
   <line x1="120" y1="760" x2="1480" y2="760"/>
@@ -91,8 +91,8 @@ art['hero-kreditnaya-karta'] = frame('krd', `
 <circle cx="1090" cy="430" r="380" fill="url(#glowkrd)"/>
 <g transform="translate(800 450) rotate(-13)">
   <rect x="-360" y="-215" width="720" height="430" rx="34" fill="#141414" stroke="${PAPER}" stroke-width="2"/>
-  <rect x="-360" y="-215" width="720" height="430" rx="34" fill="none" stroke="${LIME}" stroke-width="1" opacity=".35"/>
-  <rect x="-310" y="-120" width="96" height="72" rx="10" fill="none" stroke="${LIME}" stroke-width="2"/>
+  <rect x="-360" y="-215" width="720" height="430" rx="34" fill="none" stroke="${ELECTRIC_BLUE}" stroke-width="1" opacity=".35"/>
+  <rect x="-310" y="-120" width="96" height="72" rx="10" fill="none" stroke="${ELECTRIC_BLUE}" stroke-width="2"/>
   <g stroke="${GRAY}" stroke-width="2" opacity=".8">
     <line x1="210" y1="-150" x2="290" y2="-150"/>
     <line x1="210" y1="-130" x2="290" y2="-130"/>
@@ -103,7 +103,7 @@ art['hero-kreditnaya-karta'] = frame('krd', `
     <circle cx="-110" cy="60" r="8"/><circle cx="-70" cy="60" r="8"/><circle cx="-30" cy="60" r="8"/><circle cx="10" cy="60" r="8"/>
   </g>
   <text x="-280" y="150" font-family="monospace" font-size="26" letter-spacing="5" fill="${GRAY}">•••• 2026</text>
-  <rect x="-360" y="190" width="720" height="25" fill="${LIME}" opacity=".9"/>
+  <rect x="-360" y="190" width="720" height="25" fill="${ELECTRIC_BLUE}" opacity=".9"/>
 </g>
 <g stroke="${PAPER}" opacity=".18" fill="none" stroke-width="1">
   <path d="M120 640 C 380 520, 520 700, 760 600"/>
@@ -124,12 +124,12 @@ art['hero-nalogovyj-vychet'] = frame('nal', `
   <rect x="60" y="256" width="300" height="10" fill="${GRAY}" opacity=".35"/>
   <rect x="60" y="316" width="180" height="10" fill="${GRAY}" opacity=".4"/>
   <rect x="60" y="352" width="480" height="1" fill="${LINE}"/>
-  <rect x="60" y="392" width="260" height="16" fill="${LIME}" opacity=".85"/>
+  <rect x="60" y="392" width="260" height="16" fill="${ELECTRIC_BLUE}" opacity=".85"/>
 </g>
 <g transform="translate(1010 250)">
-  <circle cx="0" cy="0" r="170" fill="none" stroke="${LIME}" stroke-width="3"/>
-  <circle cx="0" cy="0" r="140" fill="${LIME}" opacity=".07"/>
-  <text x="0" y="26" text-anchor="middle" font-family="monospace" font-size="86" fill="${LIME}">13%</text>
+  <circle cx="0" cy="0" r="170" fill="none" stroke="${ELECTRIC_BLUE}" stroke-width="3"/>
+  <circle cx="0" cy="0" r="140" fill="${ELECTRIC_BLUE}" opacity=".07"/>
+  <text x="0" y="26" text-anchor="middle" font-family="monospace" font-size="86" fill="${ELECTRIC_BLUE}">13%</text>
   <text x="0" y="78" text-anchor="middle" font-family="monospace" font-size="18" letter-spacing="4" fill="${GRAY}">ВОЗВРАТ</text>
 </g>
 <text x="120" y="790" font-family="monospace" font-size="20" letter-spacing="5" fill="${GRAY}">НАЛОГОВЫЙ ВЫЧЕТ / ДОКУМЕНТЫ</text>
@@ -145,20 +145,20 @@ art['hero-samozanyatost'] = frame('smz', `
     <line x1="-120" y1="150" x2="120" y2="150"/><line x1="-120" y1="230" x2="120" y2="230"/>
     <line x1="-120" y1="310" x2="120" y2="310"/><line x1="-120" y1="390" x2="120" y2="390"/>
   </g>
-  <path d="M-120 470 L-40 420 L30 440 L120 330" fill="none" stroke="${LIME}" stroke-width="4"/>
-  <circle cx="120" cy="330" r="9" fill="${LIME}"/>
+  <path d="M-120 470 L-40 420 L30 440 L120 330" fill="none" stroke="${ELECTRIC_BLUE}" stroke-width="4"/>
+  <circle cx="120" cy="330" r="9" fill="${ELECTRIC_BLUE}"/>
   <rect x="-120" y="500" width="120" height="12" fill="${GRAY}" opacity=".5"/>
 </g>
 <g transform="translate(260 330)">
   <rect x="0" y="270" width="520" height="24" fill="#1b1b1b" stroke="${LINE}"/>
   <rect x="40" y="0" width="250" height="270" fill="#141414" stroke="${PAPER}" stroke-width="2"/>
-  <rect x="70" y="40" width="120" height="10" fill="${LIME}" opacity=".8"/>
+  <rect x="70" y="40" width="120" height="10" fill="${ELECTRIC_BLUE}" opacity=".8"/>
   <g fill="${GRAY}" opacity=".5">
     <rect x="70" y="80" width="190" height="8"/><rect x="70" y="104" width="150" height="8"/>
     <rect x="70" y="128" width="180" height="8"/><rect x="70" y="152" width="130" height="8"/>
   </g>
-  <circle cx="420" cy="210" r="42" fill="none" stroke="${LIME}" stroke-width="2"/>
-  <text x="420" y="220" text-anchor="middle" font-family="monospace" font-size="24" fill="${LIME}">6%</text>
+  <circle cx="420" cy="210" r="42" fill="none" stroke="${ELECTRIC_BLUE}" stroke-width="2"/>
+  <text x="420" y="220" text-anchor="middle" font-family="monospace" font-size="24" fill="${ELECTRIC_BLUE}">6%</text>
 </g>
 <text x="120" y="170" font-family="monospace" font-size="20" letter-spacing="5" fill="${GRAY}">САМОЗАНЯТОСТЬ / СВОЁ ДЕЛО</text>
 `, 'Самозанятость: телефон, график дохода и налог 6 процентов');
@@ -168,11 +168,11 @@ art['hero-strahovanie'] = frame('str', `
 <g transform="translate(800 250)">
   <path d="M-360 170 A360 360 0 0 1 360 170 Z" fill="#171717" stroke="${PAPER}" stroke-width="3"/>
   <path d="M-300 170 A300 300 0 0 1 300 170" fill="none" stroke="${GRAY}" stroke-width="1" opacity=".5"/>
-  <g stroke="${LIME}" stroke-width="3">
+  <g stroke="${ELECTRIC_BLUE}" stroke-width="3">
     <line x1="0" y1="-190" x2="0" y2="170"/>
     <line x1="-360" y1="170" x2="360" y2="170"/>
   </g>
-  <path d="M0 170 q0 130 90 130 q70 0 70 -80" fill="none" stroke="${LIME}" stroke-width="5" stroke-linecap="round"/>
+  <path d="M0 170 q0 130 90 130 q70 0 70 -80" fill="none" stroke="${ELECTRIC_BLUE}" stroke-width="5" stroke-linecap="round"/>
   <path d="M-220 230 l-14 60" stroke="${GRAY}" stroke-width="2"/>
   <path d="M180 250 l-12 54" stroke="${GRAY}" stroke-width="2"/>
   <path d="M-90 300 l-8 40" stroke="${GRAY}" stroke-width="2"/>
@@ -191,12 +191,12 @@ art['hero-nakopit'] = frame('nak', `
   <rect x="370" y="520" width="150" height="220" fill="#1a1a1a" stroke="${PAPER}" stroke-width="2"/>
   <rect x="550" y="430" width="150" height="310" fill="#1a1a1a" stroke="${PAPER}" stroke-width="2"/>
   <rect x="730" y="330" width="150" height="410" fill="#1a1a1a" stroke="${PAPER}" stroke-width="2"/>
-  <rect x="910" y="210" width="150" height="530" fill="${LIME}" opacity=".9"/>
+  <rect x="910" y="210" width="150" height="530" fill="${ELECTRIC_BLUE}" opacity=".9"/>
   <line x1="190" y1="300" x2="1060" y2="300" stroke="${GRAY}" stroke-width="2" stroke-dasharray="4 12"/>
 </g>
 <g transform="translate(985 210)">
   <line x1="0" y1="0" x2="0" y2="-120" stroke="${PAPER}" stroke-width="4"/>
-  <path d="M0 -120 L90 -95 L0 -70 Z" fill="${LIME}"/>
+  <path d="M0 -120 L90 -95 L0 -70 Z" fill="${ELECTRIC_BLUE}"/>
 </g>
 <g font-family="monospace" font-size="17" fill="${GRAY}">
   <text x="205" y="672">1</text><text x="385" y="592">2</text><text x="565" y="502">3</text><text x="745" y="402">4</text><text x="925" y="282">5</text>
@@ -218,8 +218,8 @@ art['hero-vklad'] = frame('vkl', `
 <g transform="translate(930 180)">
   <ellipse cx="180" cy="0" rx="180" ry="44" fill="#161616" stroke="${PAPER}" stroke-width="2"/>
   <path d="M0 0 V420 A180 44 0 0 0 360 420 V0" fill="#0f0f0f" stroke="${PAPER}" stroke-width="2"/>
-  <path d="M0 210 Q90 180 180 210 T360 210 V420 A180 44 0 0 1 0 420 Z" fill="${LIME}" opacity=".82"/>
-  <ellipse cx="180" cy="210" rx="180" ry="44" fill="${LIME}" opacity=".95"/>
+  <path d="M0 210 Q90 180 180 210 T360 210 V420 A180 44 0 0 1 0 420 Z" fill="${ELECTRIC_BLUE}" opacity=".82"/>
+  <ellipse cx="180" cy="210" rx="180" ry="44" fill="${ELECTRIC_BLUE}" opacity=".95"/>
   <ellipse cx="180" cy="0" rx="180" ry="44" fill="none" stroke="${PAPER}" stroke-width="1.5"/>
 </g>
 <text x="120" y="160" font-family="monospace" font-size="20" letter-spacing="5" fill="${GRAY}">ВКЛАД ИЛИ НАКОПИТЕЛЬНЫЙ СЧЁТ</text>
@@ -237,13 +237,13 @@ art['hero-dolgi'] = frame('dlg', `
   <g stroke="${PAPER}" opacity=".6" transform="translate(530 410) rotate(-10)">
     <rect x="0" y="0" width="230" height="150" rx="75"/>
   </g>
-  <g stroke="${LIME}" transform="translate(680 490) rotate(14)">
+  <g stroke="${ELECTRIC_BLUE}" transform="translate(680 490) rotate(14)">
     <rect x="0" y="0" width="230" height="150" rx="75"/>
   </g>
 </g>
 <g transform="translate(1000 590)" opacity=".9">
-  <path d="M0 120 L110 40 L220 90 L360 -30" fill="none" stroke="${LIME}" stroke-width="4"/>
-  <circle cx="360" cy="-30" r="10" fill="${LIME}"/>
+  <path d="M0 120 L110 40 L220 90 L360 -30" fill="none" stroke="${ELECTRIC_BLUE}" stroke-width="4"/>
+  <circle cx="360" cy="-30" r="10" fill="${ELECTRIC_BLUE}"/>
   <path d="M0 120 L0 0" stroke="${LINE}"/>
   <path d="M0 120 L360 120" stroke="${LINE}"/>
 </g>
@@ -263,10 +263,10 @@ art['hero-portfel'] = frame('prt', `
   <rect x="600" y="520" width="90" height="180" fill="#1c1c1c" stroke="${PAPER}" stroke-width="2"/>
   <rect x="750" y="420" width="90" height="280" fill="#1c1c1c" stroke="${PAPER}" stroke-width="2"/>
   <rect x="900" y="360" width="90" height="340" fill="#1c1c1c" stroke="${PAPER}" stroke-width="2"/>
-  <rect x="1050" y="280" width="90" height="420" fill="${LIME}" opacity=".9"/>
+  <rect x="1050" y="280" width="90" height="420" fill="${ELECTRIC_BLUE}" opacity=".9"/>
 </g>
-<path d="M310 540 L470 470 L620 500 L790 390 L940 330 L1120 240" fill="none" stroke="${LIME}" stroke-width="4" stroke-dasharray="1 0"/>
-<g fill="${LIME}"><circle cx="310" cy="540" r="7"/><circle cx="470" cy="470" r="7"/><circle cx="620" cy="500" r="7"/><circle cx="790" cy="390" r="7"/><circle cx="940" cy="330" r="7"/><circle cx="1120" cy="240" r="11"/></g>
+<path d="M310 540 L470 470 L620 500 L790 390 L940 330 L1120 240" fill="none" stroke="${ELECTRIC_BLUE}" stroke-width="4" stroke-dasharray="1 0"/>
+<g fill="${ELECTRIC_BLUE}"><circle cx="310" cy="540" r="7"/><circle cx="470" cy="470" r="7"/><circle cx="620" cy="500" r="7"/><circle cx="790" cy="390" r="7"/><circle cx="940" cy="330" r="7"/><circle cx="1120" cy="240" r="11"/></g>
 <text x="120" y="150" font-family="monospace" font-size="20" letter-spacing="5" fill="${GRAY}">ПОРТФЕЛЬ / РИСК И ДОХОДНОСТЬ</text>
 `, 'Инвестиционный портфель: рост капитала');
 

@@ -32,18 +32,19 @@ if (canvas && shell && !reduceMotion) {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(28, 1, .1, 100);
-    camera.position.set(0, .15, 6.8);
+    camera.position.set(0, -7.2, .35);
+    camera.lookAt(0, 0, 0);
 
     scene.add(new THREE.HemisphereLight(0xe8e5de, 0x080808, 2.1));
     const key = new THREE.DirectionalLight(0xffffff, 4.6);
     key.position.set(-3, 4, 5);
     scene.add(key);
-    const lime = new THREE.PointLight(0xc9ff4d, 7, 8, 2);
-    lime.position.set(2.4, 1.2, 3.2);
-    scene.add(lime);
+    const blueLight = new THREE.PointLight(0x2589ff, 7, 8, 2);
+    blueLight.position.set(2.4, 1.2, 3.2);
+    scene.add(blueLight);
 
     const sculpture = new THREE.Group();
-    sculpture.rotation.set(-.35, -.42, .06);
+    sculpture.rotation.set(.08, .16, -.04);
     sculpture.scale.setScalar(1.18);
     scene.add(sculpture);
 
@@ -86,7 +87,7 @@ if (canvas && shell && !reduceMotion) {
       const dy = event.clientY - lastY;
       targetY += dx * .009;
       targetX += dy * .006;
-      targetX = THREE.MathUtils.clamp(targetX, -.9, .65);
+      targetX = THREE.MathUtils.clamp(targetX, -.9, .75);
       velocityY = dx * .009 / (dt / 16);
       velocityX = dy * .006 / (dt / 16);
       lastX = event.clientX;
@@ -112,13 +113,13 @@ if (canvas && shell && !reduceMotion) {
       if (event.key === 'ArrowDown') targetX += .1;
     });
     resetButton?.addEventListener('click', () => {
-      targetX = -.35;
-      targetY = -.42;
+      targetX = .08;
+      targetY = .16;
     });
     window.addEventListener('resize', resize, { passive: true });
     resize();
 
-    new GLTFLoader().load('assets/hero-sculpture-v2.glb', gltf => {
+    new GLTFLoader().load('assets/hero-staircase.glb', gltf => {
       gltf.scene.traverse(object => {
         if (!object.isMesh) return;
         object.castShadow = true;
