@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#0a0a0a"/>
+<rect x="0" y="0" width="800" height="900" fill="#111111"/>
+<rect x="800" y="0" width="800" height="900" fill="#171111"/>
+<line x1="800" y1="0" x2="800" y2="900" stroke="#303030" stroke-width="2"/>
+<text x="72" y="78" fill="#f0eee8" font-family="Arial,sans-serif" font-size="20" letter-spacing="5">KUZYAINVEST / ACCENT STUDY</text>
+<text x="872" y="78" fill="#f0eee8" font-family="Arial,sans-serif" font-size="20" letter-spacing="5">KUZYAINVEST / ACCENT STUDY</text>
+<text x="72" y="155" fill="#3157ff" font-family="Georgia,serif" font-size="62" font-style="italic">Cobalt</text>
+<text x="872" y="155" fill="#f04438" font-family="Georgia,serif" font-size="62" font-style="italic">Vermilion</text>
+<text x="72" y="194" fill="#8d8d8d" font-family="monospace" font-size="16" letter-spacing="2">#3157FF / CONFIDENT / DIGITAL</text>
+<text x="872" y="194" fill="#8d8d8d" font-family="monospace" font-size="16" letter-spacing="2">#F04438 / DIRECT / EDITORIAL</text>
+<rect x="72" y="242" width="656" height="400" rx="4" fill="#f0eee8"/>
+<rect x="872" y="242" width="656" height="400" rx="4" fill="#f0eee8"/>
+<text x="112" y="290" fill="#555555" font-family="monospace" font-size="13" letter-spacing="2">01 — ФИНАНСЫ БЕЗ ШУМА</text>
+<text x="912" y="290" fill="#555555" font-family="monospace" font-size="13" letter-spacing="2">01 — ФИНАНСЫ БЕЗ ШУМА</text>
+<text x="112" y="382" fill="#0a0a0a" font-family="Georgia,serif" font-size="66">Деньги</text>
+<text x="912" y="382" fill="#0a0a0a" font-family="Georgia,serif" font-size="66">Деньги</text>
+<text x="112" y="447" fill="#3157ff" font-family="Georgia,serif" font-size="66" font-style="italic">становятся</text>
+<text x="912" y="447" fill="#f04438" font-family="Georgia,serif" font-size="66" font-style="italic">становятся</text>
+<text x="112" y="504" fill="#0a0a0a" font-family="Georgia,serif" font-size="66">понятнее.</text>
+<text x="912" y="504" fill="#0a0a0a" font-family="Georgia,serif" font-size="66">понятнее.</text>
+<line x1="112" y1="554" x2="688" y2="554" stroke="#c7c5bf"/>
+<line x1="912" y1="554" x2="1488" y2="554" stroke="#c7c5bf"/>
+<circle cx="646" cy="360" r="50" fill="#0a0a0a" stroke="#3157ff" stroke-width="9"/>
+<circle cx="1446" cy="360" r="50" fill="#0a0a0a" stroke="#f04438" stroke-width="9"/>
+<path d="M620 379 L639 350 L649 363 L674 330" fill="none" stroke="#3157ff" stroke-width="7" stroke-linecap="round"/>
+<path d="M1420 379 L1439 350 L1449 363 L1474 330" fill="none" stroke="#f04438" stroke-width="7" stroke-linecap="round"/>
+<rect x="112" y="580" width="160" height="38" rx="19" fill="#3157ff"/>
+<rect x="912" y="580" width="160" height="38" rx="19" fill="#f04438"/>
+<text x="192" y="605" fill="#ffffff" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" letter-spacing="1">ОТКРЫТЬ</text>
+<text x="992" y="605" fill="#ffffff" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" letter-spacing="1">ОТКРЫТЬ</text>
+<text x="72" y="745" fill="#f0eee8" font-family="monospace" font-size="15" letter-spacing="2">COBALT BLUE</text>
+<text x="872" y="745" fill="#f0eee8" font-family="monospace" font-size="15" letter-spacing="2">VERMILION RED</text>
+<rect x="72" y="770" width="92" height="58" fill="#3157ff"/>
+<rect x="872" y="770" width="92" height="58" fill="#f04438"/>
+<text x="184" y="807" fill="#f0eee8" font-family="monospace" font-size="20">#3157FF</text>
+<text x="984" y="807" fill="#f0eee8" font-family="monospace" font-size="20">#F04438</text>
+</svg>
