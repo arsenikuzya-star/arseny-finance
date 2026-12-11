@@ -2,6 +2,8 @@
   const ids = ['loan-amount', 'loan-rate', 'loan-years', 'loan-extra'];
   const fields = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
   const ranges = [...document.querySelectorAll('.loan-range')];
+  const earlyToggle = document.getElementById('early-toggle');
+  const earlyOptions = document.getElementById('early-options');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const money = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
   const formatMoney = value => `${money.format(Math.max(0, Math.round(value)))} ₽`;
@@ -74,7 +76,7 @@
     const principal = Math.max(10000, Number(fields['loan-amount'].value) || 0);
     const annualRate = Math.max(0, Number(fields['loan-rate'].value) || 0);
     const years = Math.min(30, Math.max(1, Number(fields['loan-years'].value) || 1));
-    const extra = Math.max(0, Number(fields['loan-extra'].value) || 0);
+    const extra = earlyToggle.checked ? Math.max(0, Number(fields['loan-extra'].value) || 0) : 0;
     const months = years * 12;
     const standard = simulate(principal, annualRate, months);
     const accelerated = simulate(principal, annualRate, months, extra);
@@ -113,7 +115,9 @@
     const dotBalance = earlyValues[dotMonth] ?? 0;
     document.getElementById('chart-dot').setAttribute('cx', String(600 * dotMonth / months));
     document.getElementById('chart-dot').setAttribute('cy', String(200 - 200 * dotBalance));
-    document.getElementById('saving-highlight').classList.toggle('has-saving', monthsSaved > 0);
+    document.getElementById('saving-highlight').classList.toggle('has-saving', earlyToggle.checked && monthsSaved > 0);
+    document.getElementById('saving-label').textContent = earlyToggle.checked ? 'Процентов можно не платить' : 'Экономия на процентах';
+    document.getElementById('comparison-chart').classList.toggle('no-early', !earlyToggle.checked);
     updateRangeVisuals();
     if (hasInteracted && typeof ym === 'function') ym(114938252, 'reachGoal', 'tool_calculate', { tool: 'credit_calculator' });
   }
@@ -121,11 +125,13 @@
   ranges.forEach(range => {
     const field = fields[range.dataset.for];
     range.addEventListener('input', () => {
+      if (range.disabled) return;
       hasInteracted = true;
       field.value = range.value;
       update();
     });
     field.addEventListener('input', () => {
+      if (field.disabled) return;
       hasInteracted = true;
       const min = Number(field.min);
       const max = Number(field.max);
@@ -134,6 +140,7 @@
       update();
     });
     field.addEventListener('change', () => {
+      if (field.disabled) return;
       const min = Number(field.min);
       const max = Number(field.max);
       field.value = String(Math.min(max, Math.max(min, Number(field.value) || min)));
@@ -142,11 +149,26 @@
     });
   });
 
+  earlyToggle.addEventListener('change', () => {
+    const enabled = earlyToggle.checked;
+    fields['loan-extra'].disabled = !enabled;
+    ranges.find(range => range.dataset.for === 'loan-extra').disabled = !enabled;
+    earlyOptions.setAttribute('aria-hidden', String(!enabled));
+    earlyOptions.classList.toggle('is-open', enabled);
+    hasInteracted = true;
+    update();
+  });
+
   document.getElementById('loan-reset').addEventListener('click', () => {
     fields['loan-amount'].value = '5000000';
     fields['loan-rate'].value = '18';
     fields['loan-years'].value = '20';
     fields['loan-extra'].value = '20000';
+    earlyToggle.checked = false;
+    fields['loan-extra'].disabled = true;
+    ranges.find(range => range.dataset.for === 'loan-extra').disabled = true;
+    earlyOptions.setAttribute('aria-hidden', 'true');
+    earlyOptions.classList.remove('is-open');
     ranges.forEach(range => { range.value = fields[range.dataset.for].value; });
     update();
   });

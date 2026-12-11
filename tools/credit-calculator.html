@@ -60,12 +60,6 @@
         <label class="loan-field" for="loan-years"><span>Срок кредита</span><span class="loan-input-wrap"><input id="loan-years" type="number" min="1" max="30" step="1" value="20" inputmode="numeric"><span>лет</span></span></label>
         <input class="loan-range" data-for="loan-years" type="range" min="1" max="30" step="1" value="20" aria-label="Срок кредита в годах">
 
-        <div class="early-payment">
-          <div class="early-heading"><span>Досрочное погашение</span><span class="early-tag">Сократить срок</span></div>
-          <p>Эта сумма добавляется к обычному платежу каждый месяц и целиком уменьшает основной долг.</p>
-          <label class="loan-field" for="loan-extra"><span>Дополнительно в месяц</span><span class="loan-input-wrap"><input id="loan-extra" type="number" min="0" max="10000000" step="5000" value="20000" inputmode="numeric"><span>₽</span></span></label>
-          <input class="loan-range" data-for="loan-extra" type="range" min="0" max="300000" step="1000" value="20000" aria-label="Дополнительный ежемесячный платёж">
-        </div>
         <p class="input-hint">Меняйте значения — расчёт обновится сразу.</p>
       </div>
 
@@ -73,10 +67,23 @@
         <div class="result-topline"><span>Ваш результат</span><span class="live-indicator"><i></i>Живой расчёт</span></div>
         <div class="result-primary"><span>Ежемесячный платёж без досрочных взносов</span><strong id="monthly-payment">—</strong></div>
 
-        <div class="comparison-chart" aria-label="Визуальное сравнение выплаты кредита">
-          <div class="chart-title"><span>Как уменьшается долг</span><span class="chart-caption">остаток основного долга</span></div>
+        <div class="early-payment-panel">
+          <label class="early-toggle" for="early-toggle">
+            <input id="early-toggle" type="checkbox">
+            <span class="toggle-track" aria-hidden="true"><i></i></span>
+            <span><b>Учитывать досрочное погашение</b><small>Сохраняем платёж и сокращаем срок кредита</small></span>
+          </label>
+          <div class="early-options" id="early-options" aria-hidden="true">
+            <div class="early-heading"><span>Дополнительный взнос каждый месяц</span><span class="early-tag">В тело кредита</span></div>
+            <label class="loan-field" for="loan-extra"><span>Добавлять к платежу</span><span class="loan-input-wrap"><input id="loan-extra" type="number" min="0" max="10000000" step="5000" value="20000" inputmode="numeric" disabled><span>₽</span></span></label>
+            <input class="loan-range" data-for="loan-extra" type="range" min="0" max="300000" step="1000" value="20000" aria-label="Дополнительный ежемесячный платёж" disabled>
+          </div>
+        </div>
+
+        <div class="comparison-chart" id="comparison-chart" aria-label="Визуальное сравнение выплаты кредита">
+          <div class="chart-title"><span>Сколько долга останется</span><span class="chart-caption">ниже = ближе к нулю</span></div>
           <div class="chart-visual" id="chart-visual">
-            <div class="chart-grid"><span>100%</span><span>50%</span><span>0%</span></div>
+            <div class="chart-grid"><span>весь долг</span><span>половина</span><span>0 ₽</span></div>
             <svg class="loan-chart" viewBox="0 0 600 220" role="img" aria-labelledby="chart-title chart-description" preserveAspectRatio="none">
               <title id="chart-title">Сравнение графиков погашения</title>
               <desc id="chart-description">Баланс кредита при обычных и досрочных платежах</desc>
@@ -90,9 +97,10 @@
             <div class="chart-x-labels"><span>сейчас</span><span id="chart-mid">—</span><span id="chart-end">—</span></div>
           </div>
           <div class="chart-legend"><span><i class="legend-standard"></i>Обычный график</span><span><i class="legend-early"></i>С досрочными взносами</span></div>
+          <p class="chart-explain">Линия показывает остаток основного долга по месяцам. Если она быстрее приходит к нулю, кредит закрывается раньше.</p>
         </div>
 
-        <div class="saving-highlight" id="saving-highlight"><span class="saving-icon" aria-hidden="true">↘</span><div><span>Процентов можно не платить</span><strong id="interest-saving">—</strong></div><p id="time-saving">Добавьте досрочный платёж, чтобы сравнить.</p></div>
+        <div class="saving-highlight" id="saving-highlight"><span class="saving-icon" aria-hidden="true">↘</span><div><span id="saving-label">Экономия на процентах</span><strong id="interest-saving">—</strong></div><p id="time-saving">Включите досрочное погашение, чтобы сравнить сценарии.</p></div>
 
         <div class="result-breakdown">
           <div><span>Переплата без досрочных</span><strong id="interest-standard">—</strong></div>
