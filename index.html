@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Арсений Кузнецов — понятные финансы</title>
-  <meta name="description" content="Понятно о личных финансах, накоплениях, банковских продуктах и инвестициях для жителей России. 18 подробных материалов с примерами и проверкой источников.">
+  <meta name="description" content="Понятно о личных финансах, накоплениях, банковских продуктах и инвестициях для жителей России. Практические разборы и интерактивные инструменты без обещаний лёгких денег.">
   <meta name="theme-color" content="#0a0a0a">
   <meta property="og:title" content="Арсений Кузнецов — понятные финансы">
   <meta property="og:description" content="Финансовая грамотность без сложных слов: бюджет, банки, налоги, инвестиции.">
@@ -56,25 +56,31 @@
         <p class="hero-lead">Подробные разборы личных финансов, банковских продуктов, налогов и инвестиций. С примерами, цифрами и без обещаний лёгких денег.</p>
         <div class="hero-actions">
           <a class="circle-arrow" href="#materials" aria-label="Перейти к статьям">↘</a>
-          <a class="hero-secondary" href="articles/inflyaciya.html">Начать с инфляции</a>
+          <a class="hero-secondary" href="tools/credit-calculator.html">Открыть калькулятор</a>
         </div>
         <div class="hero-stats">
-          <div><strong>18</strong><span>материалов</span></div>
+          <div><strong>01</strong><span>инструмент</span></div>
           <div><strong>3–9</strong><span>минут на чтение</span></div>
           <div><strong>0 ₽</strong><span>доступ ко всем</span></div>
         </div>
       </div>
       <div class="hero-art reveal">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="hero-card">
-          <div class="card-noise"></div>
-          <span class="card-label">01 / 2026</span>
-          <strong>Личные<br><i>финансы</i></strong>
-          <span class="card-caption">Собираем систему,<br>а не ищем волшебную кнопку.</span>
-          <div class="card-stamp">АК</div>
+        <div class="hero-model-shell" data-hero-3d>
+          <canvas id="hero-3d-canvas" tabindex="0" aria-label="Интерактивная 3D-скульптура рубля и растущего графика. Проведите пальцем или мышью, чтобы повернуть объект."></canvas>
+          <div class="hero-model-label" aria-hidden="true"><span>₽</span><small>01 / 2026</small></div>
+          <div class="hero-model-hint" aria-hidden="true"><span>↔</span> потяните, чтобы повернуть</div>
+          <button class="hero-model-reset" id="hero-model-reset" type="button">Сбросить вид</button>
+          <div class="hero-model-fallback">
+            <div class="hero-card">
+              <div class="card-noise"></div>
+              <span class="card-label">01 / 2026</span>
+              <strong>Личные<br><i>финансы</i></strong>
+              <span class="card-caption">Собираем систему,<br>а не ищем волшебную кнопку.</span>
+              <div class="card-stamp">АК</div>
+            </div>
+          </div>
         </div>
-        <div class="floating-note">подумать<br><span>→</span></div>
+        <div class="floating-note">потянуть<br><span>↔</span></div>
       </div>
     </section>
 
@@ -85,159 +91,15 @@
         <div><p class="eyebrow">01 — Библиотека</p><h2>Статьи,<br><i>к которым</i> хочется<br>вернуться.</h2></div>
         <p class="section-intro">Не финансовые советы на все случаи жизни, а понятные объяснения, примеры и вопросы, которые стоит задать себе перед решением.</p>
       </div>
-      <div class="filter-row" role="group" aria-label="Фильтр материалов">
-        <button class="filter active" data-filter="all">Все</button>
-        <button class="filter" data-filter="budget">Бюджет</button>
-        <button class="filter" data-filter="bank">Банки</button>
-        <button class="filter" data-filter="invest">Инвестиции</button>
-        <button class="filter" data-filter="safety">Безопасность</button>
-      </div>
-      <div class="article-grid" id="article-grid">
-
-        <article class="article-card reveal" data-category="invest">
-          <div class="article-visual"><span>01</span><img src="assets/img/hero-inflyaciya.svg" alt="Стопка монет растворяется, одна монета подсвечена" width="1600" height="900" loading="lazy"></div>
-          <div class="article-meta"><span>Экономика</span><time>9 мин</time></div>
-          <h3>Инфляция: почему деньги дешевеют</h3>
-          <p>Как считают рост цен, кто теряет и что делать с накоплениями.</p>
-          <a href="articles/inflyaciya.html" class="read-link">Читать материал <span>↗</span></a>
-        </article>
-
-        <article class="article-card reveal" data-category="bank">
-          <div class="article-visual"><span>02</span><img src="assets/img/hero-ipoteka.svg" alt="Модель дома с лаймовой дверью" width="1600" height="900" loading="lazy"></div>
-          <div class="article-meta"><span>Банки</span><time>10 мин</time></div>
-          <h3>Ипотека: как не переплатить</h3>
-          <p>Взнос, нагрузка, ставка, страховка и досрочное погашение.</p>
-          <a href="articles/ipoteka.html" class="read-link">Читать материал <span>↗</span></a>
-        </article>
-
-        <article class="article-card reveal" data-category="bank">
-          <div class="article-visual"><span>03</span><img src="assets/img/hero-kreditnaya-karta.svg" alt="Чёрная банковская карта с лаймовой полосой" width="1600" height="900" loading="lazy"></div>
-          <div class="article-meta"><span>Банки</span><time>9 мин</time></div>
-          <h3>Кредитная карта без процентов</h3>
-          <p>Как работает льготный период и что его обнуляет.</p>
-          <a href="articles/kreditnaya-karta-bez-procentov.html" class="read-link">Читать материал <span>↗</span></a>
-        </article>
-
-        <article class="article-card reveal" data-category="budget">
-          <div class="article-visual"><span>04</span><img src="assets/img/hero-nalogovyj-vychet.svg" alt="Документы и круг с надписью 13 процентов" width="1600" height="900" loading="lazy"></div>
-          <div class="article-meta"><span>Налоги</span><time>10 мин</time></div>
-          <h3>Налоговый вычет: как вернуть 13%</h3>
-          <p>Виды вычетов, лимиты, документы и порядок подачи.</p>
-          <a href="articles/nalogovyj-vychet.html" class="read-link">Читать материал <span>↗</span></a>
-        </article>
-
-        <article class="article-card reveal" data-category="budget">
-          <div class="article-visual"><span>05</span><img src="assets/img/hero-samozanyatost.svg" alt="Телефон с графиком дохода и ноутбук" width="1600" height="900" loading="lazy"></div>
-          <div class="article-meta"><span>Налоги</span><time>9 мин</time></div>
-          <h3>Самозанятость: кому подходит</h3>
-          <p>Ставки 6% и 4%, лимит дохода и ограничения режима.</p>
-          <a href="articles/samozanyatost.html" class="read-link">Читать материал <span>↗</span></a>
-        </article>
-
-        <article class="article-card reveal" data-category="safety">
-          <div class="article-visual"><span>06</span><img src="assets/img/hero-strahovanie.svg" alt="Чёрный зонт с лаймовой ручкой" width="1600" height="900" loading="lazy"></div>
-          <div class="article-meta"><span>Страхование</span><time>9 мин</time></div>
-          <h3>Страхование: зачем нужно</h3>
-          <p>Какие риски страховать, а на чём не стоит переплачивать.</p>
-          <a href="articles/strahovanie.html" class="read-link">Читать материал <span>↗</span></a>
-        </article>
-
-        <article class="article-card reveal" data-category="budget">
-          <div class="article-visual"><span>07</span><img src="assets/img/hero-nakopit.svg" alt="Ступени из монет и флаг на вершине" width="1600" height="900" loading="lazy"></div>
-          <div class="article-meta"><span>Накопления</span><time>9 мин</time></div>
-          <h3>Как накопить на цель</h3>
-          <p>Сумма, срок, автоматический взнос и подходящий инструмент.</p>
-          <a href="articles/kak-nakopit-na-cel.html" class="read-link">Читать материал <span>↗</span></a>
-        </article>
-
-        <article class="article-card reveal" data-category="bank">
-          <div class="article-visual"><span>08</span><img src="assets/img/hero-vklad.svg" alt="Два сосуда с монетами и лаймовой жидкостью" width="1600" height="900" loading="lazy"></div>
-          <div class="article-meta"><span>Банки</span><time>9 мин</time></div>
-          <h3>Вклад или накопительный счёт</h3>
-          <p>Гибкость против ставки: что выбрать под свою задачу.</p>
-          <a href="articles/vklad-ili-nakopitelnyj-schet.html" class="read-link">Читать материал <span>↗</span></a>
-        </article>
-
-        <article class="article-card reveal" data-category="budget">
-          <div class="article-visual"><span>09</span><img src="assets/img/hero-dolgi.svg" alt="Цепь с одним лаймовым звеном" width="1600" height="900" loading="lazy"></div>
-          <div class="article-meta"><span>Долги</span><time>10 мин</time></div>
-          <h3>Как выйти из долгов</h3>
-          <p>Инвентаризация, стратегии, переговоры и типичные ловушки.</p>
-          <a href="articles/kak-vyjti-iz-dolgov.html" class="read-link">Читать материал <span>↗</span></a>
-        </article>
-
-        <article class="article-card reveal" data-category="invest">
-          <div class="article-visual"><span>10</span><img src="assets/img/hero-portfel.svg" alt="Столбцы роста и лаймовая линия" width="1600" height="900" loading="lazy"></div>
-          <div class="article-meta"><span>Инвестиции</span><time>11 мин</time></div>
-          <h3>Портфель начинающего инвестора</h3>
-          <p>Цель, срок, риск, диверсификация и комиссии.</p>
-          <a href="articles/portfel-nachinayushchego.html" class="read-link">Читать материал <span>↗</span></a>
-        </article>
-
-        <article class="article-card reveal" data-category="budget">
-          <div class="article-visual visual-paper"><span>11</span><div class="scribble">₽</div></div>
-          <div class="article-meta"><span>Бюджет</span><time>2 мин</time></div>
-          <h3>Как начать вести личный бюджет</h3>
-          <p>Простая система на первые 30 дней: без таблиц на 40 колонок.</p>
-          <a href="articles/lichnyj-byudzhet.html" class="read-link">Читать материал <span>↗</span></a>
-        </article>
-
-        <article class="article-card reveal" data-category="budget">
-          <div class="article-visual visual-grid"><span>12</span><div class="grid-lines"></div></div>
-          <div class="article-meta"><span>Накопления</span><time>2 мин</time></div>
-          <h3>Финансовая подушка: сколько нужно</h3>
-          <p>Зачем нужен резерв, как его посчитать и не потратить.</p>
-          <a href="articles/finansovaya-podushka.html" class="read-link">Читать материал <span>↗</span></a>
-        </article>
-
-        <article class="article-card reveal" data-category="bank">
-          <div class="article-visual visual-circle"><span>13</span><div class="circle-shape"></div></div>
-          <div class="article-meta"><span>Банки</span><time>2 мин</time></div>
-          <h3>Дебетовая или кредитная карта</h3>
-          <p>Как устроены карты и какие условия действительно важны.</p>
-          <a href="articles/debetovaya-ili-kreditnaya-karta.html" class="read-link">Читать материал <span>↗</span></a>
-        </article>
-
-        <article class="article-card reveal" data-category="invest">
-          <div class="article-visual visual-type"><span>14</span><strong>risk<br><i>/</i><br>return</strong></div>
-          <div class="article-meta"><span>Инвестиции</span><time>2 мин</time></div>
-          <h3>Что нужно понять до первой инвестиции</h3>
-          <p>Доходность, риск, срок и комиссии — четыре базовые вещи.</p>
-          <a href="articles/pervaya-investiciya.html" class="read-link">Читать материал <span>↗</span></a>
-        </article>
-
-        <article class="article-card reveal" data-category="safety">
-          <div class="article-visual visual-warning"><span>15</span><div>!</div></div>
-          <div class="article-meta"><span>Безопасность</span><time>2 мин</time></div>
-          <h3>Как распознать финансовое мошенничество</h3>
-          <p>Красные флаги, которые помогают остановиться вовремя.</p>
-          <a href="articles/finansovaya-bezopasnost.html" class="read-link">Читать материал <span>↗</span></a>
-        </article>
-
-        <article class="article-card reveal" data-category="bank">
-          <div class="article-visual visual-paper"><span>16</span><div class="scribble" style="color:#c9ff4d">%</div></div>
-          <div class="article-meta"><span>Банки</span><time>3 мин</time></div>
-          <h3>Как выбрать вклад: что важно кроме ставки</h3>
-          <p>Срок, капитализация, досрочное снятие и страхование.</p>
-          <a href="articles/kak-vybrat-vklad.html" class="read-link">Читать материал <span>↗</span></a>
-        </article>
-
-        <article class="article-card reveal" data-category="bank">
-          <div class="article-visual visual-grid"><span>17</span><div class="grid-lines"></div></div>
-          <div class="article-meta"><span>Кредиты</span><time>3 мин</time></div>
-          <h3>Кредитная история: что её портит</h3>
-          <p>Что видят банки, как проверить отчёт и исправить ошибки.</p>
-          <a href="articles/kreditnaya-istoriya.html" class="read-link">Читать материал <span>↗</span></a>
-        </article>
-
-        <article class="article-card reveal" data-category="budget">
-          <div class="article-visual visual-type"><span>18</span><strong>50<br><i>/</i><br>30</strong></div>
-          <div class="article-meta"><span>Бюджет</span><time>3 мин</time></div>
-          <h3>Правило 50/30/20: работает ли оно</h3>
-          <p>Простая схема распределения дохода и случаи, когда её надо менять.</p>
-          <a href="articles/pravilo-50-30-20.html" class="read-link">Читать материал <span>↗</span></a>
-        </article>
-
+      <div class="article-empty reveal">
+        <div class="article-empty-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="article-empty-copy">
+          <p class="eyebrow">Первый материал в работе</p>
+          <h3>Не заполняем сайт<br><i>ради количества.</i></h3>
+          <p>Первая статья появится здесь после исследования темы, проверки источников и подготовки инструмента, который действительно помогает принять решение.</p>
+          <a class="read-link" href="tools/credit-calculator.html">Пока открыть калькулятор <span>↗</span></a>
+        </div>
+        <div class="article-empty-side"><span>01</span><strong>Польза<br><i>сначала.</i></strong></div>
       </div>
     </section>
 
@@ -273,5 +135,6 @@
     <span class="copyright">© 2026</span>
   </footer>
   <script src="app.js"></script>
+  <script type="module" src="hero-3d.js"></script>
 </body>
 </html>
