@@ -74,18 +74,12 @@
       </div>
       <div class="hero-art reveal">
         <div class="hero-model-shell" data-hero-3d>
-          <canvas id="hero-3d-canvas" tabindex="0" aria-label="Интерактивная 3D-скульптура: лестница внутри открытого куба. Проведите пальцем или мышью, чтобы повернуть объект."></canvas>
-          <div class="hero-model-label" aria-hidden="true"><span>↗</span><small>SPIRAL / 2026</small></div>
-          <div class="hero-model-hint" aria-hidden="true"><span>↔</span> вращайте лестницу</div>
+          <canvas id="hero-3d-canvas" tabindex="0" aria-label="Бесконечный график из чёрно-белых частиц. Потяните мышью или пальцем, чтобы немного изменить ракурс."></canvas>
+          <div class="hero-model-label" aria-hidden="true"><span>↗</span><small>FLOW / 2026</small></div>
+          <div class="hero-model-hint" aria-hidden="true"><span>↔</span> мягко измените ракурс</div>
           <button class="hero-model-reset" id="hero-model-reset" type="button">Сбросить вид</button>
           <div class="hero-model-fallback">
-            <div class="hero-card">
-              <div class="card-noise"></div>
-              <span class="card-label">01 / 2026</span>
-              <strong>Личные<br><i>финансы</i></strong>
-              <span class="card-caption">Собираем систему,<br>а не ищем волшебную кнопку.</span>
-              <div class="card-stamp">АК</div>
-            </div>
+            <svg class="particle-fallback-chart" viewBox="0 0 600 420" aria-hidden="true"><path d="M30 270 C90 190 130 310 190 230 S300 145 345 220 S450 330 570 135"/><path d="M30 300 C95 218 150 338 205 262 S305 185 375 252 S465 350 570 178"/><g><path d="M110 200v130m-16-65h32v50H94zM220 140v150m-16-70h32v45h-32zM330 170v145m-16-65h32v43h-32zM440 170v135m-16-75h32v50h-32z"/></g></svg>
           </div>
         </div>
         <div class="floating-note">деньги в движении<br><span>↔</span></div>
@@ -143,6 +137,6 @@
     <span class="copyright">© 2026</span>
   </footer>
   <script src="app.js"></script>
-  <script type="module" src="hero-3d.js?v=8f78355"></script>
+  <script type="module" src="hero-3d.js?v=particle-chart-1"></script>
 </body>
 </html>
