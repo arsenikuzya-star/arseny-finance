@@ -40,9 +40,19 @@ if (canvas && shell && !reduced) {
       return { a, p: new THREE.Vector3(Math.cos(a) * 1.38, Math.sin(a) * 1.38, .28 + i * .085) };
     });
     const loader = new GLTFLoader();
-    loader.load('assets/hero-staircase.glb', gltf => {
+    loader.load('assets/hero-staircase.glb?v=4ef4622', gltf => {
       gltf.scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
       sculpture.add(gltf.scene);
+      const box = new THREE.Box3().setFromObject(gltf.scene);
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      gltf.scene.position.sub(center);
+      sculpture.position.z = -size.z * .5;
+      controls.target.set(0, 0, 0);
+      const fit = Math.max(size.x, size.y, size.z) * 1.7;
+      camera.position.set(fit * .95, -fit * 1.12, fit * .7);
+      camera.near = Math.max(.01, fit / 100); camera.far = fit * 20;
+      camera.lookAt(0, 0, 0); camera.updateProjectionMatrix(); controls.saveState();
       shell.classList.add('asset-ready');
     }, undefined, () => shell.classList.add('no-webgl'));
 
