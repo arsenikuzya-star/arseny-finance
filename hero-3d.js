@@ -20,7 +20,7 @@ if (canvas && shell && !reduced) {
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(30, 1, .05, 100);
+    const camera = new THREE.PerspectiveCamera(23, 1, .05, 100);
     camera.position.set(5.7, -6.9, 4.3);
     camera.lookAt(0, 0, 1.9);
     const controls = new OrbitControls(camera, canvas);
@@ -32,7 +32,7 @@ if (canvas && shell && !reduced) {
 
     scene.add(new THREE.HemisphereLight(0xf4f2ec, 0x07080b, 2.2));
     const key = new THREE.DirectionalLight(0xffffff, 4.5); key.position.set(-4, -5, 8); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); scene.add(key);
-    const rim = new THREE.PointLight(0x2589ff, 2.5, 9, 2); rim.position.set(3, 1, 4); scene.add(rim);
+    const rim = new THREE.PointLight(0x2589ff, 1.15, 8, 2); rim.position.set(3, 1, 4); scene.add(rim);
     const sculpture = new THREE.Group(); sculpture.rotation.set(0, 0, 0); scene.add(sculpture);
 
     let route = Array.from({ length: 44 }, (_, i) => {
@@ -72,7 +72,7 @@ if (canvas && shell && !reduced) {
       const hFov = 2 * Math.atan(Math.tan(vFov * .5) * Math.max(1, camera.aspect));
       const limitingFov = Math.min(vFov, hFov);
       const distance = radius / Math.sin(limitingFov * .5) * 1.18;
-      camera.position.set(distance * .9, distance * .28, distance * 1.05);
+      camera.position.set(distance * .74, distance * .22, distance * .9);
       camera.near = Math.max(.01, distance / 100); camera.far = distance * 10;
       camera.lookAt(focus); camera.updateProjectionMatrix(); controls.saveState();
       shell.classList.add('asset-ready');

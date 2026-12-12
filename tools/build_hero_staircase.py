@@ -60,8 +60,9 @@ def main():
     world.node_tree.nodes['Background'].inputs['Strength'].default_value=.22
 
     stone=mat('M_Stair_Limestone',(0.74,.73,.69),0,.33)
-    edge=mat('M_Stair_Edge',(.16,.17,.19),.72,.24)
-    steel=mat('M_Black_Steel',(.018,.022,.028),.9,.2)
+    edge=mat('M_Stair_Edge',(.11,.12,.14),.58,.3)
+    # A graphite satin finish keeps the rails legible on a near-black web hero.
+    steel=mat('M_Black_Steel',(.12,.14,.17),.68,.28)
     dark=mat('M_Concrete_Dark',(.055,.06,.07),.05,.5)
     blue=mat('M_Electric_Blue',(.035,.27,1),.3,.2)
 
