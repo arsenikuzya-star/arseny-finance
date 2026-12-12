@@ -47,7 +47,7 @@ if (canvas && shell && !reduced) {
       const box = new THREE.Box3().setFromObject(gltf.scene);
       const center = box.getCenter(new THREE.Vector3());
       const size = box.getSize(new THREE.Vector3());
-      gltf.scene.position.sub(center);
+      sculpture.position.sub(center);
       route.forEach(point => point.p.sub(center));
       const focus = new THREE.Vector3(0, 0, 0);
       controls.target.copy(focus);
