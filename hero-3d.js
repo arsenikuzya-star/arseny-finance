@@ -35,28 +35,48 @@ if (canvas && shell && !reduced) {
     const rim = new THREE.PointLight(0x2589ff, 2.5, 9, 2); rim.position.set(3, 1, 4); scene.add(rim);
     const sculpture = new THREE.Group(); sculpture.rotation.set(0, 0, 0); scene.add(sculpture);
 
-    const route = Array.from({ length: 44 }, (_, i) => {
+    let route = Array.from({ length: 44 }, (_, i) => {
       const a = i / 44 * Math.PI * 2 * 2.25;
       return { a, p: new THREE.Vector3(Math.cos(a) * 1.38, .28 + i * .085, Math.sin(a) * 1.38) };
     });
     const loader = new GLTFLoader();
     loader.load('assets/hero-staircase.glb?v=4ef4622', gltf => {
       gltf.scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-      // GLTFLoader converts Blender Z-up into glTF/Three Y-up by rotating the imported root.
       sculpture.add(gltf.scene);
+      sculpture.updateMatrixWorld(true);
       const box = new THREE.Box3().setFromObject(gltf.scene);
       const center = box.getCenter(new THREE.Vector3());
       const size = box.getSize(new THREE.Vector3());
       sculpture.position.sub(center);
-      route.forEach(point => point.p.sub(center));
+      sculpture.updateMatrixWorld(true);
+
+      // Read the centers of the exported treads themselves. This keeps the actor on
+      // the actual Blender mesh even when glTF applies Blender's Z-up conversion.
+      const stepPoints = [];
+      gltf.scene.traverse(o => {
+        const match = /^Step_(\d+)$/.exec(o.name);
+        if (!match) return;
+        const world = o.getWorldPosition(new THREE.Vector3());
+        const local = sculpture.worldToLocal(world);
+        local.y += .095; // tread top + actor's small clearance
+        stepPoints[Number(match[1])] = local;
+      });
+      if (stepPoints.length === 44 && stepPoints.every(Boolean)) {
+        route = stepPoints.map((p, i) => ({ a: i / stepPoints.length * Math.PI * 2, p }));
+      }
+
       const focus = new THREE.Vector3(0, 0, 0);
       controls.target.copy(focus);
       const radius = Math.max(size.x, size.y, size.z) * .5;
-      const distance = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov * .46));
-      camera.position.set(distance * .78, distance * .38, distance * 1.12);
+      const vFov = THREE.MathUtils.degToRad(camera.fov);
+      const hFov = 2 * Math.atan(Math.tan(vFov * .5) * Math.max(1, camera.aspect));
+      const limitingFov = Math.min(vFov, hFov);
+      const distance = radius / Math.sin(limitingFov * .5) * 1.18;
+      camera.position.set(distance * .9, distance * .28, distance * 1.05);
       camera.near = Math.max(.01, distance / 100); camera.far = distance * 10;
       camera.lookAt(focus); camera.updateProjectionMatrix(); controls.saveState();
       shell.classList.add('asset-ready');
+      shell.dataset.staircaseLoaded = 'true';
     }, undefined, () => shell.classList.add('no-webgl'));
 
     const black = new THREE.MeshStandardMaterial({ color: 0x15171c, roughness: .62, metalness: .18 });
