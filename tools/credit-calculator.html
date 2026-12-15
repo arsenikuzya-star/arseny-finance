@@ -80,24 +80,44 @@
           </div>
         </div>
 
-        <div class="comparison-chart" id="comparison-chart" aria-label="Визуальное сравнение выплаты кредита">
-          <div class="chart-title"><span>Сколько долга останется</span><span class="chart-caption">ниже = ближе к нулю</span></div>
+        <div class="comparison-chart" id="comparison-chart" aria-label="График остатка долга">
+          <div class="chart-title"><span>Остаток долга, млн ₽</span><span class="chart-caption">ниже — долг меньше</span></div>
           <div class="chart-visual" id="chart-visual">
-            <div class="chart-grid"><span>весь долг</span><span>половина</span><span>0 ₽</span></div>
-            <svg class="loan-chart" viewBox="0 0 600 220" role="img" aria-labelledby="chart-title chart-description" preserveAspectRatio="none">
-              <title id="chart-title">Сравнение графиков погашения</title>
-              <desc id="chart-description">Баланс кредита при обычных и досрочных платежах</desc>
-              <defs><linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4f2ec" stop-opacity=".2"/><stop offset="1" stop-color="#f4f2ec" stop-opacity="0"/></linearGradient></defs>
-              <path id="area-standard" class="chart-area" d=""></path>
-              <path id="line-standard" class="chart-line chart-line-standard" d=""></path>
+            <svg class="loan-chart" id="loan-chart" viewBox="0 0 600 246" role="img" aria-labelledby="chart-title chart-description">
+              <title id="chart-title">Остаток долга по месяцам</title>
+              <desc id="chart-description">График остатка основного долга при обычном графике и с досрочными взносами.</desc>
+              <defs>
+                <linearGradient id="chart-fill-standard" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f4f2ec" stop-opacity=".15"/>
+                  <stop offset="1" stop-color="#f4f2ec" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="chart-fill-early" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2589FF" stop-opacity=".32"/>
+                  <stop offset=".62" stop-color="#2589FF" stop-opacity=".09"/>
+                  <stop offset="1" stop-color="#2589FF" stop-opacity=".01"/>
+                </linearGradient>
+              </defs>
+              <g id="chart-grid"></g>
+              <path id="area-standard" class="chart-area chart-area-standard" d=""></path>
               <path id="area-early" class="chart-area chart-area-early" d=""></path>
+              <path id="line-standard" class="chart-line chart-line-standard" d=""></path>
+              <path id="line-early-glow" class="chart-line-glow" d=""></path>
               <path id="line-early" class="chart-line chart-line-early" d=""></path>
-              <circle id="chart-dot" r="5" cx="0" cy="0"></circle>
+              <g id="chart-endpoints"></g>
+              <g id="chart-labels"></g>
+              <g id="chart-guide" class="chart-guide" aria-hidden="true">
+                <line id="chart-guide-line" x1="0" y1="0" x2="0" y2="0"></line>
+                <circle id="chart-guide-standard" r="3.2" cx="0" cy="0"></circle>
+                <circle id="chart-guide-early" r="3.8" cx="0" cy="0"></circle>
+              </g>
             </svg>
-            <div class="chart-x-labels"><span>сейчас</span><span id="chart-mid">—</span><span id="chart-end">—</span></div>
+            <div class="chart-tooltip" id="chart-tooltip" aria-hidden="true"></div>
           </div>
-          <div class="chart-legend"><span><i class="legend-standard"></i>Обычный график</span><span><i class="legend-early"></i>С досрочными взносами</span></div>
-          <p class="chart-explain">Линия показывает остаток основного долга по месяцам. Если она быстрее приходит к нулю, кредит закрывается раньше.</p>
+          <div class="chart-legend">
+            <span><i class="legend-standard"></i><span id="legend-standard-text">Обычный график</span></span>
+            <span class="legend-early-item"><i class="legend-early"></i><span id="legend-early-text">С досрочными взносами</span></span>
+          </div>
+          <p class="chart-explain">Остаток основного долга по месяцам. Наведите курсор или проведите по графику, чтобы увидеть сумму долга в конкретный месяц. Чем раньше линия приходит к нулю, тем быстрее закрывается кредит.</p>
         </div>
 
         <div class="saving-highlight" id="saving-highlight"><span class="saving-icon" aria-hidden="true">↘</span><div><span id="saving-label">Экономия на процентах</span><strong id="interest-saving">—</strong></div><p id="time-saving">Включите досрочное погашение, чтобы сравнить сценарии.</p></div>
