@@ -3,6 +3,7 @@
 Рабочий проект финансового медиа для жителей России: понятные статьи, разборы и интерактивные инструменты о личных финансах, банковских продуктах, налогах и инвестициях.
 
 - Сайт: https://kuzyainvest.ru
+- Бренд: Kuzyainvest
 - Владелец и автор: Арсений Кузнецов
 - Хостинг: GitHub Pages
 - Репозиторий: `arsenikuzya-star/arseny-finance`
@@ -18,16 +19,17 @@
 
 ## Текущее состояние (15 декабря 2026)
 
-- 8 HTML-страниц: главная, «Об авторе», «Контакты», «Партнёрские отношения», «Данные», 404, калькулятор и первая статья.
-- Первый инструмент: калькулятор кредита и досрочного погашения — `tools/credit-calculator.html`.
-- Первая статья: «Досрочное погашение кредита: что выгоднее — срок или платёж» — `articles/dosrochnoe-pogashenie-kredita.html`.
-- Визуальный шаблон статьи: `templates/article.html` и раздел 13 документа `03 — Визуальный стиль и UX`.
+- Чистые URL без `.html`: 10 публичных страниц — главная `/`, `about/`, `contacts/`, `disclosure/`, `privacy/`, `404.html`, каталог `tools/`, `tools/credit-calculator/`, `tools/emergency-fund-simulator/`, `articles/dosrochnoe-pogashenie-kredita/`. Старые `.html`-адреса сохранены как 6 редирект-заглушек.
+- Инструменты: калькулятор кредита и досрочного погашения (`tools/credit-calculator/`) и симулятор финансовой подушки (`tools/emergency-fund-simulator/`); каталог — `tools/index.html`.
+- Первая статья: «Досрочное погашение кредита: что выгоднее — срок или платёж» — `articles/dosrochnoe-pogashenie-kredita/index.html`.
+- Визуальный шаблон статьи: `templates/article.html` и разделы 13–14 документа `03 — Визуальный стиль и UX`; в статье есть оглавление `.article-toc`.
 - На главной — интерактивный 3D-герой с частицами рыночного графика (`hero-3d.js`).
 - Тёмный визуальный стиль с синим акцентом `#2589FF`, адаптивная вёрстка, поддержка `prefers-reduced-motion`.
-- Метатеги, canonical, Open Graph, JSON-LD, `sitemap.xml` (7 URL), `robots.txt`.
-- Яндекс Метрика `114938252` на всех страницах; цели `partner_click`, `tool_open`, `tool_calculate`.
-- Права подтверждены в Яндекс Вебмастере, Google Search Console и Яндекс Дистрибуции; sitemap добавлен, индексация ожидается.
-- Партнёрские ссылки, реальная почта и рабочая подписка пока не подключены.
+- Метатеги, canonical, полный Open Graph с PNG-превью 1200×630, JSON-LD, `sitemap.xml` (9 URL), `robots.txt`, иконки сайта и `site.webmanifest`.
+- Яндекс Метрика `114938252` на всех 10 публичных страницах; события `partner_click`, `tool_open`, `tool_calculate` отправляются из кода.
+- Права подтверждены в Яндекс Вебмастере, Google Search Console и Яндекс Дистрибуции; после перехода на чистые URL нужно заново отправить sitemap, индексация ожидается.
+- Партнёрские ссылки, реальная почта (`hello@example.ru`) и рабочая подписка пока не подключены.
+- В работе — черновик второй статьи о финансовой подушке (публикация после согласования).
 
 ## Документация
 
@@ -35,16 +37,24 @@
 
 Краткие правила и чек-листы для работы — в `AGENTS.md`.
 
+Старые документы, скрипты и ассеты — в `archive/` (не руководство, см. `archive/README.md`).
+
 ## Структура
 
 - `index.html` — главная страница.
-- `about.html`, `contacts.html`, `disclosure.html`, `privacy.html` — служебные страницы.
-- `tools/credit-calculator.html`, `tools/credit-calculator.js` — первый инструмент.
-- `assets/` — изображения, SVG и 3D-ассеты.
+- `about/`, `contacts/`, `disclosure/`, `privacy/` — служебные страницы (папки с `index.html`).
+- `tools/index.html` — каталог инструментов.
+- `tools/credit-calculator/`, `tools/emergency-fund-simulator/` — инструменты (HTML + JS рядом).
+- `articles/<slug>/index.html` — статьи; `templates/article.html` — каркас статьи.
+- `assets/img/` — SVG-обложки, иллюстрации, карточка, PNG-превью 1200×630 для Open Graph.
 - `styles.css`, `app.js`, `hero-3d.js` — стили и интерактив.
-- `sitemap.xml`, `robots.txt`, `404.html` — техническая база.
-- `Kuzyainvest_Docs/` — проектная документация.
+- `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` — иконки и manifest.
+- `sitemap.xml`, `robots.txt`, `404.html`, `CNAME`, `.nojekyll` — техническая база.
+- `tools/qa.js` — автоматическая проверка (`node tools/qa.js`).
+- `tools/make-early-repayment-art.py`, `tools/make-brand-icons.py` — генераторы графики и иконок.
+- `*.html` в корне и в подпапках (`about.html`, `tools/credit-calculator.html` и т. п.) — редирект-заглушки старых адресов, не удалять до завершения переобхода.
+- `Kuzyainvest_Docs/` — проектная документация; `archive/` — архив.
 
 ## Деплой
 
-Изменения вносятся в ветку `main`, проверяются и отправляются в `origin`. GitHub Pages публикует обновление автоматически. После отправки проверяется живой URL.
+Изменения вносятся в ветку `main`, проверяются (`node tools/qa.js`, `node --check` для JS) и отправляются в `origin`. GitHub Pages публикует обновление автоматически. После отправки проверяется живой URL.

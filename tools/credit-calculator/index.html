@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор кредита и досрочного погашения — Kuzyainvest</title>
+  <meta name="description" content="Рассчитайте ежемесячный платёж, переплату и экономию процентов при досрочном погашении кредита или ипотеки. График остатка долга и срок закрытия кредита.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:title" content="Калькулятор кредита и досрочного погашения — Kuzyainvest">
+  <meta property="og:description" content="Посчитайте платёж, переплату и срок закрытия кредита. Включите досрочные взносы и посмотрите на график остатка долга.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kuzyainvest.ru/tools/credit-calculator/">
+  <meta property="og:image" content="https://kuzyainvest.ru/assets/img/og-early-repayment.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Калькулятор кредита и досрочного погашения Kuzyainvest">
+  <meta property="og:site_name" content="Kuzyainvest">
+  <meta property="og:locale" content="ru_RU">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"Калькулятор кредита и досрочного погашения",
+    "url":"https://kuzyainvest.ru/tools/credit-calculator/",
+    "applicationCategory":"FinanceApplication",
+    "operatingSystem":"Any",
+    "inLanguage":"ru",
+    "description":"Расчёт аннуитетного платежа, переплаты и экономии процентов при досрочном погашении кредита."
+  }
+  </script>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="canonical" href="https://kuzyainvest.ru/tools/credit-calculator/">
+  <!-- Yandex.Metrika counter -->
+  <script>
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return;}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+    ym(114938252,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/114938252" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="На главную"><span class="brand-mark">АК</span><span>Арсений<br><em>Кузнецов</em></span></a>
+    <nav class="desktop-nav" aria-label="Основная навигация"><a href="../../#materials">Статьи</a><a href="../">Инструменты</a><a href="../../about/">Об авторе</a><a href="../../#principles">Подход</a></nav>
+    <button class="menu-button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <main class="tool-page">
+    <section class="tool-intro container">
+      <a class="tool-back" href="../">← Все инструменты</a>
+      <p class="eyebrow"><span class="eyebrow-dot"></span>Интерактивный инструмент</p>
+      <h1>Кредит без<br><i>лишних процентов.</i></h1>
+      <p class="tool-lead">Поменяйте сумму, ставку или срок. Добавьте досрочный платёж и сразу увидите, сколько процентов можно не платить, если сокращать срок кредита.</p>
+    </section>
+
+    <section class="loan-tool container" aria-label="Калькулятор кредита">
+      <div class="loan-controls">
+        <div class="loan-control-heading"><span>Параметры кредита</span><button type="button" class="tool-reset" id="loan-reset">Сбросить</button></div>
+
+        <label class="loan-field" for="loan-amount"><span>Сумма кредита</span><span class="loan-input-wrap"><input id="loan-amount" type="number" min="10000" max="100000000" step="10000" value="5000000" inputmode="numeric"><span>₽</span></span></label>
+        <input class="loan-range" data-for="loan-amount" type="range" min="10000" max="30000000" step="10000" value="5000000" aria-label="Сумма кредита">
+
+        <label class="loan-field" for="loan-rate"><span>Ставка в год</span><span class="loan-input-wrap"><input id="loan-rate" type="number" min="0" max="60" step="0.1" value="18" inputmode="decimal"><span>%</span></span></label>
+        <input class="loan-range" data-for="loan-rate" type="range" min="0" max="40" step="0.1" value="18" aria-label="Процентная ставка">
+
+        <label class="loan-field" for="loan-years"><span>Срок кредита</span><span class="loan-input-wrap"><input id="loan-years" type="number" min="1" max="30" step="1" value="20" inputmode="numeric"><span>лет</span></span></label>
+        <input class="loan-range" data-for="loan-years" type="range" min="1" max="30" step="1" value="20" aria-label="Срок кредита в годах">
+
+        <p class="input-hint">Меняйте значения — расчёт обновится сразу.</p>
+      </div>
+
+      <div class="loan-results" aria-live="polite">
+        <div class="result-topline"><span>Ваш результат</span><span class="live-indicator"><i></i>Живой расчёт</span></div>
+        <div class="result-primary"><span>Ежемесячный платёж без досрочных взносов</span><strong id="monthly-payment">—</strong></div>
+
+        <div class="early-payment-panel">
+          <label class="early-toggle" for="early-toggle">
+            <input id="early-toggle" type="checkbox">
+            <span class="toggle-track" aria-hidden="true"><i></i></span>
+            <span><b>Учитывать досрочное погашение</b><small>Сохраняем платёж и сокращаем срок кредита</small></span>
+          </label>
+          <div class="early-options" id="early-options" aria-hidden="true">
+            <div class="early-heading"><span>Дополнительный взнос каждый месяц</span><span class="early-tag">В тело кредита</span></div>
+            <label class="loan-field" for="loan-extra"><span>Добавлять к платежу</span><span class="loan-input-wrap"><input id="loan-extra" type="number" min="0" max="10000000" step="5000" value="20000" inputmode="numeric" disabled><span>₽</span></span></label>
+            <input class="loan-range" data-for="loan-extra" type="range" min="0" max="300000" step="1000" value="20000" aria-label="Дополнительный ежемесячный платёж" disabled>
+          </div>
+        </div>
+
+        <div class="comparison-chart" id="comparison-chart" aria-label="График остатка долга">
+          <div class="chart-title"><span>Остаток долга, млн ₽</span><span class="chart-caption">ниже — долг меньше</span></div>
+          <div class="chart-visual" id="chart-visual">
+            <svg class="loan-chart" id="loan-chart" viewBox="0 0 600 246" role="img" aria-labelledby="chart-title chart-description">
+              <title id="chart-title">Остаток долга по месяцам</title>
+              <desc id="chart-description">График остатка основного долга при обычном графике и с досрочными взносами.</desc>
+              <defs>
+                <linearGradient id="chart-fill-standard" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f4f2ec" stop-opacity=".15"/>
+                  <stop offset="1" stop-color="#f4f2ec" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="chart-fill-early" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2589FF" stop-opacity=".32"/>
+                  <stop offset=".62" stop-color="#2589FF" stop-opacity=".09"/>
+                  <stop offset="1" stop-color="#2589FF" stop-opacity=".01"/>
+                </linearGradient>
+              </defs>
+              <g id="chart-grid"></g>
+              <path id="area-standard" class="chart-area chart-area-standard" d=""></path>
+              <path id="area-early" class="chart-area chart-area-early" d=""></path>
+              <path id="line-standard" class="chart-line chart-line-standard" d=""></path>
+              <path id="line-early-glow" class="chart-line-glow" d=""></path>
+              <path id="line-early" class="chart-line chart-line-early" d=""></path>
+              <g id="chart-endpoints"></g>
+              <g id="chart-labels"></g>
+              <g id="chart-guide" class="chart-guide" aria-hidden="true">
+                <line id="chart-guide-line" x1="0" y1="0" x2="0" y2="0"></line>
+                <circle id="chart-guide-standard" r="3.2" cx="0" cy="0"></circle>
+                <circle id="chart-guide-early" r="3.8" cx="0" cy="0"></circle>
+              </g>
+            </svg>
+            <div class="chart-tooltip" id="chart-tooltip" aria-hidden="true"></div>
+          </div>
+          <div class="chart-legend">
+            <span><i class="legend-standard"></i><span id="legend-standard-text">Обычный график</span></span>
+            <span class="legend-early-item"><i class="legend-early"></i><span id="legend-early-text">С досрочными взносами</span></span>
+          </div>
+          <p class="chart-explain">Остаток основного долга по месяцам. Наведите курсор или проведите по графику, чтобы увидеть сумму долга в конкретный месяц. Чем раньше линия приходит к нулю, тем быстрее закрывается кредит.</p>
+        </div>
+
+        <div class="saving-highlight" id="saving-highlight"><span class="saving-icon" aria-hidden="true">↘</span><div><span id="saving-label">Экономия на процентах</span><strong id="interest-saving">—</strong></div><p id="time-saving">Включите досрочное погашение, чтобы сравнить сценарии.</p></div>
+
+        <div class="result-breakdown">
+          <div><span>Переплата без досрочных</span><strong id="interest-standard">—</strong></div>
+          <div><span>Переплата с досрочными</span><strong id="interest-early">—</strong></div>
+          <div><span>Срок с досрочными</span><strong id="term-early">—</strong></div>
+        </div>
+        <p class="loan-note">Модель аннуитетного кредита с ежемесячным начислением процентов. Досрочный взнос вносится вместе с ежемесячным платежом и уменьшает основной долг; платёж сохраняется, срок сокращается. Фактический график банка может отличаться из-за дат, комиссий и условий договора.</p>
+      </div>
+    </section>
+
+    <section class="how-it-works container">
+      <p class="eyebrow">Что происходит с платежом</p>
+      <div class="how-grid"><h2>В начале больше процентов.<br><i>Потом — больше долга.</i></h2><div><p>В каждом аннуитетном платеже сначала закрываются проценты, начисленные на остаток долга. Остальное уменьшает основной долг — «тело» кредита.</p><p>Досрочный взнос сразу сокращает остаток. Значит, в следующем месяце проценты начисляются уже на меньшую сумму. Если продолжать платить прежний платёж и сокращать срок, кредит закрывается раньше.</p></div></div>
+    </section>
+    <p class="tool-disclaimer container">Расчёт информационный и не является предложением или индивидуальной финансовой рекомендацией.</p>
+  </main>
+  <footer class="site-footer container">
+    <a class="brand" href="../../"><span class="brand-mark">АК</span><span>Арсений<br><em>Кузнецов</em></span></a>
+    <div><a href="../../disclosure/">Партнёрские отношения</a><a href="../../privacy/">Данные</a><a href="../../contacts/">Контакты</a></div>
+    <span class="copyright">© 2026</span>
+  </footer>
+  <script src="../../app.js"></script>
+  <script src="credit-calculator.js"></script>
+</body>
+</html>

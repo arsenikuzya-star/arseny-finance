@@ -1,4 +1,10 @@
 <!doctype html>
+<!--
+  Каркас статьи. Файл статьи: articles/<slug>/index.html (чистый URL /articles/<slug>/).
+  Относительные пути ниже рассчитаны на эту глубину: ../../ — корень сайта.
+  Для статьи с 6+ разделами заполните оглавление .article-toc и проставьте id="#section-N" у H2.
+  Для og:image используйте PNG 1200×630 из assets/img/ (не SVG).
+-->
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -9,14 +15,19 @@
   <meta property="og:title" content="{{OG_TITLE}}">
   <meta property="og:description" content="{{OG_DESCRIPTION}}">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://kuzyainvest.ru/articles/{{SLUG}}.html">
-  <meta property="og:image" content="https://kuzyainvest.ru/assets/img/{{COVER_FILE}}">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="../favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <link rel="manifest" href="../site.webmanifest">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="canonical" href="https://kuzyainvest.ru/articles/{{SLUG}}.html">
+  <meta property="og:url" content="https://kuzyainvest.ru/articles/{{SLUG}}/">
+  <meta property="og:image" content="https://kuzyainvest.ru/assets/img/{{OG_IMAGE_FILE}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{OG_IMAGE_ALT}}">
+  <meta property="og:site_name" content="Kuzyainvest">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="canonical" href="https://kuzyainvest.ru/articles/{{SLUG}}/">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -25,14 +36,14 @@
         "@type": "Article",
         "headline": "{{TITLE}}",
         "description": "{{DESCRIPTION}}",
-        "image": "https://kuzyainvest.ru/assets/img/{{COVER_FILE}}",
+        "image": "https://kuzyainvest.ru/assets/img/{{OG_IMAGE_FILE}}",
         "datePublished": "{{YYYY-MM-DD}}",
         "dateModified": "{{YYYY-MM-DD}}",
         "inLanguage": "ru",
         "articleSection": "{{SECTION}}",
-        "author": { "@type": "Person", "name": "Арсений Кузнецов", "url": "https://kuzyainvest.ru/about.html" },
+        "author": { "@type": "Person", "name": "Арсений Кузнецов", "url": "https://kuzyainvest.ru/about/" },
         "publisher": { "@type": "Organization", "name": "Kuzyainvest", "url": "https://kuzyainvest.ru/" },
-        "mainEntityOfPage": "https://kuzyainvest.ru/articles/{{SLUG}}.html"
+        "mainEntityOfPage": "https://kuzyainvest.ru/articles/{{SLUG}}/"
       },
       {
         "@type": "BreadcrumbList",
@@ -50,32 +61,40 @@
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return;}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
     ym(114938252,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
   </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/114938252" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <!-- /Yandex.Metrika counter -->
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
   <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
-    <a class="brand" href="../index.html" aria-label="На главную"><span class="brand-mark">АК</span><span>Арсений<br><em>Кузнецов</em></span></a>
-    <nav class="desktop-nav" aria-label="Основная навигация"><a href="../index.html#materials">Статьи</a><a href="../tools/credit-calculator.html">Инструменты</a><a href="../about.html">Об авторе</a><a href="../index.html#principles">Подход</a></nav>
+    <a class="brand" href="../../" aria-label="На главную"><span class="brand-mark">АК</span><span>Арсений<br><em>Кузнецов</em></span></a>
+    <nav class="desktop-nav" aria-label="Основная навигация"><a href="../../#materials">Статьи</a><a href="../../tools/">Инструменты</a><a href="../../about/">Об авторе</a><a href="../../#principles">Подход</a></nav>
     <button class="menu-button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
   </header>
   <main class="container article-page">
-    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="../index.html">Главная</a><span>/</span><a href="../index.html#materials">Статьи</a><span>/</span><span>{{BREADCRUMB}}</span></nav>
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="../../">Главная</a><span>/</span><a href="../../#materials">Статьи</a><span>/</span><span>{{BREADCRUMB}}</span></nav>
     <p class="eyebrow">{{SECTION}} · {{READ_TIME}} минут</p>
     <h1>{{H1}}<br><i>{{H1_ITALIC}}</i></h1>
     <p class="article-lead">{{SHORT_ANSWER_AND_PROMISE}}</p>
     <div class="article-byline"><span>Автор: <b>Арсений Кузнецов</b></span><span>Обновлено: {{MONTH_YEAR}}</span><span>Проверено: {{CHECK_BASIS}}</span></div>
     <figure class="article-cover">
-      <img src="../assets/img/{{COVER_FILE}}" alt="{{COVER_ALT}}" width="1600" height="900">
+      <img src="../../assets/img/{{COVER_FILE}}" alt="{{COVER_ALT}}" width="1600" height="900">
       <figcaption>{{COVER_CAPTION}}</figcaption>
     </figure>
     <div class="article-body">
+      <details class="article-toc" open>
+        <summary><span class="article-toc-title">Содержание</span><span class="article-toc-meta">{{TOC_COUNT}} разделов</span></summary>
+        <ol class="article-toc-list">
+          <li><a href="#section-1"><span>01</span>{{QUESTION_OR_PROBLEM}}</a></li>
+          <li><a href="#section-2"><span>02</span>{{HOW_IT_WORKS}}</a></li>
+        </ol>
+      </details>
       <p>{{SHORT_ANSWER}}</p>
-      <h2>{{QUESTION_OR_PROBLEM}}</h2>
+      <h2 id="section-1">{{QUESTION_OR_PROBLEM}}</h2>
       <p>{{EXPLANATION}}</p>
       <div class="article-callout"><strong>Коротко</strong><br>{{KEY_TAKEAWAY}}</div>
-      <h2>{{HOW_IT_WORKS}}</h2>
+      <h2 id="section-2">{{HOW_IT_WORKS}}</h2>
       <p>{{EXPLANATION_WITH_EXAMPLE}}</p>
       <div class="article-compare">
         <div class="article-compare-item article-compare-item--accent"><span class="article-compare-label">Вариант 1</span><h3>{{OPTION_A}}</h3><p>{{OPTION_A_TEXT}}</p><ul><li>{{OPTION_A_POINT}}</li></ul></div>
@@ -85,7 +104,7 @@
         <table class="article-table"><thead><tr><th>{{COLUMN_1}}</th><th>{{COLUMN_2}}</th></tr></thead><tbody><tr><td>{{CELL_1}}</td><td>{{CELL_2}}</td></tr></tbody></table>
       </div>
       <figure class="article-figure">
-        <img src="../assets/img/{{FIGURE_FILE}}" alt="{{FIGURE_ALT}}" width="1200" height="640" loading="lazy">
+        <img src="../../assets/img/{{FIGURE_FILE}}" alt="{{FIGURE_ALT}}" width="1200" height="640" loading="lazy">
         <figcaption>{{FIGURE_CAPTION}}</figcaption>
       </figure>
       <div class="article-cta"><p><b>{{CTA_TITLE}}</b>{{CTA_TEXT}}</p><a href="{{CTA_LINK}}">{{CTA_LABEL}}</a></div>
@@ -95,13 +114,14 @@
       <p class="eyebrow">Читайте также</p>
       <a href="{{RELATED_LINK_1}}">{{RELATED_TITLE_1}}</a>
       <a href="{{RELATED_LINK_2}}">{{RELATED_TITLE_2}}</a>
+      <a href="{{RELATED_LINK_3}}">{{RELATED_TITLE_3}}</a>
     </nav>
   </main>
   <footer class="site-footer container">
-    <a class="brand" href="../index.html"><span class="brand-mark">АК</span><span>Арсений<br><em>Кузнецов</em></span></a>
-    <div><a href="../disclosure.html">Партнёрские отношения</a><a href="../privacy.html">Данные</a><a href="../contacts.html">Контакты</a></div>
+    <a class="brand" href="../../"><span class="brand-mark">АК</span><span>Арсений<br><em>Кузнецов</em></span></a>
+    <div><a href="../../disclosure/">Партнёрские отношения</a><a href="../../privacy/">Данные</a><a href="../../contacts/">Контакты</a></div>
     <span class="copyright">© 2026</span>
   </footer>
-  <script src="../app.js"></script>
+  <script src="../../app.js"></script>
 </body>
 </html>

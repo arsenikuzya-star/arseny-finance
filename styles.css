@@ -38,7 +38,7 @@ a{color:inherit}
 .desktop-nav{display:flex;gap:30px;margin-left:auto;margin-right:42px;align-items:center}
 .desktop-nav a,.site-footer a{color:#c3c0ba;font:500 13px var(--sans);text-decoration:none;letter-spacing:.015em;transition:color .25s}
 .desktop-nav a:hover,.site-footer a:hover{color:var(--white)}
-.desktop-nav a[href*="credit-calculator"]{color:var(--accent)}
+.desktop-nav a[href*="tools/"],.desktop-nav a[aria-current="page"]{color:var(--accent)}
 .desktop-nav a:focus-visible,.menu-button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 .menu-button{border:0;background:none;width:35px;padding:7px 0;cursor:pointer}
 .menu-button span{display:block;height:1px;background:var(--white);margin:6px 0;width:27px}
@@ -522,4 +522,102 @@ a{color:inherit}
   .saving-highlight.has-saving{animation:none}
   .chart-area,.chart-line,.chart-line-glow,.chart-guide,.chart-tooltip,.saving-highlight,.saving-icon{transition:none}
   .early-options.is-open{animation:none}
+}
+
+/* ---------- clean URLs: служебные страницы ---------- */
+.page-body--flush{margin-left:0;border-top:1px solid var(--line);padding-top:50px}
+.article-note--flush{margin-top:24px!important}
+
+/* ---------- оглавление статьи ---------- */
+.article-body h2{scroll-margin-top:28px}
+.article-toc{margin:0 0 36px;border:1px solid #262626;background:#101010}
+.article-toc summary{display:flex;align-items:center;gap:12px;padding:15px 20px;cursor:pointer;list-style:none;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);user-select:none}
+.article-toc summary::-webkit-details-marker{display:none}
+.article-toc summary::after{content:"+";margin-left:2px;color:var(--accent);font-size:15px;line-height:1;transition:transform .25s var(--ease)}
+.article-toc[open] summary::after{content:"−"}
+.article-toc-title{color:var(--white)}
+.article-toc-meta{margin-left:auto;color:var(--muted-2);letter-spacing:.08em}
+.article-toc[open] summary{border-bottom:1px solid var(--line)}
+.article-body .article-toc-list{list-style:none;margin:0;padding:8px 20px 12px;display:grid;grid-template-columns:1fr 1fr;column-gap:26px}
+.article-body .article-toc-list li{margin:0;border-bottom:1px solid #1b1b1b}
+.article-body .article-toc-list a{display:flex;align-items:baseline;gap:10px;padding:10px 0;border:0;color:#b9b6af;font-size:12.5px;line-height:1.4;text-decoration:none;transition:color .2s}
+.article-body .article-toc-list a span{flex:0 0 auto;font:9px var(--mono);letter-spacing:.06em;color:var(--accent)}
+.article-body .article-toc-list a:hover{color:var(--white)}
+
+/* ---------- каталог инструментов ---------- */
+.tools-hero{padding-bottom:52px}
+.tools-catalog{padding:44px 0 100px;border-top:1px solid var(--line)}
+.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tool-card{position:relative;display:flex;flex-direction:column;min-height:390px;padding:30px 30px 28px;background:linear-gradient(140deg,#121212 0%,#0d0d0d 100%);border:1px solid var(--line);transition:border-color .3s var(--ease),transform .3s var(--ease),background .3s}
+.tool-card:hover{border-color:#343434;transform:translateY(-4px);background:linear-gradient(140deg,#151515 0%,#101010 100%)}
+.tool-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:46px;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
+.tool-card-index{color:var(--accent)}
+.tool-card-tag{color:var(--muted)}
+.tool-card h2{font-size:clamp(26px,2.7vw,38px);line-height:1.02;letter-spacing:-.055em;font-weight:600;color:var(--white);margin:0 0 16px;max-width:440px}
+.tool-card p{color:#aaa7a0;font-size:14px;line-height:1.7;margin:0 0 22px;max-width:480px}
+.tool-card-points{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:8px;color:var(--muted);font-size:12px;line-height:1.5}
+.tool-card-points li{position:relative;padding-left:16px}
+.tool-card-points li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.tool-card .read-link{margin-top:auto;align-self:flex-start}
+.tools-note{margin:28px 0 0;max-width:580px;color:var(--muted-2);font:11px/1.7 var(--mono);letter-spacing:.02em}
+
+/* ---------- симулятор финансовой подушки ---------- */
+.sim-tool{margin-bottom:110px}
+.sim-result-primary{margin-bottom:14px;border-bottom:0;padding-bottom:0}
+.sim-verdict{margin:0 0 24px;padding:14px 16px;border:1px solid #26364f;background:#0c1420;color:#b9c9e2;font-size:12px;line-height:1.55}
+.sim-scenario{padding:18px 18px 16px;border:1px solid #2a2a2a;background:#101010;margin:0 0 26px}
+.sim-scenario-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;font-size:13px;font-weight:600;color:#c3c0ba}
+.sim-scenario-head strong{color:var(--white);font-weight:600}
+.sim-scenario .loan-range{margin-bottom:20px}
+.sim-scenario-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sim-field-block .loan-field{margin:0 0 9px;font-size:12px}
+.sim-field-block .loan-range{margin-bottom:0}
+.sim-input-wrap--slim{min-width:108px;padding:7px 9px}
+.sim-chart{margin:0 0 26px}
+.sim-chart .chart-title{margin-bottom:6px}
+.sim-chart .chart-visual{margin:0 -4px}
+.sim-chart .chart-legend{margin-top:4px}
+.sim-area-blue{fill:url(#sim-fill-blue);opacity:1;transition:d .35s var(--ease),opacity .3s var(--ease)}
+.sim-area-red{fill:url(#sim-fill-red);opacity:1;transition:d .35s var(--ease),opacity .3s var(--ease)}
+.sim-line{stroke:var(--accent);stroke-width:2.8}
+.sim-line--neg{stroke:#FF6F61}
+#sim-loss-band{pointer-events:none}
+.legend-loss{background:rgba(255,111,97,.65)}
+.chart-tooltip-row--negative i{background:#FF6F61}
+#sim-guide-line{stroke:#555;stroke-width:1;stroke-dasharray:2 3}
+#sim-guide-dot{fill:var(--accent);stroke:#101010;stroke-width:2}
+.sim-targets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 22px}
+.sim-target{padding:14px 14px 13px;border:1px solid #242424;background:#101010}
+.sim-target-head{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}
+.sim-target-head span{color:var(--muted);font-size:11px}
+.sim-target-head strong{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--white)}
+.sim-bar{height:3px;background:#2a2a2a;overflow:hidden;margin-bottom:9px}
+.sim-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s var(--ease)}
+.sim-target small{display:block;color:var(--muted-2);font-size:10px;line-height:1.45}
+.tool-disclaimer a{color:var(--muted);border-bottom:1px solid #3a3a3a;text-decoration:none}
+.tool-disclaimer a:hover{color:var(--accent);border-color:var(--accent)}
+
+@media(max-width:980px){
+  .tools-grid{grid-template-columns:1fr}
+  .tool-card{min-height:0}
+}
+@media(max-width:760px){
+  .article-body .article-toc-list{grid-template-columns:1fr;padding:6px 16px 10px;column-gap:0}
+  .article-toc summary{padding:14px 16px}
+  .tools-hero{padding-bottom:36px}
+  .tools-catalog{padding:32px 0 70px}
+  .tool-card{padding:24px 20px 22px}
+  .tool-card-top{margin-bottom:30px}
+  .sim-tool{margin-bottom:80px}
+  .sim-scenario{padding:15px 13px 13px}
+  .sim-scenario-grid{grid-template-columns:1fr;gap:15px}
+  .sim-targets{grid-template-columns:1fr;gap:8px}
+  .sim-target{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px}
+  .sim-target-head{flex-direction:row;align-items:baseline;gap:8px;margin:0}
+  .sim-target-head strong{font-size:12px}
+  .sim-target .sim-bar{grid-column:1 / -1;margin:4px 0 0}
+  .sim-target small{grid-column:1 / -1}
+}
+@media(prefers-reduced-motion:reduce){
+  .article-toc summary::after,.sim-bar i{transition:none}
 }

@@ -255,7 +255,7 @@ def build_cover(std, term, pay, dm_chars):
 
 <!-- подпись точки закрытия -->
 <text x="{num(payoff_label_x)}" y="726" class="m" font-size="20" font-weight="800" fill="{WHITE}" letter-spacing="-.3">12 лет 5 мес</text>
-<text x="{num(payoff_label_x)}" y="748" class="m" font-size="12" font-weight="700" fill="{ACCENT}" letter-spacing="1.3">ДОЛГ ЗАКРЫТ</text>
+<text x="{num(payoff_label_x)}" y="748" class="m" font-size="14" font-weight="700" fill="{ACCENT}" letter-spacing="1.3">ДОЛГ ЗАКРЫТ</text>
 
 <!-- шапка -->
 <rect x="96" y="92" width="8" height="8" fill="{ACCENT}"/>
@@ -270,7 +270,7 @@ def build_cover(std, term, pay, dm_chars):
 <text x="96" y="604" class="m" font-size="22" fill="#aaa7a0">и две разные даты закрытия кредита.</text>
 
 <!-- главная цифра -->
-<text x="{x1}" y="160" text-anchor="end" class="m" font-size="13.5" font-weight="700" letter-spacing="1.9" fill="{MUTED}">ЭКОНОМИЯ НА ПРОЦЕНТАХ</text>
+<text x="{x1}" y="160" text-anchor="end" class="m" font-size="14" font-weight="700" letter-spacing="1.9" fill="{MUTED}">ЭКОНОМИЯ НА ПРОЦЕНТАХ</text>
 <text x="{x1}" y="246" text-anchor="end" class="m" font-size="72" font-weight="800" letter-spacing="-2.6" fill="{WHITE}">6,55<tspan font-size="40" font-weight="600" letter-spacing="0" fill="{MUTED}"> млн ₽</tspan></text>
 <text x="{x1}" y="294" text-anchor="end" class="m" font-size="17" fill="{MUTED}">если сокращать срок кредита</text>
 
@@ -375,7 +375,7 @@ def build_figure(std, term, pay, dm_chars):
 <line x1="{num(fork_x)}" y1="{y_top}" x2="{num(fork_x)}" y2="{y_bot}" stroke="{ACCENT}" stroke-width="1" stroke-dasharray="2 6" opacity=".28"/>
 
 <!-- подписи оси Y -->
-<text x="56" y="158" class="m" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="{MUTED_2}">ОСТАТОК ДОЛГА, МЛН ₽</text>
+<text x="56" y="158" class="m" font-size="14" font-weight="700" letter-spacing="1.5" fill="{MUTED_2}">ОСТАТОК ДОЛГА, МЛН ₽</text>
 <g class="dm" font-size="15.5" font-weight="400" fill="#8a8882" text-anchor="end">
   <text x="80" y="181">5,0</text>
   <text x="80" y="359">2,5</text>
@@ -545,7 +545,7 @@ def build_card(std, term, pay, dm_chars):
   <line x1="{num(px(180))}" y1="{y_bot}" x2="{num(px(180))}" y2="{y_bot + 6}"/>
   <line x1="{x1}" y1="{y_bot}" x2="{x1}" y2="{y_bot + 6}"/>
 </g>
-<g class="m" font-size="13.5" font-weight="500" fill="#8a8882">
+<g class="m" font-size="14" font-weight="500" fill="#8a8882">
   <text x="{x0}" y="678" class="dm" font-weight="400">0</text>
   <text x="{num(px(60))}" y="678" text-anchor="middle"><tspan class="dm" font-weight="400">5</tspan> лет</text>
   <text x="{num(px(120))}" y="678" text-anchor="middle"><tspan class="dm" font-weight="400">10</tspan> лет</text>
@@ -555,7 +555,7 @@ def build_card(std, term, pay, dm_chars):
 
 <!-- подпись точки закрытия -->
 <text x="{num(payoff_label_x)}" y="616" class="m" font-size="16" font-weight="800" fill="{WHITE}" letter-spacing="-.2">12 лет 5 мес</text>
-<text x="{num(payoff_label_x)}" y="635" class="m" font-size="11" font-weight="700" fill="{ACCENT}" letter-spacing="1.2">ДОЛГ ЗАКРЫТ</text>
+<text x="{num(payoff_label_x)}" y="635" class="m" font-size="14" font-weight="700" fill="{ACCENT}" letter-spacing="1.2">ДОЛГ ЗАКРЫТ</text>
 
 <!-- шапка -->
 <rect x="300" y="240" width="8" height="8" fill="{ACCENT}"/>
@@ -568,7 +568,7 @@ def build_card(std, term, pay, dm_chars):
 <text x="300" y="640" class="m" font-size="19" fill="#aaa7a0">Один взнос — две даты закрытия</text>
 
 <!-- главная цифра -->
-<text x="{x1}" y="246" text-anchor="end" class="m" font-size="13" font-weight="700" letter-spacing="1.8" fill="{MUTED}">ЭКОНОМИЯ НА ПРОЦЕНТАХ</text>
+<text x="{x1}" y="246" text-anchor="end" class="m" font-size="14" font-weight="700" letter-spacing="1.8" fill="{MUTED}">ЭКОНОМИЯ НА ПРОЦЕНТАХ</text>
 <text x="{x1}" y="326" text-anchor="end" class="m" font-size="60" font-weight="800" letter-spacing="-2.2" fill="{WHITE}">6,55<tspan font-size="34" font-weight="600" letter-spacing="0" fill="{MUTED}"> млн ₽</tspan></text>
 <text x="{x1}" y="366" text-anchor="end" class="m" font-size="15" fill="{MUTED}">если сокращать срок кредита</text>
 
