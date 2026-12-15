@@ -43,6 +43,8 @@
 
 ## Расположение
 
-`D:\opencode\financial-literacy-site\Kuzyainvest_Docs\`
+`D:\opencode\projects\financial-literacy-site\Kuzyainvest_Docs\`
 
-Сайт проекта: `D:\opencode\financial-literacy-site\`
+Сайт проекта: `D:\opencode\projects\financial-literacy-site\`
+
+Краткая инструкция для AI-агента и владельца: `AGENTS.md` в корне проекта.
