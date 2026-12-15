@@ -186,7 +186,7 @@ Sitemap: https://kuzyainvest.ru/sitemap.xml
 /disclosure/                        партнёрские отношения
 /privacy/                           обработка данных
 /tools/                             каталог инструментов
-/tools/<slug>/                      инструменты (credit-calculator, emergency-fund-simulator)
+/tools/<slug>/                      инструменты (например, credit-calculator)
 /articles/<slug>/                   статьи
 ```
 
@@ -218,7 +218,6 @@ Sitemap: https://kuzyainvest.ru/sitemap.xml
 | `related_click` | Переход между статьями |
 | `tool_open` | Использование калькулятора |
 | `tool_calculate` | Успешный расчёт |
-| `subscribe` | Подписка |
 | `return_visit` | Повторный визит (по возможности) |
 
 **Принципы:**

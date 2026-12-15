@@ -31,22 +31,24 @@ Kuzyainvest — русскоязычное финансовое медиа дл�
 ## Текущее состояние (15 декабря 2026)
 
 - Сайт работает на `https://kuzyainvest.ru`, HTTPS, GitHub Pages, **чистые URL** (папки с `index.html`).
-- 10 публичных HTML-страниц: главная `/`, `about/`, `contacts/`, `disclosure/`, `privacy/`, `404.html`, каталог `tools/`, `tools/credit-calculator/`, `tools/emergency-fund-simulator/`, `articles/dosrochnoe-pogashenie-kredita/`.
+- 10 публичных HTML-страниц: главная `/`, `about/`, `contacts/`, `disclosure/`, `privacy/`, `404.html`, каталог `tools/`, `tools/credit-calculator/`, `articles/dosrochnoe-pogashenie-kredita/`, `articles/finansovaya-podushka/`.
 - 6 редирект-заглушек старых `.html`-адресов (`about.html`, `contacts.html`, `disclosure.html`, `privacy.html`, `tools/credit-calculator.html`, `articles/dosrochnoe-pogashenie-kredita.html`) — не удалять, пока поисковики не завершат переобход.
 - В `sitemap.xml` 9 URL (без 404 и заглушек).
+- Опубликованы 2 статьи: о досрочном погашении кредита и о финансовой подушке ("Финансовая подушка: сколько денег держать на чёрный день и где хранить").
 - Опубликована первая статья: «Досрочное погашение кредита: что выгоднее — срок или платёж» — `articles/dosrochnoe-pogashenie-kredita/index.html`.
 - Визуальный шаблон статьи — `templates/article.html` и разделы 13–14 документа `03`; в статье есть оглавление `.article-toc`.
-- Инструменты: калькулятор кредита и досрочного погашения (`tools/credit-calculator/index.html`, `tools/credit-calculator/credit-calculator.js`) и симулятор финансовой подушки (`tools/emergency-fund-simulator/index.html`, `tools/emergency-fund-simulator/simulator.js`); каталог — `tools/index.html`.
-- Иконки сайта: `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`; OG-превью: `assets/img/og-brand.png`, `assets/img/og-early-repayment.png` (PNG 1200×630).
+- Инструменты: калькулятор кредита и досрочного погашения (`tools/credit-calculator/index.html`, `tools/credit-calculator/credit-calculator.js`); каталог — `tools/index.html`. Симулятор подушки снят с публикации (концепция пересматривается).
+- Иконки сайта: `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`; OG-превью: `assets/img/og-brand.png`, `og-early-repayment.png`, `og-emergency-fund.png` (PNG 1200×630). Генераторы графики: `tools/make-early-repayment-art.py`, `tools/make-emergency-fund-art.py`.
 - На главной — интерактивный 3D-герой (частицы рыночного графика), файл `hero-3d.js`.
-- Яндекс Метрика `114938252` установлена на всех 10 публичных страницах; событие `partner_click` (цель настроена), события `tool_open`, `tool_calculate` отправляются из кода для обоих инструментов (регистрацию целей в кабинете нужно проверить).
+- Яндекс Метрика `114938252` установлена на всех 10 публичных страницах; событие `partner_click` (цель настроена), события `tool_open`, `tool_calculate` отправляются из кода калькулятора (регистрацию целей в кабинете решено проверить позже).
 - В `index.html` размещены метатеги подтверждения (не удалять):
   - Яндекс Вебмастер: `yandex-verification` = `d4e162e66dd99f55`;
   - Яндекс Дистрибуция: `yandex-verification` = `bigwonl2velystqj`;
   - Google Search Console: `google-site-verification` = `ZXbjuq7z7fbXEBdz2Y79IWZ9NvctsRDDxjCwLzAe-9s`.
 - Яндекс Вебмастер, Google Search Console и Яндекс Дистрибуция подтверждены; после перехода на чистые URL нужно заново отправить sitemap. Индексация ожидается.
-- Партнёрские ссылки, реальная почта (`hello@example.ru`) и рабочая подписка пока не подключены.
-- В работе — черновик второй статьи о финансовой подушке (публикация только после согласования).
+- Связь с автором — только Telegram @kuzyainv (`https://t.me/kuzyainv`); почта и форма подписки удалены.
+- Партнёрские ссылки не подключены (отложено до появления трафика).
+- Запущен аудит сайта на соответствие законодательству РФ (152-ФЗ, cookie и Метрика, реклама, дисклеймеры); результаты ожидаются.
 
 ## Визуальный стиль
 
@@ -55,7 +57,7 @@ Kuzyainvest — русскоязычное финансовое медиа дл�
 - Шрифты: Instrument Serif (акцентные заголовки, курсив; для кириллицы фактический fallback — Georgia italic), Manrope (текст и интерфейс), DM Mono (метки и метаданные).
 - Стиль утверждён. Не менять палитру, шрифты, сетку и компоненты без явного согласования владельца.
 - Соблюдать `prefers-reduced-motion`, адаптивность от 360px и отсутствие горизонтального скролла.
-- Обложки, иллюстрации и графики собирать по правилам раздела 14 документа `03` (генератор `tools/make-early-repayment-art.py`, встроенные сабсеты Manrope и DM Mono, безопасные зоны, отдельная композиция карточки для `≤980px`, PNG-превью 1200×630 для `og:image`).
+- Обложки, иллюстрации и графики собирать по правилам раздела 14 документа `03` (генераторы `tools/make-early-repayment-art.py`, `tools/make-emergency-fund-art.py`, встроенные сабсеты Manrope и DM Mono, безопасные зоны, отдельная композиция карточки для `≤980px`, PNG-превью 1200×630 для `og:image`).
 - Иконка сайта по разделу 15 документа `03`, генератор — `tools/make-brand-icons.py`.
 - Inline-стили в контенте не используются; исключение — автономная `404.html`.
 - Новые страницы — только в папках с `index.html`; все относительные пути, `canonical`, `og:url`, JSON-LD и `sitemap.xml` обновляются под чистый URL.
@@ -87,7 +89,6 @@ Kuzyainvest — русскоязычное финансовое медиа дл�
 2. Проверить:
    - `node --check app.js`;
    - `node --check tools/credit-calculator/credit-calculator.js`;
-   - `node --check tools/emergency-fund-simulator/simulator.js`;
    - `node --check hero-3d.js`;
    - `node tools/qa.js` (должно быть 0 проблем);
    - `git diff --check`.
@@ -102,12 +103,12 @@ Kuzyainvest — русскоязычное финансовое медиа дл�
 
 ## Текущие следующие шаги
 
-1. Заново отправить sitemap в Вебмастер и Search Console после перехода на чистые URL, проверить индексацию через 2–4 недели.
-2. Замерить Core Web Vitals.
-3. Подготовить и согласовать черновик второй статьи о финансовой подушке (с кратким блоком про хранение и анонсом третьей статьи об инвестиционных инструментах).
-4. Сделать обложку, иллюстрацию, PNG-превью и связать вторую статью с симулятором подушки, первой статьёй и калькулятором.
-5. Проверить регистрацию целей `tool_open` и `tool_calculate` в кабинете Метрики.
-6. Подключить реальную почту, подписку и партнёрские программы после появления трафика.
+1. Получить отчёт агента по законодательству РФ и согласовать юридические исправления (cookie-баннер, загрузка Метрики после согласия, политика, дисклеймеры).
+2. Заново отправить sitemap в Вебмастер и Search Console после перехода на чистые URL и публикации статей.
+3. Замерить Core Web Vitals и проверить индексацию через 2–4 недели.
+4. Придумать и согласовать новую концепцию второго инструмента (симулятор подушки снят с публикации).
+5. Подготовить третью статью об инвестиционных инструментах и связать её со статьёй о подушке.
+6. Проверить регистрацию целей `tool_open` и `tool_calculate` в кабинете Метрики (отложено).
 
 ## Планирование и ожидания
 

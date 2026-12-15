@@ -37,16 +37,6 @@ if (menu && nav) {
   });
 }
 
-// Newsletter demo form
-const signup = document.querySelector('.signup');
-if (signup) {
-  signup.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const button = event.currentTarget.querySelector('button');
-    button.textContent = '✓';
-    button.setAttribute('aria-label', 'Готово');
-  });
-}
 
 // Reading progress
 const progress = document.getElementById('reading-progress');
