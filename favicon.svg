@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t d">
+<title id="t">Kuzyainvest</title>
+<desc id="d">Синяя иконка с монограммой АК</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E9BFF"/><stop offset="1" stop-color="#1472EC"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="url(#g)"/>
+<path fill="#07111E" d="M9.29 44.5 16.93 19.5H23.98L31.62 44.5H26.76L19.95 22.45H20.85L14.15 44.5ZM13.87 39.29V34.88H27.07V39.29Z"/>
+<path fill="#07111E" d="M34.05 44.5V19.5H38.77V31.03L48.28 19.5H54.05L43.6 31.83L54.71 44.5H48.74L38.77 33.11V44.5Z"/>
+</svg>
