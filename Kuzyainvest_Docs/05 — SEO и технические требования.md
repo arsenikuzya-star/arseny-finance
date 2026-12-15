@@ -19,11 +19,11 @@
 | Viewport | `width=device-width, initial-scale=1` |
 | Canonical | есть на всех страницах, кроме 404 |
 | robots.txt | разрешает обход, указывает sitemap |
-| sitemap.xml | 6 URL, без 404 |
+| sitemap.xml | 7 URL, без 404 |
 | 404 | `noindex`, отдельная страница |
 | Open Graph | есть на основных страницах |
-| JSON-LD | `Person` на главной, `WebApplication` на калькуляторе |
-| Яндекс Метрика | счётчик `114938252` на всех 7 HTML-страницах |
+| JSON-LD | `Person` на главной, `WebApplication` на калькуляторе, `Article` и `BreadcrumbList` на первой статье |
+| Яндекс Метрика | счётчик `114938252` на всех 8 HTML-страницах |
 | Цели Метрики | `partner_click`, `tool_open`, `tool_calculate` |
 | Яндекс Вебмастер | **подключён**, права подтверждены; sitemap добавлен |
 | Google Search Console | **подключён**, права подтверждены; sitemap добавлен |
@@ -132,7 +132,8 @@ Sitemap: https://kuzyainvest.ru/sitemap.xml
 
 - `Person` на главной.
 - `WebApplication` на странице калькулятора.
-- `Article`, `BreadcrumbList`, `FAQPage`, `WebSite` — отсутствуют.
+- `Article` и `BreadcrumbList` на первой статье.
+- `FAQPage`, `WebSite` — отсутствуют.
 
 ### Подтверждение прав в сервисах
 
@@ -233,7 +234,7 @@ Sitemap: https://kuzyainvest.ru/sitemap.xml
 | Настроить цели Метрики | Частично (`partner_click`, `tool_open`, `tool_calculate`) |
 | Проверить мобильную версию в инструментах | Сделано вручную; проверить в Вебмастере и PageSpeed |
 | Замерить Core Web Vitals | Не сделано |
-| Добавить `Article`-разметку | Не сделано; нужна для будущих статей |
+| Добавить `Article`-разметку | Сделано для первой статьи; повторять для каждой новой |
 | Добавить разметку `WebApplication` для калькулятора | Сделано |
 
 ---

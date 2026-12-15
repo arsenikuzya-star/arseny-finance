@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}} — Kuzyainvest</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:title" content="{{OG_TITLE}}">
+  <meta property="og:description" content="{{OG_DESCRIPTION}}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kuzyainvest.ru/articles/{{SLUG}}.html">
+  <meta property="og:image" content="https://kuzyainvest.ru/assets/img/{{COVER_FILE}}">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="canonical" href="https://kuzyainvest.ru/articles/{{SLUG}}.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "{{TITLE}}",
+        "description": "{{DESCRIPTION}}",
+        "image": "https://kuzyainvest.ru/assets/img/{{COVER_FILE}}",
+        "datePublished": "{{YYYY-MM-DD}}",
+        "dateModified": "{{YYYY-MM-DD}}",
+        "inLanguage": "ru",
+        "articleSection": "{{SECTION}}",
+        "author": { "@type": "Person", "name": "Арсений Кузнецов", "url": "https://kuzyainvest.ru/about.html" },
+        "publisher": { "@type": "Organization", "name": "Kuzyainvest", "url": "https://kuzyainvest.ru/" },
+        "mainEntityOfPage": "https://kuzyainvest.ru/articles/{{SLUG}}.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://kuzyainvest.ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Статьи", "item": "https://kuzyainvest.ru/#materials" },
+          { "@type": "ListItem", "position": 3, "name": "{{BREADCRUMB}}" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- Yandex.Metrika counter -->
+  <script>
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return;}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+    ym(114938252,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+  </script>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="На главную"><span class="brand-mark">АК</span><span>Арсений<br><em>Кузнецов</em></span></a>
+    <nav class="desktop-nav" aria-label="Основная навигация"><a href="../index.html#materials">Статьи</a><a href="../tools/credit-calculator.html">Инструменты</a><a href="../about.html">Об авторе</a><a href="../index.html#principles">Подход</a></nav>
+    <button class="menu-button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <main class="container article-page">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="../index.html">Главная</a><span>/</span><a href="../index.html#materials">Статьи</a><span>/</span><span>{{BREADCRUMB}}</span></nav>
+    <p class="eyebrow">{{SECTION}} · {{READ_TIME}} минут</p>
+    <h1>{{H1}}<br><i>{{H1_ITALIC}}</i></h1>
+    <p class="article-lead">{{SHORT_ANSWER_AND_PROMISE}}</p>
+    <div class="article-byline"><span>Автор: <b>Арсений Кузнецов</b></span><span>Обновлено: {{MONTH_YEAR}}</span><span>Проверено: {{CHECK_BASIS}}</span></div>
+    <figure class="article-cover">
+      <img src="../assets/img/{{COVER_FILE}}" alt="{{COVER_ALT}}" width="1600" height="900">
+      <figcaption>{{COVER_CAPTION}}</figcaption>
+    </figure>
+    <div class="article-body">
+      <p>{{SHORT_ANSWER}}</p>
+      <h2>{{QUESTION_OR_PROBLEM}}</h2>
+      <p>{{EXPLANATION}}</p>
+      <div class="article-callout"><strong>Коротко</strong><br>{{KEY_TAKEAWAY}}</div>
+      <h2>{{HOW_IT_WORKS}}</h2>
+      <p>{{EXPLANATION_WITH_EXAMPLE}}</p>
+      <div class="article-compare">
+        <div class="article-compare-item article-compare-item--accent"><span class="article-compare-label">Вариант 1</span><h3>{{OPTION_A}}</h3><p>{{OPTION_A_TEXT}}</p><ul><li>{{OPTION_A_POINT}}</li></ul></div>
+        <div class="article-compare-item"><span class="article-compare-label">Вариант 2</span><h3>{{OPTION_B}}</h3><p>{{OPTION_B_TEXT}}</p><ul><li>{{OPTION_B_POINT}}</li></ul></div>
+      </div>
+      <div class="table-scroll">
+        <table class="article-table"><thead><tr><th>{{COLUMN_1}}</th><th>{{COLUMN_2}}</th></tr></thead><tbody><tr><td>{{CELL_1}}</td><td>{{CELL_2}}</td></tr></tbody></table>
+      </div>
+      <figure class="article-figure">
+        <img src="../assets/img/{{FIGURE_FILE}}" alt="{{FIGURE_ALT}}" width="1200" height="640" loading="lazy">
+        <figcaption>{{FIGURE_CAPTION}}</figcaption>
+      </figure>
+      <div class="article-cta"><p><b>{{CTA_TITLE}}</b>{{CTA_TEXT}}</p><a href="{{CTA_LINK}}">{{CTA_LABEL}}</a></div>
+      <p class="article-note">Источники: {{SOURCES}}. Материал носит информационный характер и не является индивидуальной финансовой рекомендацией. Обновлено: {{MONTH_YEAR}}.</p>
+    </div>
+    <nav class="article-related" aria-label="Читайте также">
+      <p class="eyebrow">Читайте также</p>
+      <a href="{{RELATED_LINK_1}}">{{RELATED_TITLE_1}}</a>
+      <a href="{{RELATED_LINK_2}}">{{RELATED_TITLE_2}}</a>
+    </nav>
+  </main>
+  <footer class="site-footer container">
+    <a class="brand" href="../index.html"><span class="brand-mark">АК</span><span>Арсений<br><em>Кузнецов</em></span></a>
+    <div><a href="../disclosure.html">Партнёрские отношения</a><a href="../privacy.html">Данные</a><a href="../contacts.html">Контакты</a></div>
+    <span class="copyright">© 2026</span>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>
