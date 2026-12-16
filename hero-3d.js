@@ -233,15 +233,16 @@ if (canvas && shell) {
     const points = new THREE.Points(geometry, material);
     scene.add(points);
 
-    // Swipe left/right spins the ring (horizontal rotation); vertical drag
-    // only gives a gentle tilt. The ring keeps rotating on its own and the
-    // swipe adds momentum instead of a fixed tiny correction.
+    // The ring always rotates smoothly on its own. A horizontal swipe adds a
+    // manual spin on top (with momentum); after release that manual offset
+    // eases back to zero, so the ring resumes its calm automatic rotation.
     const target = { x: 0, y: 0 };
     const current = { x: 0, y: 0 };
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
     let velocityX = 0;
+    const autoSpeed = .55;
     const maxTilt = .14;
     const pointerDown = event => {
       dragging = true;
@@ -293,8 +294,9 @@ if (canvas && shell) {
     const frozenTime = new URLSearchParams(location.search).get('t');
     function renderAt(time) {
       uniforms.uTime.value = reduced ? 5 : time;
+      // Automatic rotation around Y + manual swipe offset (easing to zero).
       points.rotation.x = current.x;
-      points.rotation.y = current.y;
+      points.rotation.y = time * autoSpeed + current.y;
       renderer.render(scene, camera);
     }
 
@@ -308,15 +310,16 @@ if (canvas && shell) {
         const dt = Math.min(.04, (now - previous) / 1000);
         previous = now;
         elapsed += dt;
-        // Swipe momentum: after release the ring keeps coasting and eases out.
+        // Swipe momentum: after release the manual spin keeps coasting and
+        // eases back to zero, so the automatic rotation resumes seamlessly.
         if (!dragging) {
-          const ease = Math.pow(.02, dt);
-          target.y += velocityX * dt * 10;
+          const ease = Math.pow(.008, dt);
+          target.y += velocityX * dt * 12;
           velocityX *= ease;
           target.x *= Math.pow(.06, dt);
         }
         current.x += (target.x - current.x) * Math.min(1, dt * 4);
-        current.y += (target.y - current.y) * Math.min(1, dt * 14);
+        current.y += (target.y - current.y) * Math.min(1, dt * 12);
         renderAt(elapsed);
       });
     }
