@@ -28,9 +28,9 @@ if (canvas && shell) {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setClearColor(0x0a0a0a, 0);
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, 1, .1, 40);
-    camera.position.set(0, .72, 6.6);
-    camera.lookAt(0, .2, 1.0);
+    const camera = new THREE.PerspectiveCamera(44, 1, .1, 40);
+    camera.position.set(.55, 1.6, 6.9);
+    camera.lookAt(0, .1, 0);
 
     const rand = mulberry32(78251);
     const compact = () => shell.clientWidth < 440;
@@ -68,11 +68,13 @@ if (canvas && shell) {
       uTime: { value: reduced ? 5 : 0 },
       uSize: { value: compact() ? 2.0 : 2.2 },
       uAspect: { value: 1 },
+      uFlow: { value: 1 },
     };
 
     const vertexShader = `
       uniform float uTime;
       uniform float uSize;
+      uniform float uFlow;
       attribute float aSeed;
       attribute vec4 aParams;
       attribute float aAccent;
@@ -82,6 +84,7 @@ if (canvas && shell) {
       varying float vCandle;
       varying float vBlue;
       varying float vSpark;
+      varying float vDepth;
 
       float noise(float x) {
         float i = floor(x);
@@ -90,122 +93,97 @@ if (canvas && shell) {
         return mix(fract(sin(i * 127.1) * 43758.5453), fract(sin((i + 1.0) * 127.1) * 43758.5453), f);
       }
 
+      // Closing price of the chart at tape position u in [0,1]. Integer
+      // harmonics only -> periodic, so the endless tape loops seamlessly.
+      // Every candle opens exactly where the previous one closed.
+      float priceAt(float u) {
+        float t = 6.28318530718 * u;
+        float p = 0.62 * sin(t * 1.0 + 0.5)
+          + 0.30 * sin(t * 2.0 + 2.0)
+          + 0.18 * sin(t * 3.0 + 4.2)
+          + 0.12 * sin(t * 5.0 + 1.1)
+          + 0.075 * sin(t * 8.0 + 3.4)
+          + 0.05 * sin(t * 13.0 + 0.7)
+          + 0.03 * sin(t * 21.0 + 2.9);
+        return 2.2 * p + 0.573;
+      }
+
       void main() {
         float loop = 18.0;
-        float cycle = uTime / loop;
-        float x = fract(aParams.x - cycle);
-        float kind = aParams.w;
-
-        // All noise is periodic in x, including the loop seam at x = 0 / 1.
-        float phase = x * 6.28318530718;
-        float signal = .55 * sin(phase * 2.0 + .3) + .28 * sin(phase * 3.0 + 1.1) + .12 * sin(phase * 7.0);
+        // The strip is an endless horizontal tape: x in [0,1] maps to the
+        // visible window, and the whole sequence glides through it seamlessly.
+        float flow = uFlow;
+        float xRaw = fract(aParams.x + flow * uTime / loop);
         float p = aParams.y;
         vec3 pos;
         float candleIsWick = 0.0;
 
-        // Ring layout: the candle strip is wound onto a circle in the XZ plane.
-        // x in [0,1] maps to a full revolution; the camera sees only a sector,
-        // so candles enter on one edge of the window and leave on the other.
-        float ang = x * 6.28318530718;
-        const float RING_R = 3.4;
+        // Discrete candlestick pitch across the tape.
+        float cellsPerRow = 70.0;
+        float cellF = xRaw * cellsPerRow;
+        float cell = floor(cellF);
+        float frac = fract(cellF);
+        float open = priceAt(cell / cellsPerRow);
+        float close = priceAt((cell + 1.0) / cellsPerRow);
+        float lo = min(open, close);
+        float hi = max(open, close);
+        float bullish = step(open, close);
 
-        if (kind < .5) {
-          // The chart stream follows the ring: a thin ribbon at ring radius.
-          float braid = aSeed * 6.28318530718 + phase * 4.0;
-          float radius = .035 + pow(p, 2.7) * .55;
-          float r0 = RING_R + (p - .5) * .12;
-          pos.x = cos(ang) * r0;
-          pos.y = signal + sin(braid) * radius + .09 * sin(phase * 8.0 + aSeed * 20.0);
-          pos.z = sin(ang) * r0 + cos(braid) * radius * .72 + .22 * sin(phase * 2.0);
-          // Ambient ribbon is hidden; only candles show.
-          vAlpha = 0.0;
-          vTone = .38;
-        } else if (kind < 1.5) {
-          // Dynamic candles on the ring: each cell breathes over time (height
-          // changes); candles enter at the right edge of the visible sector
-          // and dissolve at the left, looking like a live market window.
-          float cellsPerRow = 64.0;
-          float cell = floor(x * cellsPerRow);
-          float cellPhase = fract(x * cellsPerRow);
-          float char = noise(cell * 1.7);
-          float breathe = .5 + .5 * sin(uTime * .7 + cell * 2.1 + char * 6.28318530718);
-          float surge = .55 * sin(uTime * 1.1 + cell * .8) * smoothstep(.7, 1.0, breathe);
-          float drift = noise(cell * .73) - .5;
-          float open = signal + drift * (.22 + .4 * breathe);
-          float close = open + (char - .5) * 1.35 * breathe + surge * .7;
-          float bodyHeight = max(.14, abs(close - open) * 2.4);
-          float bottom = min(open, close) - bodyHeight * .5;
-          float top = max(open, close) + bodyHeight * .5;
-          // Real Japanese candles: a solid body plus thin upper/lower wicks.
-          // Wick lengths differ per candle: some long, some short, some none.
-          float wickUp = mix(.12, .72, noise(cell * 3.1 + .4));
-          float wickDown = mix(.10, .66, noise(cell * 3.7 + .9));
-          float hasUp = step(.08, wickUp);
-          float hasDown = step(.06, wickDown);
-          float yHi = top + wickUp * hasUp;
-          float yLo = bottom - wickDown * hasDown;
-          // Chart motion: each candle appears near the right edge and grows
-          // smoothly from its open to its full height, like on a live chart.
-          float grow = smoothstep(0.0, .34, cellPhase);
-          float growUp = smoothstep(0.0, .5, cellPhase);
-          yHi = mix(bottom, yHi, growUp);
-          yLo = mix(bottom, yLo, grow);
-          // p runs along the full candle height: lower wick, body, upper wick.
-          float full = max(.02, yHi - yLo);
-          float yPos = yLo + p * full;
-          // Zone: 0 = lower wick, 1 = body, 2 = upper wick.
-          float zone = step(bottom, yPos) + step(top, yPos);
-          float isWick = step(.5, zone);
-          candleIsWick = isWick;
-          float bodyY = yPos;
-          float wickY = yPos;
-          // Column centered at the ring angle; radial jitter makes the bar wide.
-          float bodyX = (floor(x * cellsPerRow) + .5) / cellsPerRow;
-          float a = bodyX * 6.28318530718;
-          float rJ = (aSeed - .5) * .3;
-          pos.x = cos(a) * (RING_R + rJ);
-          pos.y = mix(bodyY, wickY, isWick);
-          pos.z = sin(a) * RING_R;
-          // Fresh candles (right edge of the window, larger angle) are bright;
-          // they fade as the ring scrolls them toward the left edge.
-          float fresh = smoothstep(-1.4, 1.9, sin(a) * RING_R);
-          // Dense body with crisp edges; thin, dim wicks with clear contrast.
-          float isWickF = smoothstep(.5, .5, isWick);
-          // Body gets denser toward its core; wicks stay faint and thin.
-          float bodyA = .98 + .02 * sin(3.14159265359 * p);
-          float wickA = .28 + .22 * (1.0 - p);
-          float alpha = mix(bodyA, wickA, isWick);
-          float bodyT = .55 + .45 * step(open, close);
-          float wickT = .3 + .25 * step(open, close);
-          float tone = mix(bodyT, wickT, isWick);
-          vAlpha = alpha * (.45 + .55 * fresh);
-          vTone = tone;
-          vAccent = aAccent;
-          vBlue = vAccent * .6;
-          vSpark = 0.0;
-        } else {
-          // Sparse, soft peripheral ribbons on a wider ring for depth.
-          float angle = aSeed * 6.28318530718 + phase * 2.0 + uTime * .055;
-          float rP = RING_R + .9 + (p - .5) * .2;
-          pos.x = cos(ang) * rP;
-          pos.y = sin(angle) * (1.1 + p * .45) + signal * .12;
-          pos.z = sin(ang) * rP + cos(angle) * .8 - .15;
-          vAlpha = 0.0;
-          vTone = .38;
-        }
+        // Body (thick) vs wick (thin shadow above/below the body).
+        float bodyShare = .74;
+        float isBody = step(aSeed, bodyShare);
+        float isWick = 1.0 - isBody;
+        candleIsWick = isWick;
+        float wickUp = .04 + .13 * noise(cell * 3.1 + .4);
+        float wickDown = .04 + .12 * noise(cell * 3.7 + .9);
+        float yHi = hi + wickUp;
+        float yLo = lo - wickDown;
 
-        // Birth and death are hidden in a seamless stream; no jump on loop reset.
-        // The visible sector: candles emerge near x=.7 (right edge), travel the
-        // arc and dissolve near x=0 (left edge) — a seamless live window.
-        float edge = smoothstep(0.0, .03, x) * (1.0 - smoothstep(.94, .99, x));
+        // Local x: body spans 86% of the candle pitch (thick body with a
+        // narrow gap to the next candle); the wick is a thin centre line.
+        float bodyHalf = .43;
+        float wickHalf = .09;
+        float r2 = fract(sin(aSeed * 17.3) * 43758.5453);
+        float xOff = mix((r2 - .5) * 2.0 * wickHalf, (frac - .5) * 2.0 * bodyHalf, isBody);
+
+        // Vertical: the body covers open..close (minimum thickness so flat
+        // candles stay readable); the wick covers hi..yHi / lo..yLo.
+        float mid = (open + close) * .5;
+        float halfH = max(abs(close - open) * .5, .022);
+        float yBody = mid + (p * 2.0 - 1.0) * halfH;
+        float side = fract(sin(aSeed * 9.7 + .3) * 43758.5453);
+        float yWick = mix(mix(lo, yLo, p), mix(hi, yHi, p), step(.5, side));
+        float yPos = mix(yWick, yBody, isBody);
+
+        float pitch = 14.0 / cellsPerRow;
+        pos.x = ((cell + .5) / cellsPerRow - .5) * 14.0 + xOff * pitch;
+        pos.y = yPos;
+        pos.z = (aSeed - .5) * 1.0 + .12 * sin(xRaw * 12.5663706 + 1.0);
+
+        // Fresh candles (right edge) are bright and fade toward the left edge.
+        float fresh = smoothstep(-3.0, 3.0, pos.x) * (1.0 - smoothstep(3.0, 4.4, pos.x));
+        // Monochrome: rising candles are bright white, falling ones mid-grey;
+        // wicks stay thin and a touch dimmer than the body.
+        float bodyA = .56;
+        float wickA = .50;
+        float alpha = mix(wickA, bodyA, isBody);
+        float tone = mix(.42, 1.0, bullish) * mix(.82, 1.0, isBody);
+        vAlpha = min(.85, alpha * (.45 + .55 * fresh));
+        vTone = tone;
+        vAccent = aAccent;
+        vBlue = vAccent * .6;
+        vSpark = 0.0;
+
+        // Seamless: fade out before the left edge, in after the right edge.
+        float edge = smoothstep(0.0, .04, xRaw) * (1.0 - smoothstep(.96, 1.0, xRaw));
         vAlpha *= edge;
-        // Sparks keep a subtle cool tint; everything else stays neutral.
+        vDepth = xRaw;
         vAccent = mix(aAccent, 1.0, vSpark);
         vBlue = mix(aAccent * .6, .25, vSpark);
 
         vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
         gl_Position = projectionMatrix * mvPosition;
-        gl_PointSize = uSize * (6.0 / -mvPosition.z) * (kind < .5 ? 0.0 : kind < 1.5 ? mix(4.0, 1.3, candleIsWick) : 0.0);
+        gl_PointSize = uSize * (6.0 / -mvPosition.z) * mix(2.2, 1.25, candleIsWick);
       }
     `;
 
@@ -216,6 +194,7 @@ if (canvas && shell) {
       varying float vCandle;
       varying float vBlue;
       varying float vSpark;
+      varying float vDepth;
       void main() {
         vec2 p = gl_PointCoord - .5;
         float d = length(p);
@@ -225,7 +204,11 @@ if (canvas && shell) {
         vec3 monochrome = vec3(vTone);
         vec3 electric = vec3(.24, .64, 1.0);
         vec3 color = mix(monochrome, electric, vBlue);
-        gl_FragColor = vec4(color, vAlpha * (core + halo));
+        // Right-side light wash like the reference: a soft bright band near
+        // the right edge, plus depth-of-field softness toward both sides.
+        float wash = smoothstep(.55, .98, vDepth) * .42;
+        float dof = smoothstep(.0, .12, vDepth) * (1.0 - smoothstep(.86, 1.0, vDepth));
+        gl_FragColor = vec4(color * (1.0 + wash), vAlpha * (core + halo) * mix(.5, 1.0, dof));
       }
     `;
 
@@ -240,17 +223,38 @@ if (canvas && shell) {
     const points = new THREE.Points(geometry, material);
     scene.add(points);
 
-    // The ring rotates continuously. A horizontal swipe changes both the speed
-    // and the direction of that rotation: swipe left and it keeps spinning
-    // left; swipe right and it spins right — forever, until the next swipe.
+    // Thin monochrome grid behind the tape (like the reference): large
+    // rectangular cells with horizontal and vertical hairlines.
+    const gridGeo = new THREE.BufferGeometry();
+    const gridPts = [];
+    const gridZ = -1.4;
+    for (const y of [-1.65, -0.47, 0.71, 1.89]) {
+      gridPts.push(-7.5, y, gridZ, 7.5, y, gridZ);
+    }
+    for (const x of [-3.6, 0, 3.6]) {
+      gridPts.push(x, -2.75, gridZ, x, 2.75, gridZ);
+    }
+    gridGeo.setAttribute('position', new THREE.Float32BufferAttribute(gridPts, 3));
+    const gridMat = new THREE.LineBasicMaterial({
+      color: 0x343a42,
+      transparent: true,
+      opacity: .5,
+    });
+    const grid = new THREE.LineSegments(gridGeo, gridMat);
+    scene.add(grid);
+
+    // The tape flows continuously left-to-right. A horizontal swipe changes the
+    // flow speed and direction: swipe right and the tape keeps flowing right;
+    // swipe left and it flows left — forever. Vertical swipe only tilts the
+    // camera a little for a subtle 3D feel.
     const target = { x: 0 };
     const current = { x: 0 };
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
-    let spinVel = .55; // signed rad/s: >0 spins right, <0 spins left
-    const minSpin = .35; // calm cruise speed so it never stops
-    const maxTilt = .14;
+    let flowVel = 1; // signed tape speed: >0 flows right, <0 flows left
+    const minFlow = .6; // calm cruise speed so it never stops
+    const maxTilt = .18;
     const pointerDown = event => {
       dragging = true;
       shell.classList.add('is-dragging');
@@ -261,8 +265,8 @@ if (canvas && shell) {
       if (!dragging) return;
       const dx = event.clientX - lastX;
       const dy = event.clientY - lastY;
-      // Horizontal swipe adjusts rotation speed and direction.
-      spinVel += dx * .008;
+      // Horizontal swipe adjusts the tape flow speed and direction.
+      flowVel += dx * .008;
       // Vertical swipe only tilts the camera a little, clamped.
       target.x = THREE.MathUtils.clamp(target.x + dy * .002, -maxTilt, maxTilt);
       lastX = event.clientX; lastY = event.clientY;
@@ -277,18 +281,18 @@ if (canvas && shell) {
     canvas.addEventListener('pointerup', pointerUp);
     canvas.addEventListener('pointercancel', pointerUp);
     canvas.addEventListener('keydown', event => {
-      if (event.key === 'ArrowLeft') spinVel -= .6;
-      if (event.key === 'ArrowRight') spinVel += .6;
+      if (event.key === 'ArrowLeft') flowVel -= .8;
+      if (event.key === 'ArrowRight') flowVel += .8;
       if (event.key === 'ArrowUp') target.x = Math.min(maxTilt, target.x + .03);
       if (event.key === 'ArrowDown') target.x = Math.max(-maxTilt, target.x - .03);
     });
-    reset?.addEventListener('click', () => { spinVel = .55; target.x = 0; });
+    reset?.addEventListener('click', () => { flowVel = 1; target.x = 0; });
 
     function resize() {
       const rect = shell.getBoundingClientRect();
       renderer.setSize(Math.max(1, rect.width), Math.max(1, rect.height), false);
       camera.aspect = rect.width / Math.max(1, rect.height);
-      camera.fov = rect.width < 440 ? 54 : 42;
+      camera.fov = rect.width < 440 ? 56 : 44;
       camera.updateProjectionMatrix();
     }
     addEventListener('resize', resize, { passive: true });
@@ -296,12 +300,11 @@ if (canvas && shell) {
 
     let elapsed = 0;
     let previous = performance.now();
-    let spinAngle = 0;
     const frozenTime = new URLSearchParams(location.search).get('t');
     function renderAt(time) {
       uniforms.uTime.value = reduced ? 5 : time;
+      uniforms.uFlow.value = flowVel;
       points.rotation.x = current.x;
-      points.rotation.y = spinAngle;
       renderer.render(scene, camera);
     }
 
@@ -315,16 +318,15 @@ if (canvas && shell) {
         const dt = Math.min(.04, (now - previous) / 1000);
         previous = now;
         elapsed += dt;
-        // After a swipe the ring eases smoothly: fast spin decays toward the
-        // calm minimum speed (same direction) over ~3s, no jerks, never stops.
+        // After a swipe the tape eases smoothly: fast flow decays toward the
+        // calm cruise speed (same direction) over ~3s, no jerks, never stops.
         if (!dragging) {
-          const targetSpin = Math.sign(spinVel) * minSpin;
+          const targetFlow = Math.sign(flowVel) * minFlow;
           const ease = Math.min(1, dt * .34);
-          spinVel += (targetSpin - spinVel) * ease;
+          flowVel += (targetFlow - flowVel) * ease;
           target.x *= Math.pow(.06, dt);
         }
         current.x += (target.x - current.x) * Math.min(1, dt * 4);
-        spinAngle += spinVel * dt;
         renderAt(elapsed);
       });
     }
