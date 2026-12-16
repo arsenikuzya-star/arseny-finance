@@ -98,14 +98,15 @@ if (canvas && shell) {
       // Every candle opens exactly where the previous one closed.
       float priceAt(float u) {
         float t = 6.28318530718 * u;
-        float p = 0.62 * sin(t * 1.0 + 0.5)
-          + 0.30 * sin(t * 2.0 + 2.0)
-          + 0.18 * sin(t * 3.0 + 4.2)
-          + 0.12 * sin(t * 5.0 + 1.1)
-          + 0.075 * sin(t * 8.0 + 3.4)
-          + 0.05 * sin(t * 13.0 + 0.7)
-          + 0.03 * sin(t * 21.0 + 2.9);
-        return 2.2 * p + 0.573;
+        float p = 0.42 * sin(t * 1.0 + 0.9)
+          + 0.32 * sin(t * 2.0 + 1.7)
+          + 0.26 * sin(t * 3.0 + 3.8)
+          + 0.20 * sin(t * 5.0 + 0.4)
+          + 0.15 * sin(t * 8.0 + 2.6)
+          + 0.11 * sin(t * 13.0 + 5.0)
+          + 0.08 * sin(t * 21.0 + 1.2)
+          + 0.05 * sin(t * 34.0 + 3.3);
+        return 2.428 * p + 0.476;
       }
 
       void main() {
@@ -119,7 +120,7 @@ if (canvas && shell) {
         float candleIsWick = 0.0;
 
         // Discrete candlestick pitch across the tape.
-        float cellsPerRow = 70.0;
+        float cellsPerRow = 72.0;
         float cellF = xRaw * cellsPerRow;
         float cell = floor(cellF);
         float frac = fract(cellF);
@@ -134,14 +135,14 @@ if (canvas && shell) {
         float isBody = step(aSeed, bodyShare);
         float isWick = 1.0 - isBody;
         candleIsWick = isWick;
-        float wickUp = .04 + .13 * noise(cell * 3.1 + .4);
-        float wickDown = .04 + .12 * noise(cell * 3.7 + .9);
+        float wickUp = .06 + .22 * noise(cell * 3.1 + .4);
+        float wickDown = .06 + .20 * noise(cell * 3.7 + .9);
         float yHi = hi + wickUp;
         float yLo = lo - wickDown;
 
-        // Local x: body spans 86% of the candle pitch (thick body with a
-        // narrow gap to the next candle); the wick is a thin centre line.
-        float bodyHalf = .43;
+        // Local x: body spans 80% of the candle pitch (thick body with a
+        // clear gap to the next candle); the wick is a thin centre line.
+        float bodyHalf = .40;
         float wickHalf = .09;
         float r2 = fract(sin(aSeed * 17.3) * 43758.5453);
         float xOff = mix((r2 - .5) * 2.0 * wickHalf, (frac - .5) * 2.0 * bodyHalf, isBody);
