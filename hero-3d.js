@@ -233,20 +233,19 @@ if (canvas && shell) {
     const points = new THREE.Points(geometry, material);
     scene.add(points);
 
-    // The ring always rotates smoothly on its own. A horizontal swipe adds a
-    // manual spin on top (with momentum); after release that manual offset
-    // eases back to zero, so the ring resumes its calm automatic rotation.
-    const target = { x: 0, y: 0 };
-    const current = { x: 0, y: 0 };
+    // The ring rotates continuously. A horizontal swipe changes both the speed
+    // and the direction of that rotation: swipe left and it keeps spinning
+    // left; swipe right and it spins right — forever, until the next swipe.
+    const target = { x: 0 };
+    const current = { x: 0 };
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
-    let velocityX = 0;
-    const autoSpeed = .55;
+    let spinVel = .55; // signed rad/s: >0 spins right, <0 spins left
+    const minSpin = .35; // calm cruise speed so it never stops
     const maxTilt = .14;
     const pointerDown = event => {
       dragging = true;
-      velocityX = 0;
       shell.classList.add('is-dragging');
       canvas.setPointerCapture?.(event.pointerId);
       lastX = event.clientX; lastY = event.clientY;
@@ -255,10 +254,9 @@ if (canvas && shell) {
       if (!dragging) return;
       const dx = event.clientX - lastX;
       const dy = event.clientY - lastY;
-      // Horizontal swipe spins the ring around Y.
-      target.y += dx * .006;
-      velocityX = dx * .006;
-      // Vertical swipe tilts the camera a little, clamped.
+      // Horizontal swipe adjusts rotation speed and direction.
+      spinVel += dx * .008;
+      // Vertical swipe only tilts the camera a little, clamped.
       target.x = THREE.MathUtils.clamp(target.x + dy * .002, -maxTilt, maxTilt);
       lastX = event.clientX; lastY = event.clientY;
     };
@@ -272,12 +270,12 @@ if (canvas && shell) {
     canvas.addEventListener('pointerup', pointerUp);
     canvas.addEventListener('pointercancel', pointerUp);
     canvas.addEventListener('keydown', event => {
-      if (event.key === 'ArrowLeft') target.y -= .35;
-      if (event.key === 'ArrowRight') target.y += .35;
+      if (event.key === 'ArrowLeft') spinVel -= .6;
+      if (event.key === 'ArrowRight') spinVel += .6;
       if (event.key === 'ArrowUp') target.x = Math.min(maxTilt, target.x + .03);
       if (event.key === 'ArrowDown') target.x = Math.max(-maxTilt, target.x - .03);
     });
-    reset?.addEventListener('click', () => { target.x = 0; velocityX = 0; });
+    reset?.addEventListener('click', () => { spinVel = .55; target.x = 0; });
 
     function resize() {
       const rect = shell.getBoundingClientRect();
@@ -291,17 +289,17 @@ if (canvas && shell) {
 
     let elapsed = 0;
     let previous = performance.now();
+    let spinAngle = 0;
     const frozenTime = new URLSearchParams(location.search).get('t');
     function renderAt(time) {
       uniforms.uTime.value = reduced ? 5 : time;
-      // Automatic rotation around Y + manual swipe offset (easing to zero).
       points.rotation.x = current.x;
-      points.rotation.y = time * autoSpeed + current.y;
+      points.rotation.y = spinAngle;
       renderer.render(scene, camera);
     }
 
     if (frozenTime !== null) {
-      current.x = target.x; current.y = target.y;
+      current.x = target.x;
       renderAt(Number(frozenTime) || 0);
       shell.dataset.frozen = 'true';
     } else {
@@ -310,16 +308,16 @@ if (canvas && shell) {
         const dt = Math.min(.04, (now - previous) / 1000);
         previous = now;
         elapsed += dt;
-        // Swipe momentum: after release the manual spin keeps coasting and
-        // eases back to zero, so the automatic rotation resumes seamlessly.
+        // The ring keeps spinning at the current signed speed forever:
+        // swipe left -> negative speed (spins left), swipe right -> positive.
         if (!dragging) {
-          const ease = Math.pow(.008, dt);
-          target.y += velocityX * dt * 12;
-          velocityX *= ease;
+          // Gentle fade toward the calm cruise speed, same direction.
+          const targetSpin = Math.sign(spinVel) * Math.max(minSpin, Math.abs(spinVel));
+          spinVel += (targetSpin - spinVel) * Math.min(1, dt * 1.2);
           target.x *= Math.pow(.06, dt);
         }
         current.x += (target.x - current.x) * Math.min(1, dt * 4);
-        current.y += (target.y - current.y) * Math.min(1, dt * 12);
+        spinAngle += spinVel * dt;
         renderAt(elapsed);
       });
     }
