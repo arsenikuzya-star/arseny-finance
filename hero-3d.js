@@ -144,8 +144,14 @@ if (canvas && shell) {
           float hasDown = step(.06, wickDown);
           float yHi = top + wickUp * hasUp;
           float yLo = bottom - wickDown * hasDown;
+          // Chart motion: each candle appears near the right edge and grows
+          // smoothly from its open to its full height, like on a live chart.
+          float grow = smoothstep(0.0, .34, cellPhase);
+          float growUp = smoothstep(0.0, .5, cellPhase);
+          yHi = mix(bottom, yHi, growUp);
+          yLo = mix(bottom, yLo, grow);
           // p runs along the full candle height: lower wick, body, upper wick.
-          float full = yHi - yLo;
+          float full = max(.02, yHi - yLo);
           float yPos = yLo + p * full;
           // Zone: 0 = lower wick, 1 = body, 2 = upper wick.
           float zone = step(bottom, yPos) + step(top, yPos);
@@ -163,13 +169,14 @@ if (canvas && shell) {
           // Fresh candles (right edge of the window, larger angle) are bright;
           // they fade as the ring scrolls them toward the left edge.
           float fresh = smoothstep(-1.4, 1.9, sin(a) * RING_R);
-          // Dense bright body; thin, dimmer wicks with a clear contrast.
+          // Dense body with crisp edges; thin, dim wicks with clear contrast.
           float isWickF = smoothstep(.5, .5, isWick);
-          float bodyA = .95 + .05 * (1.0 - p);
-          float wickA = .34 + .3 * (1.0 - p);
+          // Body gets denser toward its core; wicks stay faint and thin.
+          float bodyA = .98 + .02 * sin(3.14159265359 * p);
+          float wickA = .28 + .22 * (1.0 - p);
           float alpha = mix(bodyA, wickA, isWick);
-          float bodyT = .48 + .52 * step(open, close);
-          float wickT = .38 + .3 * step(open, close);
+          float bodyT = .55 + .45 * step(open, close);
+          float wickT = .3 + .25 * step(open, close);
           float tone = mix(bodyT, wickT, isWick);
           vAlpha = alpha * (.45 + .55 * fresh);
           vTone = tone;
@@ -198,7 +205,7 @@ if (canvas && shell) {
 
         vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
         gl_Position = projectionMatrix * mvPosition;
-        gl_PointSize = uSize * (6.0 / -mvPosition.z) * (kind < .5 ? 0.0 : kind < 1.5 ? mix(4.0, 1.6, candleIsWick) : 0.0);
+        gl_PointSize = uSize * (6.0 / -mvPosition.z) * (kind < .5 ? 0.0 : kind < 1.5 ? mix(4.0, 1.3, candleIsWick) : 0.0);
       }
     `;
 
@@ -308,12 +315,12 @@ if (canvas && shell) {
         const dt = Math.min(.04, (now - previous) / 1000);
         previous = now;
         elapsed += dt;
-        // The ring keeps spinning at the current signed speed forever:
-        // swipe left -> negative speed (spins left), swipe right -> positive.
+        // After a swipe the ring eases smoothly: fast spin decays toward the
+        // calm minimum speed (same direction) over ~3s, no jerks, never stops.
         if (!dragging) {
-          // Gentle fade toward the calm cruise speed, same direction.
-          const targetSpin = Math.sign(spinVel) * Math.max(minSpin, Math.abs(spinVel));
-          spinVel += (targetSpin - spinVel) * Math.min(1, dt * 1.2);
+          const targetSpin = Math.sign(spinVel) * minSpin;
+          const ease = Math.min(1, dt * .34);
+          spinVel += (targetSpin - spinVel) * ease;
           target.x *= Math.pow(.06, dt);
         }
         current.x += (target.x - current.x) * Math.min(1, dt * 4);
