@@ -101,6 +101,7 @@ if (canvas && shell) {
         float signal = .55 * sin(phase * 2.0 + .3) + .28 * sin(phase * 3.0 + 1.1) + .12 * sin(phase * 7.0);
         float p = aParams.y;
         vec3 pos;
+        float candleIsWick = 0.0;
 
         // Ring layout: the candle strip is wound onto a circle in the XZ plane.
         // x in [0,1] maps to a full revolution; the camera sees only a sector,
@@ -116,9 +117,9 @@ if (canvas && shell) {
           pos.x = cos(ang) * r0;
           pos.y = signal + sin(braid) * radius + .09 * sin(phase * 8.0 + aSeed * 20.0);
           pos.z = sin(ang) * r0 + cos(braid) * radius * .72 + .22 * sin(phase * 2.0);
-          // A short, stretched streak follows the flow instead of random ambient noise.
-          vAlpha = .13 + .44 * pow(1.0 - p, 1.7);
-          vTone = .38 + .57 * (1.0 - p);
+          // Ambient ribbon is hidden; only candles show.
+          vAlpha = 0.0;
+          vTone = .38;
         } else if (kind < 1.5) {
           // Dynamic candles on the ring: each cell breathes over time (height
           // changes); candles enter at the right edge of the visible sector
@@ -135,9 +136,23 @@ if (canvas && shell) {
           float bodyHeight = max(.14, abs(close - open) * 2.4);
           float bottom = min(open, close) - bodyHeight * .5;
           float top = max(open, close) + bodyHeight * .5;
-          float isWick = step(.9, aSeed);
-          float bodyY = mix(bottom, top, p);
-          float wickY = mix(bottom - .42, top + .42, p);
+          // Real Japanese candles: a solid body plus thin upper/lower wicks.
+          // Wick lengths differ per candle: some long, some short, some none.
+          float wickUp = mix(.12, .72, noise(cell * 3.1 + .4));
+          float wickDown = mix(.10, .66, noise(cell * 3.7 + .9));
+          float hasUp = step(.08, wickUp);
+          float hasDown = step(.06, wickDown);
+          float yHi = top + wickUp * hasUp;
+          float yLo = bottom - wickDown * hasDown;
+          // p runs along the full candle height: lower wick, body, upper wick.
+          float full = yHi - yLo;
+          float yPos = yLo + p * full;
+          // Zone: 0 = lower wick, 1 = body, 2 = upper wick.
+          float zone = step(bottom, yPos) + step(top, yPos);
+          float isWick = step(.5, zone);
+          candleIsWick = isWick;
+          float bodyY = yPos;
+          float wickY = yPos;
           // Column centered at the ring angle; radial jitter makes the bar wide.
           float bodyX = (floor(x * 32.0) + .5) / 32.0;
           float a = bodyX * 6.28318530718;
@@ -148,12 +163,16 @@ if (canvas && shell) {
           // Fresh candles (right edge of the window, larger angle) are bright;
           // they fade as the ring scrolls them toward the left edge.
           float fresh = smoothstep(-1.4, 1.9, sin(a) * RING_R);
-          float rising = step(open, close) * max(0.0, close - open);
-          // Candle bodies keep their normal alpha; no sparks fly above.
-          float bodyAlpha = mix(.78 + .18 * (1.0 - p), .3, isWick);
-          vAlpha = bodyAlpha;
-          vAlpha *= (.45 + .55 * fresh);
-          vTone = .35 + .65 * step(open, close);
+          // Dense bright body; thin, dimmer wicks with a clear contrast.
+          float isWickF = smoothstep(.5, .5, isWick);
+          float bodyA = .95 + .05 * (1.0 - p);
+          float wickA = .34 + .3 * (1.0 - p);
+          float alpha = mix(bodyA, wickA, isWick);
+          float bodyT = .48 + .52 * step(open, close);
+          float wickT = .38 + .3 * step(open, close);
+          float tone = mix(bodyT, wickT, isWick);
+          vAlpha = alpha * (.45 + .55 * fresh);
+          vTone = tone;
           vAccent = aAccent;
           vBlue = vAccent * .6;
           vSpark = 0.0;
@@ -164,8 +183,8 @@ if (canvas && shell) {
           pos.x = cos(ang) * rP;
           pos.y = sin(angle) * (1.1 + p * .45) + signal * .12;
           pos.z = sin(ang) * rP + cos(angle) * .8 - .15;
-          vAlpha = .07 + .16 * (1.0 - p);
-          vTone = .38 + .42 * (1.0 - p);
+          vAlpha = 0.0;
+          vTone = .38;
         }
 
         // Birth and death are hidden in a seamless stream; no jump on loop reset.
@@ -179,7 +198,7 @@ if (canvas && shell) {
 
         vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
         gl_Position = projectionMatrix * mvPosition;
-        gl_PointSize = uSize * (6.0 / -mvPosition.z) * (kind < .5 ? 1.0 : kind < 1.5 ? 3.2 : .85);
+        gl_PointSize = uSize * (6.0 / -mvPosition.z) * (kind < .5 ? 0.0 : kind < 1.5 ? mix(3.6, 1.8, candleIsWick) : 0.0);
       }
     `;
 
@@ -214,24 +233,32 @@ if (canvas && shell) {
     const points = new THREE.Points(geometry, material);
     scene.add(points);
 
-    // Keep the graphic calm; only a tiny user-controlled orbit correction.
+    // Swipe left/right spins the ring (horizontal rotation); vertical drag
+    // only gives a gentle tilt. The ring keeps rotating on its own and the
+    // swipe adds momentum instead of a fixed tiny correction.
     const target = { x: 0, y: 0 };
     const current = { x: 0, y: 0 };
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
-    const maxX = .12;
-    const maxY = .18;
+    let velocityX = 0;
+    const maxTilt = .14;
     const pointerDown = event => {
       dragging = true;
+      velocityX = 0;
       shell.classList.add('is-dragging');
       canvas.setPointerCapture?.(event.pointerId);
       lastX = event.clientX; lastY = event.clientY;
     };
     const pointerMove = event => {
       if (!dragging) return;
-      target.y = THREE.MathUtils.clamp(target.y + (event.clientX - lastX) * .0012, -maxY, maxY);
-      target.x = THREE.MathUtils.clamp(target.x + (event.clientY - lastY) * .001, -maxX, maxX);
+      const dx = event.clientX - lastX;
+      const dy = event.clientY - lastY;
+      // Horizontal swipe spins the ring around Y.
+      target.y += dx * .006;
+      velocityX = dx * .006;
+      // Vertical swipe tilts the camera a little, clamped.
+      target.x = THREE.MathUtils.clamp(target.x + dy * .002, -maxTilt, maxTilt);
       lastX = event.clientX; lastY = event.clientY;
     };
     const pointerUp = event => {
@@ -244,12 +271,12 @@ if (canvas && shell) {
     canvas.addEventListener('pointerup', pointerUp);
     canvas.addEventListener('pointercancel', pointerUp);
     canvas.addEventListener('keydown', event => {
-      if (event.key === 'ArrowLeft') target.y = Math.max(-maxY, target.y - .03);
-      if (event.key === 'ArrowRight') target.y = Math.min(maxY, target.y + .03);
-      if (event.key === 'ArrowUp') target.x = Math.max(-maxX, target.x - .025);
-      if (event.key === 'ArrowDown') target.x = Math.min(maxX, target.x + .025);
+      if (event.key === 'ArrowLeft') target.y -= .35;
+      if (event.key === 'ArrowRight') target.y += .35;
+      if (event.key === 'ArrowUp') target.x = Math.min(maxTilt, target.x + .03);
+      if (event.key === 'ArrowDown') target.x = Math.max(-maxTilt, target.x - .03);
     });
-    reset?.addEventListener('click', () => { target.x = 0; target.y = 0; });
+    reset?.addEventListener('click', () => { target.x = 0; velocityX = 0; });
 
     function resize() {
       const rect = shell.getBoundingClientRect();
@@ -281,12 +308,15 @@ if (canvas && shell) {
         const dt = Math.min(.04, (now - previous) / 1000);
         previous = now;
         elapsed += dt;
+        // Swipe momentum: after release the ring keeps coasting and eases out.
         if (!dragging) {
-          target.x *= Math.pow(.07, dt);
-          target.y *= Math.pow(.07, dt);
+          const ease = Math.pow(.001, dt);
+          target.y += velocityX * dt * 8;
+          velocityX *= ease;
+          target.x *= Math.pow(.06, dt);
         }
-        current.x += (target.x - current.x) * Math.min(1, dt * 5);
-        current.y += (target.y - current.y) * Math.min(1, dt * 5);
+        current.x += (target.x - current.x) * Math.min(1, dt * 4);
+        current.y += (target.y - current.y) * Math.min(1, dt * 14);
         renderAt(elapsed);
       });
     }
