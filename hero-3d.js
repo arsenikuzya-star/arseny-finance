@@ -28,9 +28,9 @@ if (canvas && shell) {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setClearColor(0x0a0a0a, 0);
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, 1, .1, 40);
-    camera.position.set(0, .55, 6.8);
-    camera.lookAt(0, .2, .8);
+    const camera = new THREE.PerspectiveCamera(42, 1, .1, 40);
+    camera.position.set(0, .62, 5.8);
+    camera.lookAt(0, .1, 1.0);
 
     const rand = mulberry32(78251);
     const compact = () => shell.clientWidth < 440;
@@ -106,7 +106,7 @@ if (canvas && shell) {
         // x in [0,1] maps to a full revolution; the camera sees only a sector,
         // so candles enter on one edge of the window and leave on the other.
         float ang = x * 6.28318530718;
-        const float RING_R = 2.35;
+        const float RING_R = 3.6;
 
         if (kind < .5) {
           // The chart stream follows the ring: a thin ribbon at ring radius.
@@ -255,7 +255,7 @@ if (canvas && shell) {
       const rect = shell.getBoundingClientRect();
       renderer.setSize(Math.max(1, rect.width), Math.max(1, rect.height), false);
       camera.aspect = rect.width / Math.max(1, rect.height);
-      camera.fov = rect.width < 440 ? 53 : 42;
+      camera.fov = rect.width < 440 ? 54 : 42;
       camera.updateProjectionMatrix();
     }
     addEventListener('resize', resize, { passive: true });
