@@ -29,8 +29,8 @@ if (canvas && shell) {
     renderer.setClearColor(0x0a0a0a, 0);
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, 1, .1, 40);
-    camera.position.set(0, .62, 5.8);
-    camera.lookAt(0, .1, 1.0);
+    camera.position.set(0, .72, 6.6);
+    camera.lookAt(0, .2, 1.0);
 
     const rand = mulberry32(78251);
     const compact = () => shell.clientWidth < 440;
@@ -107,7 +107,7 @@ if (canvas && shell) {
         // x in [0,1] maps to a full revolution; the camera sees only a sector,
         // so candles enter on one edge of the window and leave on the other.
         float ang = x * 6.28318530718;
-        const float RING_R = 3.6;
+        const float RING_R = 3.4;
 
         if (kind < .5) {
           // The chart stream follows the ring: a thin ribbon at ring radius.
@@ -124,7 +124,7 @@ if (canvas && shell) {
           // Dynamic candles on the ring: each cell breathes over time (height
           // changes); candles enter at the right edge of the visible sector
           // and dissolve at the left, looking like a live market window.
-          float cellsPerRow = 32.0;
+          float cellsPerRow = 64.0;
           float cell = floor(x * cellsPerRow);
           float cellPhase = fract(x * cellsPerRow);
           float char = noise(cell * 1.7);
@@ -154,9 +154,9 @@ if (canvas && shell) {
           float bodyY = yPos;
           float wickY = yPos;
           // Column centered at the ring angle; radial jitter makes the bar wide.
-          float bodyX = (floor(x * 32.0) + .5) / 32.0;
+          float bodyX = (floor(x * cellsPerRow) + .5) / cellsPerRow;
           float a = bodyX * 6.28318530718;
-          float rJ = (aSeed - .5) * .18;
+          float rJ = (aSeed - .5) * .3;
           pos.x = cos(a) * (RING_R + rJ);
           pos.y = mix(bodyY, wickY, isWick);
           pos.z = sin(a) * RING_R;
@@ -198,7 +198,7 @@ if (canvas && shell) {
 
         vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
         gl_Position = projectionMatrix * mvPosition;
-        gl_PointSize = uSize * (6.0 / -mvPosition.z) * (kind < .5 ? 0.0 : kind < 1.5 ? mix(3.6, 1.8, candleIsWick) : 0.0);
+        gl_PointSize = uSize * (6.0 / -mvPosition.z) * (kind < .5 ? 0.0 : kind < 1.5 ? mix(4.0, 1.6, candleIsWick) : 0.0);
       }
     `;
 
@@ -310,8 +310,8 @@ if (canvas && shell) {
         elapsed += dt;
         // Swipe momentum: after release the ring keeps coasting and eases out.
         if (!dragging) {
-          const ease = Math.pow(.001, dt);
-          target.y += velocityX * dt * 8;
+          const ease = Math.pow(.02, dt);
+          target.y += velocityX * dt * 10;
           velocityX *= ease;
           target.x *= Math.pow(.06, dt);
         }
