@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+﻿import * as THREE from 'three';
 
 const canvas = document.getElementById('hero-3d-canvas');
 const shell = document.querySelector('[data-hero-3d]');
@@ -28,14 +28,14 @@ if (canvas && shell) {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setClearColor(0x0a0a0a, 0);
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, 1, .1, 40);
-    camera.position.set(0, 2.15, 7.3);
-    camera.lookAt(0, -.15, -.3);
+    const camera = new THREE.PerspectiveCamera(34, 1, .1, 40);
+    camera.position.set(0, .55, 6.8);
+    camera.lookAt(0, .2, .8);
 
     const rand = mulberry32(78251);
     const compact = () => shell.clientWidth < 440;
     const data = {
-      pointCount: compact() ? 10500 : 16500,
+      pointCount: compact() ? 13000 : 20000,
       positions: null,
       seeds: null,
       params: null,
@@ -48,7 +48,7 @@ if (canvas && shell) {
 
     for (let i = 0; i < data.pointCount; i++) {
       const family = rand();
-      const kind = family < .73 ? 0 : family < .9 ? 1 : 2;
+      const kind = family < .12 ? 0 : family < .92 ? 1 : 2;
       const j = i * 4;
       data.seeds[i] = rand();
       data.params[j] = rand(); // longitudinal distribution
@@ -81,6 +81,7 @@ if (canvas && shell) {
       varying float vAccent;
       varying float vCandle;
       varying float vBlue;
+      varying float vSpark;
 
       float noise(float x) {
         float i = floor(x);
@@ -90,7 +91,8 @@ if (canvas && shell) {
       }
 
       void main() {
-        float cycle = uTime / 22.0;
+        float loop = 18.0;
+        float cycle = uTime / loop;
         float x = fract(aParams.x - cycle);
         float kind = aParams.w;
 
@@ -100,61 +102,84 @@ if (canvas && shell) {
         float p = aParams.y;
         vec3 pos;
 
+        // Ring layout: the candle strip is wound onto a circle in the XZ plane.
+        // x in [0,1] maps to a full revolution; the camera sees only a sector,
+        // so candles enter on one edge of the window and leave on the other.
+        float ang = x * 6.28318530718;
+        const float RING_R = 2.35;
+
         if (kind < .5) {
-          // Two staggered filaments are the readable, organic chart silhouette.
-          pos.x = (x - .5) * 7.6;
+          // The chart stream follows the ring: a thin ribbon at ring radius.
           float braid = aSeed * 6.28318530718 + phase * 4.0;
           float radius = .035 + pow(p, 2.7) * .55;
+          float r0 = RING_R + (p - .5) * .12;
+          pos.x = cos(ang) * r0;
           pos.y = signal + sin(braid) * radius + .09 * sin(phase * 8.0 + aSeed * 20.0);
-          pos.z = -x * 1.3 + cos(braid) * radius * .72;
-          pos.z += .22 * sin(phase * 2.0);
+          pos.z = sin(ang) * r0 + cos(braid) * radius * .72 + .22 * sin(phase * 2.0);
           // A short, stretched streak follows the flow instead of random ambient noise.
-          pos.x += .065 * (p - .5);
           vAlpha = .13 + .44 * pow(1.0 - p, 1.7);
           vTone = .38 + .57 * (1.0 - p);
         } else if (kind < 1.5) {
-          // Particle-only OHLC candles: a wick and an actual body, not a flat bar.
-          float localCandle = fract(x * 12.0);
-          float cell = floor((x - cycle) * 12.0);
+          // Dynamic candles on the ring: each cell breathes over time (height
+          // changes); candles enter at the right edge of the visible sector
+          // and dissolve at the left, looking like a live market window.
+          float cellsPerRow = 32.0;
+          float cell = floor(x * cellsPerRow);
+          float cellPhase = fract(x * cellsPerRow);
+          float char = noise(cell * 1.7);
+          float breathe = .5 + .5 * sin(uTime * .7 + cell * 2.1 + char * 6.28318530718);
+          float surge = .55 * sin(uTime * 1.1 + cell * .8) * smoothstep(.7, 1.0, breathe);
           float drift = noise(cell * .73) - .5;
-          float open = signal + drift * .55;
-          float close = signal + (noise(cell * .73 + .4) - .5) * .55;
-          float bodyHeight = max(.12, abs(close - open));
+          float open = signal + drift * (.22 + .4 * breathe);
+          float close = open + (char - .5) * 1.35 * breathe + surge * .7;
+          float bodyHeight = max(.14, abs(close - open) * 2.4);
           float bottom = min(open, close) - bodyHeight * .5;
           float top = max(open, close) + bodyHeight * .5;
-          float isWick = step(.76, aSeed);
+          float isWick = step(.9, aSeed);
           float bodyY = mix(bottom, top, p);
-          float wickY = mix(bottom - .17, top + .17, p);
-          // Separate x and y sampling: a real candle body occupies one time cell.
-          pos.x = (x - .5) * 7.6;
+          float wickY = mix(bottom - .42, top + .42, p);
+          // Column centered at the ring angle; radial jitter makes the bar wide.
+          float bodyX = (floor(x * 32.0) + .5) / 32.0;
+          float a = bodyX * 6.28318530718;
+          float rJ = (aSeed - .5) * .18;
+          pos.x = cos(a) * (RING_R + rJ);
           pos.y = mix(bodyY, wickY, isWick);
-          pos.z = -x * 1.3 + (aSeed - .5) * .14;
-          if (isWick < .5) {
-            float bodyX = (floor(x * 12.0) + .5) / 12.0;
-            pos.x = (bodyX - .5) * 7.6 + (aSeed - .5) * .17;
-            pos.z = -bodyX * 1.3 + sin(aSeed * 30.0) * .08;
-          }
-          vAlpha = mix(.48 + .36 * (1.0 - p), .24, isWick);
-          vTone = mix(.52, .95, step(open, close));
+          pos.z = sin(a) * RING_R;
+          // Fresh candles (right edge of the window, larger angle) are bright;
+          // they fade as the ring scrolls them toward the left edge.
+          float fresh = smoothstep(-1.4, 1.9, sin(a) * RING_R);
+          float rising = step(open, close) * max(0.0, close - open);
+          // Candle bodies keep their normal alpha; no sparks fly above.
+          float bodyAlpha = mix(.78 + .18 * (1.0 - p), .3, isWick);
+          vAlpha = bodyAlpha;
+          vAlpha *= (.45 + .55 * fresh);
+          vTone = .35 + .65 * step(open, close);
+          vAccent = aAccent;
+          vBlue = vAccent * .6;
+          vSpark = 0.0;
         } else {
-          // Sparse, soft peripheral ribbons like the Pinterest reference.
+          // Sparse, soft peripheral ribbons on a wider ring for depth.
           float angle = aSeed * 6.28318530718 + phase * 2.0 + uTime * .055;
-          pos.x = (x - .5) * 8.2 + (p - .5) * .08;
+          float rP = RING_R + .9 + (p - .5) * .2;
+          pos.x = cos(ang) * rP;
           pos.y = sin(angle) * (1.1 + p * .45) + signal * .12;
-          pos.z = -x * 1.3 + cos(angle) * .8 - .15;
+          pos.z = sin(ang) * rP + cos(angle) * .8 - .15;
           vAlpha = .07 + .16 * (1.0 - p);
           vTone = .38 + .42 * (1.0 - p);
         }
 
         // Birth and death are hidden in a seamless stream; no jump on loop reset.
-        float edge = smoothstep(0.0, .09, x) * (1.0 - smoothstep(.83, 1.0, x));
+        // The visible sector: candles emerge near x=.7 (right edge), travel the
+        // arc and dissolve near x=0 (left edge) — a seamless live window.
+        float edge = smoothstep(0.0, .03, x) * (1.0 - smoothstep(.94, .99, x));
         vAlpha *= edge;
-        vAccent = aAccent;
-        vBlue = aAccent * .6;
+        // Sparks keep a subtle cool tint; everything else stays neutral.
+        vAccent = mix(aAccent, 1.0, vSpark);
+        vBlue = mix(aAccent * .6, .25, vSpark);
 
         vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
         gl_Position = projectionMatrix * mvPosition;
-        gl_PointSize = uSize * (6.0 / -mvPosition.z) * (kind < .5 ? 1.0 : .85);
+        gl_PointSize = uSize * (6.0 / -mvPosition.z) * (kind < .5 ? 1.0 : kind < 1.5 ? 3.2 : .85);
       }
     `;
 
@@ -164,14 +189,15 @@ if (canvas && shell) {
       varying float vAccent;
       varying float vCandle;
       varying float vBlue;
+      varying float vSpark;
       void main() {
         vec2 p = gl_PointCoord - .5;
         float d = length(p);
         if (d > .5) discard;
         float core = exp(-d * d * 14.0);
-        float halo = exp(-d * d * 4.0) * .24;
+        float halo = exp(-d * d * 4.0) * .22;
         vec3 monochrome = vec3(vTone);
-        vec3 electric = vec3(.145, .537, 1.0);
+        vec3 electric = vec3(.24, .64, 1.0);
         vec3 color = mix(monochrome, electric, vBlue);
         gl_FragColor = vec4(color, vAlpha * (core + halo));
       }
@@ -240,8 +266,8 @@ if (canvas && shell) {
     const frozenTime = new URLSearchParams(location.search).get('t');
     function renderAt(time) {
       uniforms.uTime.value = reduced ? 5 : time;
-      points.rotation.x = current.x - .08;
-      points.rotation.y = current.y - .24;
+      points.rotation.x = current.x;
+      points.rotation.y = current.y;
       renderer.render(scene, camera);
     }
 
