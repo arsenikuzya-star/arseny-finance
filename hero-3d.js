@@ -68,6 +68,7 @@ if (canvas && shell) {
       uSize: { value: compact() ? 2.0 : 2.2 },
       uAspect: { value: 1 },
       uFlow: { value: 1 },
+      uPhase: { value: 0 },
       uDpr: { value: renderer.getPixelRatio() },
     };
 
@@ -75,6 +76,7 @@ if (canvas && shell) {
       uniform float uTime;
       uniform float uSize;
       uniform float uFlow;
+      uniform float uPhase;
       uniform float uDpr;
       attribute float aSeed;
       attribute vec4 aParams;
@@ -111,18 +113,20 @@ if (canvas && shell) {
       }
 
       void main() {
-        float loop = 10.0;
-        // The strip is an endless horizontal tape: x in [0,1] maps to the
-        // visible window, and the whole sequence glides through it seamlessly.
-        float flow = uFlow;
-        float xRaw = fract(aParams.x + flow * uTime / loop);
+        // The chart is an endless tape of candles. Every point is bound to its
+        // own candle cell (fixed cell index, fixed local offsets); the entire
+        // cell — body and wick together — glides along the time axis, so the
+        // candles themselves move left/right through the fixed centre.
+        // uPhase is accumulated in JS (flowVel integrated over time), so the
+        // tape never jumps when the swipe changes speed or direction.
+        float phase = uPhase;
         float p = aParams.y;
         vec3 pos;
         float candleIsWick = 0.0;
 
         // Discrete candlestick pitch across the tape.
         float cellsPerRow = 72.0;
-        float cellF = xRaw * cellsPerRow;
+        float cellF = aParams.x * cellsPerRow;
         float cell = floor(cellF);
         float frac = fract(cellF);
         float open = priceAt(cell / cellsPerRow);
@@ -158,9 +162,10 @@ if (canvas && shell) {
         float yPos = mix(yWick, yBody, isBody);
 
         float pitch = 14.0 / cellsPerRow;
-        pos.x = ((cell + .5) / cellsPerRow - .5) * 14.0 + xOff * pitch;
+        float uc = fract((cell + .5) / cellsPerRow + phase);
+        pos.x = (uc - .5) * 14.0 + xOff * pitch;
         pos.y = yPos;
-        pos.z = (aSeed - .5) * 1.0 + .12 * sin(xRaw * 12.5663706 + 1.0);
+        pos.z = (aSeed - .5) * 1.0;
 
         // Fresh candles (right edge) are bright and fade toward the left edge.
         float fresh = smoothstep(-3.0, 3.0, pos.x) * (1.0 - smoothstep(3.0, 4.4, pos.x));
@@ -176,10 +181,10 @@ if (canvas && shell) {
         vBlue = vAccent * .6;
         vSpark = 0.0;
 
-        // Seamless: fade out before the left edge, in after the right edge.
-        float edge = smoothstep(0.0, .04, xRaw) * (1.0 - smoothstep(.96, 1.0, xRaw));
+        // Seamless: fade at the tape wrap (off-screen on the hero block).
+        float edge = smoothstep(0.0, .02, uc) * (1.0 - smoothstep(.98, 1.0, uc));
         vAlpha *= edge;
-        vDepth = xRaw;
+        vDepth = clamp(pos.x / 14.0 + 0.5, 0.0, 1.0);
         vAccent = mix(aAccent, 1.0, vSpark);
         vBlue = mix(aAccent * .6, .25, vSpark);
 
@@ -300,18 +305,22 @@ if (canvas && shell) {
     addEventListener('resize', resize, { passive: true });
     resize();
 
+    const LOOP = 10.0; // seconds for one full tape cycle at flow = 1
     let elapsed = 0;
     let previous = performance.now();
+    let flowPhase = 0;
     const frozenTime = new URLSearchParams(location.search).get('t');
     function renderAt(time) {
       uniforms.uTime.value = time;
       uniforms.uFlow.value = flowVel;
+      uniforms.uPhase.value = flowPhase;
       points.rotation.x = current.x;
       renderer.render(scene, camera);
     }
 
     if (frozenTime !== null) {
       current.x = target.x;
+      flowPhase = (Number(frozenTime) || 0) / LOOP;
       renderAt(Number(frozenTime) || 0);
       shell.dataset.frozen = 'true';
     } else {
@@ -319,6 +328,7 @@ if (canvas && shell) {
         const dt = Math.min(.04, (now - previous) / 1000);
         previous = now;
         elapsed += dt;
+        flowPhase += flowVel * dt / LOOP;
         // After a swipe the tape eases smoothly: fast flow decays toward the
         // calm cruise speed (same direction) over ~3s, no jerks, never stops.
         if (!dragging) {
