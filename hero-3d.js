@@ -212,13 +212,44 @@ if (canvas && shell) {
           float hl = pow(max(cos(th + .42), 0.0), 9.0);
           bodyShade = .26 + .74 * c + .85 * hl;
         } else {
-          // 4) Faceted prism: three flat vertical facets with hard edges.
+          // 4) Faceted hexagonal prism: lit left facet, bright front facet,
+          // shaded right facet and a lit top cap. Particles sit at slightly
+          // different depths and twinkle/drift a little, so the volume reads
+          // when the view tilts and the dots feel alive.
           float lf = (frac - .5) * 2.0;
-          float af = abs(lf);
-          bodyX = lf * bodyR;
-          bodyZ = boxD * (1.0 - .5 * af);
-          if (af < .34) bodyShade = 1.30;
-          else bodyShade = lf < 0.0 ? .60 : .44;
+          float capP = .90;
+          if (p > capP) {
+            float tc = (p - capP) / (1.0 - capP);   // 0..1 across the top cap
+            bodyX = lf * bodyR;
+            bodyY = mid + halfH;
+            bodyZ = mix(-boxD * .5, boxD, tc);
+            bodyShade = 1.45 + .25 * tc;
+          } else {
+            float pN = p / capP;                    // remap the main height
+            bodyY = mid + (pN * 2.0 - 1.0) * halfH;
+            bodyX = lf * bodyR;
+            if (lf < -.42) {
+              // left facet, sloped back toward the left edge (lit side)
+              float t = (lf + 1.0) / .58;
+              bodyZ = boxD * (.2 + .8 * t);
+              bodyShade = .58 + .55 * t;
+            } else if (lf < .42) {
+              // front facet facing the viewer
+              float t = (lf + .42) / .84;
+              bodyZ = boxD;
+              bodyShade = .98 + .26 * sin(t * 3.14159);
+            } else {
+              // right facet sloped back, in shadow
+              float t = (lf - .42) / .58;
+              bodyZ = boxD * (1.0 - .8 * t);
+              bodyShade = .74 - .44 * t;
+            }
+            // Particle play: slight depth scatter + small drift + twinkle.
+            bodyZ += (r2 - .5) * .07;
+            bodyX += sin(uTime * 1.3 + aSeed * 41.0) * .006;
+            bodyZ += cos(uTime * 1.0 + aSeed * 29.0) * .02;
+            bodyShade *= .86 + .18 * sin(uTime * 1.8 + aSeed * 67.0 + cell);
+          }
         }
 
         float wickX = (r2 - .5) * 2.0 * wickHalf * pitch;
@@ -361,6 +392,37 @@ if (canvas && shell) {
     });
     reset?.addEventListener('click', () => { flowVel = -1; target.x = 0; });
 
+    // Gyroscope: tilting the phone slightly tilts the chart, like looking at
+    // the screen at an angle. iOS 13+ needs a permission request from a user
+    // gesture, so we ask on the first touch/click; Android just fires events.
+    const gyro = { x: 0, y: 0, tx: 0, ty: 0 };
+    let gyroBase = null;
+    let gyroBound = false;
+    const onOrientation = event => {
+      if (event.beta == null || event.gamma == null) return;
+      if (!gyroBase) gyroBase = { beta: event.beta, gamma: event.gamma };
+      gyro.tx = THREE.MathUtils.clamp((event.beta - gyroBase.beta) * .006, -.24, .24);
+      gyro.ty = THREE.MathUtils.clamp((event.gamma - gyroBase.gamma) * .006, -.26, .26);
+    };
+    const enableGyro = () => {
+      if (gyroBound) return;
+      const DOE = window.DeviceOrientationEvent;
+      if (!DOE) return;
+      if (typeof DOE.requestPermission === 'function') {
+        DOE.requestPermission().then(state => {
+          if (state === 'granted') {
+            gyroBound = true;
+            window.addEventListener('deviceorientation', onOrientation, { passive: true });
+          }
+        }).catch(() => {});
+      } else {
+        gyroBound = true;
+        window.addEventListener('deviceorientation', onOrientation, { passive: true });
+      }
+    };
+    window.addEventListener('pointerdown', enableGyro, { passive: true });
+    window.addEventListener('touchend', enableGyro, { passive: true });
+
     function resize() {
       const rect = shell.getBoundingClientRect();
       renderer.setSize(Math.max(1, rect.width), Math.max(1, rect.height), false);
@@ -380,7 +442,8 @@ if (canvas && shell) {
       uniforms.uTime.value = time;
       uniforms.uFlow.value = flowVel;
       uniforms.uPhase.value = flowPhase;
-      points.rotation.x = current.x;
+      points.rotation.x = current.x + gyro.x;
+      points.rotation.y = gyro.y;
       renderer.render(scene, camera);
     }
 
@@ -404,6 +467,8 @@ if (canvas && shell) {
           target.x *= Math.pow(.06, dt);
         }
         current.x += (target.x - current.x) * Math.min(1, dt * 4);
+        gyro.x += (gyro.tx - gyro.x) * Math.min(1, dt * 4);
+        gyro.y += (gyro.ty - gyro.y) * Math.min(1, dt * 4);
         renderAt(elapsed);
       });
     }
