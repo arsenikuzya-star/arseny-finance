@@ -65,7 +65,7 @@
   <div class="grain" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="./" aria-label="На главную"><span class="brand-mark">АК</span><span>Арсений<br><em>Кузнецов</em></span></a>
-    <nav class="desktop-nav" aria-label="Основная навигация"><a href="#materials">Статьи</a><a href="tools/">Инструменты</a><a href="#about">Об авторе</a><a href="#principles">Подход</a></nav>
+    <nav class="desktop-nav" aria-label="Основная навигация"><a href="#materials">Статьи</a><a href="tools/">Инструменты</a><a href="#about">Об авторе</a></nav>
     <button class="menu-button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
   </header>
   <main>
@@ -84,9 +84,15 @@
     <section class="ticker" aria-label="Темы проекта"><div>Бюджет <b>·</b> Накопления <b>·</b> Банки <b>·</b> Кредиты <b>·</b> Налоги <b>·</b> Инвестиции <b>·</b> Страхование <b>·</b> Безопасность <b>·</b> Бюджет <b>·</b> Накопления <b>·</b> Банки <b>·</b> Кредиты <b>·</b> Налоги <b>·</b> Инвестиции <b>·</b> Страхование <b>·</b> Безопасность</div></section>
 
     <section class="materials container" id="materials">
+      <canvas class="catalog-particles" id="catalog-particles" aria-hidden="true"></canvas>
       <div class="section-heading reveal">
-        <div><p class="eyebrow">01 — Библиотека</p><h2>Статьи,<br><i>к которым</i> хочется<br>вернуться.</h2></div>
+        <div><p class="eyebrow"><span class="eyebrow-dot"></span>01 — Библиотека</p><h2>Статьи,<br><i>к которым</i> хочется<br>вернуться.</h2></div>
         <p class="section-intro">Не финансовые советы на все случаи жизни, а понятные объяснения, примеры и вопросы, которые стоит задать себе перед решением.</p>
+      </div>
+      <div class="filter-row reveal" role="group" aria-label="Темы статей">
+        <button class="filter active" type="button" data-filter="all" aria-pressed="true">Все <span class="filter-count">02</span></button>
+        <button class="filter" type="button" data-filter="bank" aria-pressed="false">Кредиты <span class="filter-count">01</span></button>
+        <button class="filter" type="button" data-filter="budget" aria-pressed="false">Личные финансы <span class="filter-count">01</span></button>
       </div>
       <div class="article-grid article-grid--two">
         <article class="article-card reveal" data-category="bank">
@@ -104,6 +110,7 @@
           <a href="articles/finansovaya-podushka/" class="read-link">Читать статью <span>↗</span></a>
         </article>
       </div>
+      <p class="materials-note reveal">Новые разборы выходят по мере готовности — темы добавляются в библиотеку постепенно.</p>
     </section>
 
     <section class="about container" id="about">
@@ -117,15 +124,6 @@
       </div>
       <div class="portrait-placeholder reveal"><div class="portrait-letter">А</div><span>личный бренд<br>в процессе</span></div>
     </section>
-
-    <section class="principles container" id="principles">
-      <p class="eyebrow">03 — Принципы</p>
-      <div class="principle-list">
-        <div><span>01</span><h3>Понятно</h3><p>Термин объясняется там, где встречается. Пример важнее умного слова.</p></div>
-        <div><span>02</span><h3>Честно</h3><p>Показываю комиссии, ограничения и риски, даже когда они портят красивую картину.</p></div>
-        <div><span>03</span><h3>Актуально</h3><p>У условий есть дата проверки и ссылка на официальный источник.</p></div>
-      </div>
-    </section>
   </main>
   <footer class="site-footer container">
     <a class="brand" href="./"><span class="brand-mark">АК</span><span>Арсений<br><em>Кузнецов</em></span></a>
@@ -133,6 +131,7 @@
     <span class="copyright">© 2026</span>
   </footer>
   <script src="app.js"></script>
+  <script src="catalog-particles.js"></script>
   <script type="module" src="hero-3d.js?v=particle-chart-1"></script>
 </body>
 </html>

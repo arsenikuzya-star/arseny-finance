@@ -18,13 +18,46 @@ if ('IntersectionObserver' in window && revealItems.length) {
 const filters = document.querySelectorAll('.filter');
 const cards = document.querySelectorAll('.article-card');
 if (filters.length && cards.length) {
+  const updateCounts = () => {
+    filters.forEach((filter) => {
+      const count = filter.querySelector('.filter-count');
+      if (!count) return;
+      const value = filter.dataset.filter;
+      const total = value === 'all' ? cards.length : Array.from(cards).filter((card) => card.dataset.category === value).length;
+      count.textContent = String(total).padStart(2, '0');
+    });
+  };
+  updateCounts();
   filters.forEach((filter) => filter.addEventListener('click', () => {
-    filters.forEach((item) => item.classList.remove('active'));
+    filters.forEach((item) => {
+      item.classList.remove('active');
+      item.setAttribute('aria-pressed', 'false');
+    });
     filter.classList.add('active');
+    filter.setAttribute('aria-pressed', 'true');
     const value = filter.dataset.filter;
-    cards.forEach((card) => card.classList.toggle('hidden', value !== 'all' && card.dataset.category !== value));
+    cards.forEach((card) => {
+      const show = value === 'all' || card.dataset.category === value;
+      card.classList.toggle('hidden', !show);
+      if (show) {
+        card.classList.remove('visible');
+        void card.offsetWidth;
+        card.classList.add('visible');
+      } else {
+        card.classList.remove('visible');
+      }
+    });
   }));
 }
+
+// Card spotlight follows the pointer
+document.querySelectorAll('.article-card').forEach((card) => {
+  card.addEventListener('pointermove', (event) => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (((event.clientX - rect.left) / rect.width) * 100).toFixed(1) + '%');
+    card.style.setProperty('--my', (((event.clientY - rect.top) / rect.height) * 100).toFixed(1) + '%');
+  });
+});
 
 // Mobile menu
 const menu = document.querySelector('.menu-button');
