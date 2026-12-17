@@ -3,7 +3,6 @@
 const canvas = document.getElementById('hero-3d-canvas');
 const shell = document.querySelector('[data-hero-3d]');
 const reset = document.getElementById('hero-model-reset');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TAU = Math.PI * 2;
 
 function mulberry32(seed) {
@@ -18,24 +17,24 @@ function mulberry32(seed) {
 if (canvas && shell) {
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   } catch {
     shell.classList.add('no-webgl');
   }
 
   if (renderer) {
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setClearColor(0x0a0a0a, 0);
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(44, 1, .1, 40);
+    const camera = new THREE.PerspectiveCamera(40, 1, .1, 40);
     camera.position.set(.55, 1.6, 6.9);
     camera.lookAt(0, .1, 0);
 
     const rand = mulberry32(78251);
     const compact = () => shell.clientWidth < 440;
     const data = {
-      pointCount: compact() ? 13000 : 20000,
+      pointCount: compact() ? 26000 : 40000,
       positions: null,
       seeds: null,
       params: null,
@@ -65,16 +64,18 @@ if (canvas && shell) {
     geometry.setAttribute('aAccent', new THREE.BufferAttribute(data.accents, 1));
 
     const uniforms = {
-      uTime: { value: reduced ? 5 : 0 },
+      uTime: { value: 0 },
       uSize: { value: compact() ? 2.0 : 2.2 },
       uAspect: { value: 1 },
       uFlow: { value: 1 },
+      uDpr: { value: renderer.getPixelRatio() },
     };
 
     const vertexShader = `
       uniform float uTime;
       uniform float uSize;
       uniform float uFlow;
+      uniform float uDpr;
       attribute float aSeed;
       attribute vec4 aParams;
       attribute float aAccent;
@@ -106,11 +107,11 @@ if (canvas && shell) {
           + 0.11 * sin(t * 13.0 + 5.0)
           + 0.08 * sin(t * 21.0 + 1.2)
           + 0.05 * sin(t * 34.0 + 3.3);
-        return 2.428 * p + 0.476;
+        return 2.28 * p + 0.447;
       }
 
       void main() {
-        float loop = 18.0;
+        float loop = 10.0;
         // The strip is an endless horizontal tape: x in [0,1] maps to the
         // visible window, and the whole sequence glides through it seamlessly.
         float flow = uFlow;
@@ -184,7 +185,7 @@ if (canvas && shell) {
 
         vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
         gl_Position = projectionMatrix * mvPosition;
-        gl_PointSize = uSize * (6.0 / -mvPosition.z) * mix(2.2, 1.25, candleIsWick);
+        gl_PointSize = uSize * uDpr * (6.0 / -mvPosition.z) * mix(1.7, 1.15, candleIsWick);
       }
     `;
 
@@ -200,8 +201,8 @@ if (canvas && shell) {
         vec2 p = gl_PointCoord - .5;
         float d = length(p);
         if (d > .5) discard;
-        float core = exp(-d * d * 14.0);
-        float halo = exp(-d * d * 4.0) * .22;
+        float core = exp(-d * d * 18.0);
+        float halo = exp(-d * d * 4.0) * .16;
         vec3 monochrome = vec3(vTone);
         vec3 electric = vec3(.24, .64, 1.0);
         vec3 color = mix(monochrome, electric, vBlue);
@@ -254,7 +255,7 @@ if (canvas && shell) {
     let lastX = 0;
     let lastY = 0;
     let flowVel = 1; // signed tape speed: >0 flows right, <0 flows left
-    const minFlow = .6; // calm cruise speed so it never stops
+    const minFlow = .9; // cruise speed so the chart visibly keeps moving
     const maxTilt = .18;
     const pointerDown = event => {
       dragging = true;
@@ -293,7 +294,7 @@ if (canvas && shell) {
       const rect = shell.getBoundingClientRect();
       renderer.setSize(Math.max(1, rect.width), Math.max(1, rect.height), false);
       camera.aspect = rect.width / Math.max(1, rect.height);
-      camera.fov = rect.width < 440 ? 56 : 44;
+      camera.fov = rect.width < 440 ? 52 : 40;
       camera.updateProjectionMatrix();
     }
     addEventListener('resize', resize, { passive: true });
@@ -303,7 +304,7 @@ if (canvas && shell) {
     let previous = performance.now();
     const frozenTime = new URLSearchParams(location.search).get('t');
     function renderAt(time) {
-      uniforms.uTime.value = reduced ? 5 : time;
+      uniforms.uTime.value = time;
       uniforms.uFlow.value = flowVel;
       points.rotation.x = current.x;
       renderer.render(scene, camera);
@@ -314,8 +315,7 @@ if (canvas && shell) {
       renderAt(Number(frozenTime) || 0);
       shell.dataset.frozen = 'true';
     } else {
-      if (reduced) renderAt(5);
-      else renderer.setAnimationLoop(now => {
+      renderer.setAnimationLoop(now => {
         const dt = Math.min(.04, (now - previous) / 1000);
         previous = now;
         elapsed += dt;
