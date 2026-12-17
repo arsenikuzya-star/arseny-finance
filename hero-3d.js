@@ -34,7 +34,7 @@ if (canvas && shell) {
     const rand = mulberry32(78251);
     const compact = () => shell.clientWidth < 440;
     const data = {
-      pointCount: compact() ? 26000 : 40000,
+      pointCount: compact() ? 52000 : 80000,
       positions: null,
       seeds: null,
       params: null,
@@ -105,15 +105,16 @@ if (canvas && shell) {
       // Every candle opens exactly where the previous one closed.
       float priceAt(float u) {
         float t = 6.28318530718 * u;
-        float p = 0.42 * sin(t * 1.0 + 0.9)
-          + 0.32 * sin(t * 2.0 + 1.7)
-          + 0.26 * sin(t * 3.0 + 3.8)
-          + 0.20 * sin(t * 5.0 + 0.4)
-          + 0.15 * sin(t * 8.0 + 2.6)
-          + 0.11 * sin(t * 13.0 + 5.0)
-          + 0.08 * sin(t * 21.0 + 1.2)
-          + 0.05 * sin(t * 34.0 + 3.3);
-        return 2.28 * p + 0.447;
+        float p = 0.50 * sin(t * 1.0 + 3.884)
+          + 0.34 * sin(t * 2.0 + 5.518)
+          + 0.30 * sin(t * 3.0 + 1.632)
+          + 0.26 * sin(t * 5.0 + 2.079)
+          + 0.20 * sin(t * 7.0 + 2.454)
+          + 0.16 * sin(t * 11.0 + 1.920)
+          + 0.11 * sin(t * 16.0 + 2.916)
+          + 0.07 * sin(t * 24.0 + 0.657)
+          + 0.04 * sin(t * 36.0 + 5.019);
+        return 2.1415 * p - 0.2388;
       }
 
       void main() {
@@ -128,8 +129,10 @@ if (canvas && shell) {
         vec3 pos;
         float candleIsWick = 0.0;
 
-        // Discrete candlestick pitch across the tape.
-        float cellsPerRow = 72.0;
+        // Discrete candlestick pitch across the tape. More candles per loop
+        // (144) with the same on-screen candle pitch -> the pattern is twice
+        // as long and repeats every 20 s instead of 10 s.
+        float cellsPerRow = 144.0;
         float cellF = aParams.x * cellsPerRow;
         float cell = floor(cellF);
         float frac = fract(cellF);
@@ -156,10 +159,11 @@ if (canvas && shell) {
         float wickHalf = .09;
         float r2 = fract(sin(aSeed * 17.3) * 43758.5453);
         float side = fract(sin(aSeed * 9.7 + .3) * 43758.5453);
-        float pitch = 14.0 / cellsPerRow;
+        float pitch = 14.0 / 72.0;              // constant on-screen candle pitch
+        float span = pitch * cellsPerRow;       // 28 world units for 144 candles
         float bodyW = bodyHalf * 2.0 * pitch;
         float bodyR = bodyHalf * pitch;
-        float boxD = bodyR * .62;
+        float boxD = bodyR * .95;               // prism depth for the volume
 
         // Vertical: the body covers open..close (minimum thickness so flat
         // candles stay readable); the wick covers hi..yHi / lo..yLo.
@@ -213,42 +217,48 @@ if (canvas && shell) {
           bodyShade = .26 + .74 * c + .85 * hl;
         } else {
           // 4) Faceted hexagonal prism: lit left facet, bright front facet,
-          // shaded right facet and a lit top cap. Particles sit at slightly
-          // different depths and twinkle/drift a little, so the volume reads
-          // when the view tilts and the dots feel alive.
+          // shaded right facet and a lit top face. Strong depth between
+          // facets, a vertical light falloff, a ridge highlight and drifting
+          // twinkling particles make the volume read.
           float lf = (frac - .5) * 2.0;
-          float capP = .90;
+          float capP = .86;
           if (p > capP) {
-            float tc = (p - capP) / (1.0 - capP);   // 0..1 across the top cap
+            float tc = (p - capP) / (1.0 - capP);   // 0..1 across the top face
             bodyX = lf * bodyR;
-            bodyY = mid + halfH;
-            bodyZ = mix(-boxD * .5, boxD, tc);
-            bodyShade = 1.45 + .25 * tc;
+            bodyY = mid + halfH + (.5 - tc) * .045;
+            bodyZ = mix(-boxD * .55, boxD, tc);
+            bodyShade = 1.42 + .32 * tc;
           } else {
             float pN = p / capP;                    // remap the main height
-            bodyY = mid + (pN * 2.0 - 1.0) * halfH;
+            float yN = pN * 2.0 - 1.0;              // -1 bottom .. 1 top
+            bodyY = mid + yN * halfH;
             bodyX = lf * bodyR;
             if (lf < -.42) {
               // left facet, sloped back toward the left edge (lit side)
               float t = (lf + 1.0) / .58;
-              bodyZ = boxD * (.2 + .8 * t);
-              bodyShade = .58 + .55 * t;
+              bodyZ = boxD * (-.55 + 1.55 * t);
+              bodyShade = .52 + .68 * t;
             } else if (lf < .42) {
               // front facet facing the viewer
               float t = (lf + .42) / .84;
-              bodyZ = boxD;
-              bodyShade = .98 + .26 * sin(t * 3.14159);
+              bodyZ = boxD * (1.0 - .18 * abs(lf));
+              bodyShade = .94 + .30 * sin(t * 3.14159);
             } else {
               // right facet sloped back, in shadow
               float t = (lf - .42) / .58;
-              bodyZ = boxD * (1.0 - .8 * t);
-              bodyShade = .74 - .44 * t;
+              bodyZ = boxD * (1.0 - 1.55 * t);
+              bodyShade = .72 - .50 * t;
             }
-            // Particle play: slight depth scatter + small drift + twinkle.
-            bodyZ += (r2 - .5) * .07;
-            bodyX += sin(uTime * 1.3 + aSeed * 41.0) * .006;
-            bodyZ += cos(uTime * 1.0 + aSeed * 29.0) * .02;
-            bodyShade *= .86 + .18 * sin(uTime * 1.8 + aSeed * 67.0 + cell);
+            // vertical falloff: lit from above, dimmer toward the bottom
+            bodyShade *= .86 + .22 * (yN * .5 + .5);
+            // bright ridge where the left facet meets the front facet
+            bodyShade += .38 * exp(-pow((lf + .42) / .09, 2.0)) * (.55 + .45 * yN);
+            // Particle play: depth scatter, drift and twinkle.
+            bodyZ += (r2 - .5) * .16;
+            bodyX += sin(uTime * 1.3 + aSeed * 41.0) * .008;
+            bodyY += sin(uTime * 1.1 + aSeed * 23.0) * .004;
+            bodyZ += cos(uTime * 1.0 + aSeed * 29.0) * .03;
+            bodyShade *= .84 + .20 * sin(uTime * 1.8 + aSeed * 67.0 + cell);
           }
         }
 
@@ -259,7 +269,7 @@ if (canvas && shell) {
         float yPos = mix(yWick, bodyY, isBody);
         float zOff = mix(wickZ, bodyZ, isBody);
         float uc = fract((cell + .5) / cellsPerRow + phase);
-        pos.x = (uc - .5) * 14.0 + xOff;
+        pos.x = (uc - .5) * span + xOff;
         pos.y = yPos;
         pos.z = zOff;
 
@@ -392,37 +402,6 @@ if (canvas && shell) {
     });
     reset?.addEventListener('click', () => { flowVel = -1; target.x = 0; });
 
-    // Gyroscope: tilting the phone slightly tilts the chart, like looking at
-    // the screen at an angle. iOS 13+ needs a permission request from a user
-    // gesture, so we ask on the first touch/click; Android just fires events.
-    const gyro = { x: 0, y: 0, tx: 0, ty: 0 };
-    let gyroBase = null;
-    let gyroBound = false;
-    const onOrientation = event => {
-      if (event.beta == null || event.gamma == null) return;
-      if (!gyroBase) gyroBase = { beta: event.beta, gamma: event.gamma };
-      gyro.tx = THREE.MathUtils.clamp((event.beta - gyroBase.beta) * .006, -.24, .24);
-      gyro.ty = THREE.MathUtils.clamp((event.gamma - gyroBase.gamma) * .006, -.26, .26);
-    };
-    const enableGyro = () => {
-      if (gyroBound) return;
-      const DOE = window.DeviceOrientationEvent;
-      if (!DOE) return;
-      if (typeof DOE.requestPermission === 'function') {
-        DOE.requestPermission().then(state => {
-          if (state === 'granted') {
-            gyroBound = true;
-            window.addEventListener('deviceorientation', onOrientation, { passive: true });
-          }
-        }).catch(() => {});
-      } else {
-        gyroBound = true;
-        window.addEventListener('deviceorientation', onOrientation, { passive: true });
-      }
-    };
-    window.addEventListener('pointerdown', enableGyro, { passive: true });
-    window.addEventListener('touchend', enableGyro, { passive: true });
-
     function resize() {
       const rect = shell.getBoundingClientRect();
       renderer.setSize(Math.max(1, rect.width), Math.max(1, rect.height), false);
@@ -433,7 +412,7 @@ if (canvas && shell) {
     addEventListener('resize', resize, { passive: true });
     resize();
 
-    const LOOP = 10.0; // seconds for one full tape cycle at flow = 1
+    const LOOP = 20.0; // seconds for one full tape cycle (144 candles, same speed)
     let elapsed = 0;
     let previous = performance.now();
     let flowPhase = 0;
@@ -442,8 +421,7 @@ if (canvas && shell) {
       uniforms.uTime.value = time;
       uniforms.uFlow.value = flowVel;
       uniforms.uPhase.value = flowPhase;
-      points.rotation.x = current.x + gyro.x;
-      points.rotation.y = gyro.y;
+      points.rotation.x = current.x;
       renderer.render(scene, camera);
     }
 
@@ -467,8 +445,6 @@ if (canvas && shell) {
           target.x *= Math.pow(.06, dt);
         }
         current.x += (target.x - current.x) * Math.min(1, dt * 4);
-        gyro.x += (gyro.tx - gyro.x) * Math.min(1, dt * 4);
-        gyro.y += (gyro.ty - gyro.y) * Math.min(1, dt * 4);
         renderAt(elapsed);
       });
     }
