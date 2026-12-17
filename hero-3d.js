@@ -63,6 +63,56 @@ if (canvas && shell) {
     geometry.setAttribute('aParams', new THREE.BufferAttribute(data.params, 4));
     geometry.setAttribute('aAccent', new THREE.BufferAttribute(data.accents, 1));
 
+    // Price tape: 144 candles built once with a fixed seed. Volatility
+    // clusters, trend runs and rare impulse candles give the tape the uneven
+    // rhythm of a real chart — mostly small candles, a few big ones and now
+    // and then a huge one. The mean move is subtracted so the loop closes
+    // exactly (open of every candle = close of the previous one).
+    const priceN = 144;
+    const priceSeries = (() => {
+      const rnd = mulberry32(31337);
+      const inc = [];
+      let bias = rnd() < .5 ? 1 : -1;
+      while (inc.length < priceN) {
+        const r = rnd();
+        let len, sig, drift;
+        if (r < .30) { len = 4 + Math.floor(rnd() * 5); sig = 5.0; drift = 1.0; }
+        else if (r < .66) { len = 3 + Math.floor(rnd() * 4); sig = 10.5; drift = 2.4; }
+        else if (r < .90) { len = 2 + Math.floor(rnd() * 3); sig = 18; drift = 3.8; }
+        else { len = 1 + (rnd() < .35 ? 1 : 0); sig = 7; drift = 0; }
+        if (rnd() < (r < .30 ? .42 : .30)) bias = -bias;
+        const spike = r >= .90;
+        for (let k = 0; k < len && inc.length < priceN; k++) {
+          let d;
+          if (spike && k === 0) {
+            const mag = 45 + rnd() * 40;
+            d = (rnd() < .55 ? bias : -bias) * mag;
+          } else {
+            const g = (rnd() + rnd() + rnd() + rnd() - 2) * 1.732;
+            d = bias * drift + g * sig;
+            if (r > .66 && !spike && rnd() < .10) d = (rnd() < .5 ? -1 : 1) * (20 + rnd() * 14);
+          }
+          inc.push(d);
+        }
+      }
+      const mean = inc.reduce((a, b) => a + b, 0) / priceN;
+      const prices = [0];
+      for (let i = 0; i < priceN; i++) prices.push(prices[i] + inc[i] - mean);
+      let mn = Infinity, mx = -Infinity;
+      for (const v of prices) { if (v < mn) mn = v; if (v > mx) mx = v; }
+      const sc = 4.2 / (mx - mn);
+      const mid = (mx + mn) / 2;
+      return prices.slice(0, priceN).map(v => (v - mid) * sc);
+    })();
+    const priceData = new Float32Array(priceN * 4);
+    for (let i = 0; i < priceN; i++) priceData[i * 4] = priceSeries[i];
+    const priceTex = new THREE.DataTexture(priceData, priceN, 1, THREE.RGBAFormat, THREE.FloatType);
+    priceTex.wrapS = THREE.RepeatWrapping;
+    priceTex.minFilter = THREE.NearestFilter;
+    priceTex.magFilter = THREE.NearestFilter;
+    priceTex.generateMipmaps = false;
+    priceTex.needsUpdate = true;
+
     const variantParam = Number(new URLSearchParams(location.search).get('v'));
     const variant = variantParam >= 1 && variantParam <= 4 ? Math.round(variantParam) - 1 : 3;
     const uniforms = {
@@ -73,6 +123,7 @@ if (canvas && shell) {
       uPhase: { value: 0 },
       uVariant: { value: variant },
       uDpr: { value: renderer.getPixelRatio() },
+      uPrice: { value: priceTex },
     };
 
     const vertexShader = `
@@ -82,6 +133,7 @@ if (canvas && shell) {
       uniform float uPhase;
       uniform float uVariant;
       uniform float uDpr;
+      uniform highp sampler2D uPrice;
       attribute float aSeed;
       attribute vec4 aParams;
       attribute float aAccent;
@@ -100,21 +152,13 @@ if (canvas && shell) {
         return mix(fract(sin(i * 127.1) * 43758.5453), fract(sin((i + 1.0) * 127.1) * 43758.5453), f);
       }
 
-      // Closing price of the chart at tape position u in [0,1]. Integer
-      // harmonics only -> periodic, so the endless tape loops seamlessly.
-      // Every candle opens exactly where the previous one closed.
-      float priceAt(float u) {
-        float t = 6.28318530718 * u;
-        float p = 0.50 * sin(t * 1.0 + 3.884)
-          + 0.34 * sin(t * 2.0 + 5.518)
-          + 0.30 * sin(t * 3.0 + 1.632)
-          + 0.26 * sin(t * 5.0 + 2.079)
-          + 0.20 * sin(t * 7.0 + 2.454)
-          + 0.16 * sin(t * 11.0 + 1.920)
-          + 0.11 * sin(t * 16.0 + 2.916)
-          + 0.07 * sin(t * 24.0 + 0.657)
-          + 0.04 * sin(t * 36.0 + 5.019);
-        return 2.1415 * p - 0.2388;
+      // Closing price of the candle at index idx on the price tape. The
+      // series lives in a 144x1 float texture; sampling wraps around, so the
+      // endless tape loops seamlessly and every candle opens exactly where
+      // the previous one closed.
+      float priceAt(float idx) {
+        float u = (mod(idx, 144.0) + .5) / 144.0;
+        return texture2D(uPrice, vec2(u, .5)).r;
       }
 
       void main() {
@@ -136,8 +180,8 @@ if (canvas && shell) {
         float cellF = aParams.x * cellsPerRow;
         float cell = floor(cellF);
         float frac = fract(cellF);
-        float open = priceAt(cell / cellsPerRow);
-        float close = priceAt((cell + 1.0) / cellsPerRow);
+        float open = priceAt(cell);
+        float close = priceAt(cell + 1.0);
         float lo = min(open, close);
         float hi = max(open, close);
         float bullish = step(open, close);
@@ -147,8 +191,11 @@ if (canvas && shell) {
         float isBody = step(aSeed, bodyShare);
         float isWick = 1.0 - isBody;
         candleIsWick = isWick;
-        float wickUp = .06 + .22 * noise(cell * 3.1 + .4);
-        float wickDown = .06 + .20 * noise(cell * 3.7 + .9);
+        // Wicks follow the candle's own range, so tiny candles stay tiny and
+        // huge ones get long shadows like on a real chart.
+        float bodyRange = abs(close - open);
+        float wickUp = .022 + bodyRange * (.18 + .50 * noise(cell * 3.1 + .4));
+        float wickDown = .022 + bodyRange * (.18 + .45 * noise(cell * 3.7 + .9));
         float yHi = hi + wickUp;
         float yLo = lo - wickDown;
 
