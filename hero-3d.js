@@ -63,49 +63,41 @@ if (canvas && shell) {
     geometry.setAttribute('aParams', new THREE.BufferAttribute(data.params, 4));
     geometry.setAttribute('aAccent', new THREE.BufferAttribute(data.accents, 1));
 
-    // Price tape: 144 candles built once with a fixed seed. Volatility
-    // clusters, trend runs and rare impulse candles give the tape the uneven
-    // rhythm of a real chart — mostly small candles, a few big ones and now
-    // and then a huge one. The mean move is subtracted so the loop closes
-    // exactly (open of every candle = close of the previous one).
+    // 144 real daily IMOEX candles (open, close, high, low), 2015-06-26..2016-01-20.
+    const priceData = new Float32Array(144 * 4);
+    const rawPrices = [
+        [-1.2483, -1.0746, -1.0281, -1.3183], [-1.0746, -1.2066, -1.0746, -1.3343], [-1.2066, -0.9347, -0.925, -1.33], [-0.9344, -1.1405, -0.8596, -1.1579], [-1.1394, -1.1218, -1.0398, -1.2237], [-1.1223, -1.252, -1.1058, -1.3384],
+        [-1.3066, -1.3959, -1.3066, -1.5006], [-1.3948, -1.4947, -1.2806, -1.6036], [-1.4947, -1.7599, -1.4606, -2.0516], [-1.7588, -1.4884, -1.4848, -1.7596], [-1.4812, -1.3582, -1.336, -1.4837], [-1.438, -1.0951, -1.0951, -1.4527],
+        [-1.0947, -1.0392, -1.0392, -1.3291], [-1.1599, -1.1194, -1.0807, -1.328], [-1.1251, -0.9618, -0.9566, -1.178], [-0.9628, -0.9966, -0.8591, -1.048], [-0.9965, -1.3198, -0.9693, -1.4212], [-1.3138, -1.196, -1.1374, -1.4331],
+        [-1.2071, -1.1969, -1.1969, -1.407], [-1.2085, -1.467, -1.207, -1.4832], [-1.4732, -1.7515, -1.3816, -1.7867], [-1.753, -1.8996, -1.701, -2.1], [-1.8996, -1.6283, -1.5423, -1.9956], [-1.6274, -1.3813, -1.3492, -1.6863],
+        [-1.3762, -1.1818, -1.157, -1.4101], [-1.1818, -0.7344, -0.7344, -1.2724], [-0.7465, -0.8073, -0.6338, -0.9361], [-0.8133, -0.6587, -0.6294, -0.8708], [-0.6564, -0.4008, -0.3492, -0.7882], [-0.4008, -0.6414, -0.3284, -0.7127],
+        [-0.627, -0.4373, -0.3687, -0.627], [-0.4369, -0.2768, -0.2674, -0.6603], [-0.2768, -0.3343, -0.0094, -0.3795], [-0.3339, -0.3374, -0.2551, -0.5362], [-0.3382, -0.2479, -0.1212, -0.4435], [-0.2474, -0.132, 0.0184, -0.3142],
+        [-0.1319, -0.1946, -0.0978, -0.3805], [-0.1946, -0.4262, -0.1946, -0.5012], [-0.4255, -0.6671, -0.2851, -0.7813], [-0.6657, -0.3662, -0.3367, -0.7391], [-0.3674, -0.8133, -0.3674, -0.8133], [-0.8687, -1.2175, -0.8687, -1.6391],
+        [-1.2146, -0.8851, -0.6876, -1.2146], [-0.8824, -0.846, -0.6503, -1.2271], [-0.8453, -0.3711, -0.3433, -0.8453], [-0.3709, -0.0393, 0.0164, -0.439], [-0.0545, 0.1549, 0.1549, -0.2084], [0.1511, -0.3327, 0.1619, -0.4539],
+        [-0.3328, -0.432, -0.0696, -0.4837], [-0.4319, -0.1583, -0.0671, -0.4319], [-0.1582, -0.3303, -0.1283, -0.42], [-0.3303, -0.2885, -0.1859, -0.3655], [-0.2796, -0.1083, 0.1474, -0.2796], [-0.0868, 0.006, 0.1919, -0.0868],
+        [0.0008, -0.0429, 0.1123, -0.1599], [-0.0432, -0.0545, 0.0817, -0.1242], [-0.0609, 0.1075, 0.2526, -0.0814], [0.1097, -0.0795, 0.1316, -0.1876], [-0.0793, 0.136, 0.1671, -0.0798], [0.136, 0.0998, 0.1872, 0.0062],
+        [0.113, -0.1546, 0.2433, -0.2602], [-0.1542, -0.3087, -0.039, -0.3422], [-0.3059, -0.8002, -0.2706, -0.9121], [-0.8, -1.1266, -0.7617, -1.1615], [-1.1266, -1.3936, -1.1118, -1.5259], [-1.3935, -1.1413, -1.0213, -1.3936],
+        [-1.1413, -1.4639, -1.0817, -1.4918], [-1.4639, -1.2678, -1.1992, -1.596], [-1.2675, -1.0951, -0.937, -1.2675], [-1.0737, -1.3169, -1.0037, -1.4571], [-1.3155, -1.5166, -1.2642, -1.6427], [-1.5145, -0.9635, -0.9322, -1.5145],
+        [-0.9632, -0.711, -0.711, -1.0052], [-0.7111, -0.589, -0.589, -0.9093], [-0.5908, -0.4528, -0.4164, -0.854], [-0.4342, 0.0893, 0.1768, -0.4348], [0.0892, -0.1579, 0.2397, -0.3084], [-0.1579, -0.0164, -0.0164, -0.3389],
+        [-0.0166, 0.0141, 0.1327, -0.2463], [0.0117, 0.1374, 0.342, 0.0095], [0.1373, -0.0692, 0.3336, -0.0968], [-0.068, -0.082, 0.0069, -0.2716], [-0.081, 0.0087, 0.0087, -0.2713], [0.0098, -0.1671, 0.0125, -0.2752],
+        [-0.1672, -0.1371, -0.044, -0.2681], [-0.1156, 0.0479, 0.1799, -0.1612], [0.0487, -0.1367, 0.1331, -0.3496], [-0.1353, 0.054, 0.054, -0.4118], [0.0543, 0.064, 0.0748, -0.1887], [0.0541, -0.1856, 0.0735, -0.2061],
+        [-0.1869, -0.145, 0.0145, -0.3152], [-0.1538, 0.1906, 0.2104, -0.2875], [0.1908, 0.5766, 0.6216, 0.1694], [0.5951, 0.6137, 0.8651, 0.5545], [0.6123, 0.4485, 0.7786, 0.335], [0.4462, 0.4081, 0.5755, 0.2822],
+        [0.4082, 0.3457, 0.452, 0.1711], [0.3468, 0.2573, 0.4725, 0.161], [0.2397, 0.249, 0.3979, 0.1456], [0.2473, 0.0856, 0.3066, 0.0197], [0.0849, 0.2467, 0.4112, 0.0598], [0.2631, 0.904, 0.9823, 0.2609],
+        [0.9024, 1.2262, 1.3634, 0.8745], [1.2458, 1.2362, 1.665, 1.156], [1.22, 1.4513, 1.5213, 1.0523], [1.4534, 2.0243, 2.0325, 1.2452], [2.0245, 1.2203, 2.1, 1.0634], [1.2199, 1.5457, 1.5946, 1.2041],
+        [1.5518, 1.4732, 1.7793, 1.3108], [1.4735, 1.0214, 1.4735, 0.9518], [1.0013, 0.6798, 1.1859, 0.6798], [0.6798, 0.7064, 0.8772, 0.5689], [0.7136, 0.6671, 0.9877, 0.5337], [0.6666, 0.904, 0.9754, 0.594],
+        [0.8946, 0.4604, 1.0659, 0.2717], [0.4728, 0.2653, 0.6284, 0.1804], [0.2584, -0.0447, 0.2743, -0.1265], [-0.0299, 0.1538, 0.256, -0.0354], [0.1477, 0.151, 0.3543, 0.0181], [0.1511, -0.0234, 0.1513, -0.1411],
+        [-0.0225, -0.1842, -0.0071, -0.3201], [-0.1816, 0.2836, 0.3814, -0.1816], [0.2915, 0.4534, 0.5141, 0.2915], [0.4538, 0.8173, 0.8895, 0.4538], [0.7958, -0.0393, 0.7958, -0.0393], [-0.0354, -0.0705, 0.2096, -0.1618],
+        [-0.0703, 0.0188, 0.0982, -0.0969], [-0.0464, 0.3583, 0.3583, -0.0464], [0.3584, 0.2871, 0.492, 0.2318], [0.3018, 0.1693, 0.3321, 0.087], [0.1693, 0.1276, 0.1967, 0.0125], [0.0864, 0.5735, 0.5735, 0.0701],
+        [0.5781, 0.5455, 0.6762, 0.4071], [0.5464, 0.1741, 0.5652, 0.1303], [0.174, 0.4453, 0.4481, 0.1335], [0.4401, 0.3683, 0.5095, 0.2334], [0.3609, -0.5468, 0.3612, -0.5601], [-0.5443, -0.4392, -0.2323, -0.8571],
+        [-0.409, -0.5157, -0.179, -0.5501], [-0.5159, -0.5713, -0.504, -0.8758], [-0.5707, -1.5748, -0.487, -1.7236], [-1.5814, -1.3798, -1.253, -1.9259], [-1.3784, -1.0593, -0.6511, -1.3784], [-1.1139, -1.2695, -1.1139, -1.6679],
+    ];
+    for (let i = 0; i < rawPrices.length; i++) {
+      priceData[i * 4] = rawPrices[i][0];
+      priceData[i * 4 + 1] = rawPrices[i][1];
+      priceData[i * 4 + 2] = rawPrices[i][2];
+      priceData[i * 4 + 3] = rawPrices[i][3];
+    }
     const priceN = 144;
-    const priceSeries = (() => {
-      const rnd = mulberry32(31337);
-      const inc = [];
-      let bias = rnd() < .5 ? 1 : -1;
-      while (inc.length < priceN) {
-        const r = rnd();
-        let len, sig, drift;
-        if (r < .30) { len = 4 + Math.floor(rnd() * 5); sig = 5.0; drift = 1.0; }
-        else if (r < .66) { len = 3 + Math.floor(rnd() * 4); sig = 10.5; drift = 2.4; }
-        else if (r < .90) { len = 2 + Math.floor(rnd() * 3); sig = 18; drift = 3.8; }
-        else { len = 1 + (rnd() < .35 ? 1 : 0); sig = 7; drift = 0; }
-        if (rnd() < (r < .30 ? .42 : .30)) bias = -bias;
-        const spike = r >= .90;
-        for (let k = 0; k < len && inc.length < priceN; k++) {
-          let d;
-          if (spike && k === 0) {
-            const mag = 45 + rnd() * 40;
-            d = (rnd() < .55 ? bias : -bias) * mag;
-          } else {
-            const g = (rnd() + rnd() + rnd() + rnd() - 2) * 1.732;
-            d = bias * drift + g * sig;
-            if (r > .66 && !spike && rnd() < .10) d = (rnd() < .5 ? -1 : 1) * (20 + rnd() * 14);
-          }
-          inc.push(d);
-        }
-      }
-      const mean = inc.reduce((a, b) => a + b, 0) / priceN;
-      const prices = [0];
-      for (let i = 0; i < priceN; i++) prices.push(prices[i] + inc[i] - mean);
-      let mn = Infinity, mx = -Infinity;
-      for (const v of prices) { if (v < mn) mn = v; if (v > mx) mx = v; }
-      const sc = 4.2 / (mx - mn);
-      const mid = (mx + mn) / 2;
-      return prices.slice(0, priceN).map(v => (v - mid) * sc);
-    })();
-    const priceData = new Float32Array(priceN * 4);
-    for (let i = 0; i < priceN; i++) priceData[i * 4] = priceSeries[i];
     const priceTex = new THREE.DataTexture(priceData, priceN, 1, THREE.RGBAFormat, THREE.FloatType);
     priceTex.wrapS = THREE.RepeatWrapping;
     priceTex.minFilter = THREE.NearestFilter;
@@ -152,13 +144,13 @@ if (canvas && shell) {
         return mix(fract(sin(i * 127.1) * 43758.5453), fract(sin((i + 1.0) * 127.1) * 43758.5453), f);
       }
 
-      // Closing price of the candle at index idx on the price tape. The
-      // series lives in a 144x1 float texture; sampling wraps around, so the
-      // endless tape loops seamlessly and every candle opens exactly where
-      // the previous one closed.
-      float priceAt(float idx) {
+      // OHLC of the candle at index idx on the price tape: real daily IMOEX
+      // candles, 144 sessions, stored in a 144x1 float texture
+      // (R = open, G = close, B = high, A = low). Sampling wraps around, so
+      // the endless tape loops seamlessly.
+      vec4 candleAt(float idx) {
         float u = (mod(idx, 144.0) + .5) / 144.0;
-        return texture2D(uPrice, vec2(u, .5)).r;
+        return texture2D(uPrice, vec2(u, .5));
       }
 
       void main() {
@@ -180,24 +172,21 @@ if (canvas && shell) {
         float cellF = aParams.x * cellsPerRow;
         float cell = floor(cellF);
         float frac = fract(cellF);
-        float open = priceAt(cell);
-        float close = priceAt(cell + 1.0);
+        vec4 ohlc = candleAt(cell);
+        float open = ohlc.r;
+        float close = ohlc.g;
         float lo = min(open, close);
         float hi = max(open, close);
         float bullish = step(open, close);
+        // Real shadows of the session: the wick tips are the actual high/low.
+        float yHi = max(hi, ohlc.b);
+        float yLo = min(lo, ohlc.a);
 
         // Body (thick) vs wick (thin shadow above/below the body).
         float bodyShare = .74;
         float isBody = step(aSeed, bodyShare);
         float isWick = 1.0 - isBody;
         candleIsWick = isWick;
-        // Wicks follow the candle's own range, so tiny candles stay tiny and
-        // huge ones get long shadows like on a real chart.
-        float bodyRange = abs(close - open);
-        float wickUp = .022 + bodyRange * (.18 + .50 * noise(cell * 3.1 + .4));
-        float wickDown = .022 + bodyRange * (.18 + .45 * noise(cell * 3.7 + .9));
-        float yHi = hi + wickUp;
-        float yLo = lo - wickDown;
 
         // Local x/z offsets of the particle inside its candle. The wick is a
         // thin centre line; the body is a 3D form chosen by uVariant:
