@@ -63,12 +63,15 @@ if (canvas && shell) {
     geometry.setAttribute('aParams', new THREE.BufferAttribute(data.params, 4));
     geometry.setAttribute('aAccent', new THREE.BufferAttribute(data.accents, 1));
 
+    const variantParam = Number(new URLSearchParams(location.search).get('v'));
+    const variant = variantParam >= 1 && variantParam <= 4 ? Math.round(variantParam) - 1 : 3;
     const uniforms = {
       uTime: { value: 0 },
       uSize: { value: compact() ? 2.0 : 2.2 },
       uAspect: { value: 1 },
       uFlow: { value: 1 },
       uPhase: { value: 0 },
+      uVariant: { value: variant },
       uDpr: { value: renderer.getPixelRatio() },
     };
 
@@ -77,6 +80,7 @@ if (canvas && shell) {
       uniform float uSize;
       uniform float uFlow;
       uniform float uPhase;
+      uniform float uVariant;
       uniform float uDpr;
       attribute float aSeed;
       attribute vec4 aParams;
@@ -145,36 +149,98 @@ if (canvas && shell) {
         float yHi = hi + wickUp;
         float yLo = lo - wickDown;
 
-        // Local x: body spans 80% of the candle pitch (thick body with a
-        // clear gap to the next candle); the wick is a thin centre line.
+        // Local x/z offsets of the particle inside its candle. The wick is a
+        // thin centre line; the body is a 3D form chosen by uVariant:
+        // 0 = cylinder, 1 = elongated box, 2 = capsule, 3 = faceted prism.
         float bodyHalf = .40;
         float wickHalf = .09;
         float r2 = fract(sin(aSeed * 17.3) * 43758.5453);
-        float xOff = mix((r2 - .5) * 2.0 * wickHalf, (frac - .5) * 2.0 * bodyHalf, isBody);
+        float side = fract(sin(aSeed * 9.7 + .3) * 43758.5453);
+        float pitch = 14.0 / cellsPerRow;
+        float bodyW = bodyHalf * 2.0 * pitch;
+        float bodyR = bodyHalf * pitch;
+        float boxD = bodyR * .62;
 
         // Vertical: the body covers open..close (minimum thickness so flat
         // candles stay readable); the wick covers hi..yHi / lo..yLo.
         float mid = (open + close) * .5;
         float halfH = max(abs(close - open) * .5, .022);
-        float yBody = mid + (p * 2.0 - 1.0) * halfH;
-        float side = fract(sin(aSeed * 9.7 + .3) * 43758.5453);
-        float yWick = mix(mix(lo, yLo, p), mix(hi, yHi, p), step(.5, side));
-        float yPos = mix(yWick, yBody, isBody);
+        float bodyY = mid + (p * 2.0 - 1.0) * halfH;
+        float bodyX = 0.0;
+        float bodyZ = 0.0;
+        float bodyShade = 1.0;
 
-        float pitch = 14.0 / cellsPerRow;
+        if (uVariant < .5) {
+          // 1) Cylinder: points wrap the front half of a round tube; a soft
+          // falloff and a highlight stripe make the volume read.
+          float th = (frac - .5) * 3.14159265;
+          float s = sin(th);
+          float c = cos(th);
+          float cap = sqrt(max(.10, 1.0 - pow(abs(p * 2.0 - 1.0), 8.0)));
+          bodyX = bodyR * s * cap;
+          bodyZ = bodyR * c * cap;
+          float hl = pow(max(cos(th + .42), 0.0), 10.0);
+          bodyShade = .26 + .76 * c + .95 * hl;
+        } else if (uVariant < 1.5) {
+          // 2) Elongated box: bright front face, lit top cap and a darker
+          // right side face.
+          float q = frac * 10.0;
+          float band = min(.05, halfH * .7);
+          float frontW = bodyW * .76;
+          if (q < 6.0) {
+            bodyX = -bodyR + (q / 6.0) * frontW;
+            bodyY = mid - halfH + p * (2.0 * halfH - band);
+            bodyShade = .95;
+          } else if (q < 8.0) {
+            float lq = (q - 6.0) / 2.0;
+            bodyX = -bodyR + lq * frontW;
+            bodyY = mid + halfH - band * p;
+            bodyShade = 1.55;
+          } else {
+            bodyX = -bodyR + frontW + ((q - 8.0) / 2.0) * (bodyW - frontW);
+            bodyShade = .50;
+          }
+        } else if (uVariant < 2.5) {
+          // 3) Capsule: cylinder with rounded (ellipsoid) ends.
+          float th = (frac - .5) * 3.14159265;
+          float s = sin(th);
+          float c = cos(th);
+          float yN = abs(p * 2.0 - 1.0);
+          float cap = sqrt(max(.06, 1.0 - pow(max(0.0, yN - .5) / .5, 2.0)));
+          bodyX = bodyR * s * cap;
+          bodyZ = bodyR * c * cap;
+          float hl = pow(max(cos(th + .42), 0.0), 9.0);
+          bodyShade = .26 + .74 * c + .85 * hl;
+        } else {
+          // 4) Faceted prism: three flat vertical facets with hard edges.
+          float lf = (frac - .5) * 2.0;
+          float af = abs(lf);
+          bodyX = lf * bodyR;
+          bodyZ = boxD * (1.0 - .5 * af);
+          if (af < .34) bodyShade = 1.30;
+          else bodyShade = lf < 0.0 ? .60 : .44;
+        }
+
+        float wickX = (r2 - .5) * 2.0 * wickHalf * pitch;
+        float wickZ = (r2 - .5) * .06;
+        float yWick = mix(mix(lo, yLo, p), mix(hi, yHi, p), step(.5, side));
+        float xOff = mix(wickX, bodyX, isBody);
+        float yPos = mix(yWick, bodyY, isBody);
+        float zOff = mix(wickZ, bodyZ, isBody);
         float uc = fract((cell + .5) / cellsPerRow + phase);
-        pos.x = (uc - .5) * 14.0 + xOff * pitch;
+        pos.x = (uc - .5) * 14.0 + xOff;
         pos.y = yPos;
-        pos.z = (aSeed - .5) * 1.0;
+        pos.z = zOff;
 
         // Fresh candles (right edge) are bright and fade toward the left edge.
         float fresh = smoothstep(-3.0, 3.0, pos.x) * (1.0 - smoothstep(3.0, 4.4, pos.x));
         // Monochrome: rising candles are bright white, falling ones mid-grey;
-        // wicks stay thin and a touch dimmer than the body.
+        // wicks stay thin and a touch dimmer than the body. The variant's
+        // 3D shading modulates the body tone.
         float bodyA = .56;
         float wickA = .50;
         float alpha = mix(wickA, bodyA, isBody);
-        float tone = mix(.42, 1.0, bullish) * mix(.82, 1.0, isBody);
+        float tone = mix(.42, 1.0, bullish) * mix(.82, 1.0, isBody) * mix(1.0, bodyShade, isBody);
         vAlpha = min(.85, alpha * (.45 + .55 * fresh));
         vTone = tone;
         vAccent = aAccent;
@@ -259,7 +325,7 @@ if (canvas && shell) {
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
-    let flowVel = 1; // signed tape speed: >0 flows right, <0 flows left
+    let flowVel = -1; // signed tape speed: >0 flows right, <0 flows left (default: like a live terminal, new candles on the right, moving left)
     const minFlow = .9; // cruise speed so the chart visibly keeps moving
     const maxTilt = .18;
     const pointerDown = event => {
@@ -293,7 +359,7 @@ if (canvas && shell) {
       if (event.key === 'ArrowUp') target.x = Math.min(maxTilt, target.x + .03);
       if (event.key === 'ArrowDown') target.x = Math.max(-maxTilt, target.x - .03);
     });
-    reset?.addEventListener('click', () => { flowVel = 1; target.x = 0; });
+    reset?.addEventListener('click', () => { flowVel = -1; target.x = 0; });
 
     function resize() {
       const rect = shell.getBoundingClientRect();
@@ -320,7 +386,7 @@ if (canvas && shell) {
 
     if (frozenTime !== null) {
       current.x = target.x;
-      flowPhase = (Number(frozenTime) || 0) / LOOP;
+      flowPhase = -(Number(frozenTime) || 0) / LOOP;
       renderAt(Number(frozenTime) || 0);
       shell.dataset.frozen = 'true';
     } else {
