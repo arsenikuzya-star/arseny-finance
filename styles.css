@@ -314,6 +314,7 @@ a{color:inherit}
   .table-scroll::-webkit-scrollbar{display:none}
   .table-scroll{scrollbar-width:none}
   .article-table{display:block;width:100%;min-width:0;margin:0;font-size:15px}
+  .table-scroll .article-table{min-width:0;margin:0}
   .article-table thead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .article-table tbody{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden}
   .article-table tr{display:grid;grid-template-columns:1fr;gap:8px 0;padding:18px 18px 16px;border-bottom:1px solid var(--line)}
