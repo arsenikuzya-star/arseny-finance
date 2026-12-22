@@ -1,0 +1,25 @@
+# Арсений Кузнецов — понятные финансы и расчёты
+
+Арсений Кузнецов — автор русскоязычного проекта о личных финансах, банковских продуктах, налогах и инвестициях. На сайте публикуются разборы с примерами и расчётами, проверенные по официальным источникам (Банк России, Росстат, ФНС, документы банков), и интерактивный калькулятор кредита и досрочного погашения. Проект ведётся онлайн, без привязки к офису или городу.
+
+## Ключевые страницы
+
+- https://kuzyainvest.ru/ — главная: статьи и инструменты
+- https://kuzyainvest.ru/articles/ — все статьи
+- https://kuzyainvest.ru/articles/dosrochnoe-pogashenie-kredita/ — что выгоднее при досрочном погашении кредита: сократить срок или уменьшить платёж
+- https://kuzyainvest.ru/articles/finansovaya-podushka/ — финансовая подушка: сколько месяцев расходов держать и где хранить
+- https://kuzyainvest.ru/tools/ — каталог инструментов
+- https://kuzyainvest.ru/tools/credit-calculator/ — калькулятор кредита и досрочного погашения
+- https://kuzyainvest.ru/about/ — об авторе
+- https://kuzyainvest.ru/contacts/ — контакты
+- https://kuzyainvest.ru/privacy/ — обработка персональных данных
+- https://kuzyainvest.ru/disclosure/ — партнёрские отношения
+
+## Контакты
+
+- Telegram: @kuzyainv — https://t.me/kuzyainv
+- Адрес, телефон и часы работы не указаны: проект ведётся онлайн, связь только через Telegram.
+
+## Sitemap
+
+https://kuzyainvest.ru/sitemap.xml

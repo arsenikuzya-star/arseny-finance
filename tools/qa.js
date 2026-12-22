@@ -72,6 +72,7 @@ const publicPages = [];
 const redirectStubs = [];
 const canonicalSet = new Set();
 const titles = new Map();
+const descriptions = new Map();
 
 for (const file of files) {
   const r = rel(file);
@@ -102,11 +103,48 @@ for (const { file, r, html } of publicPages) {
   else {
     if (titles.has(title)) issues.push(`${r}: duplicate title with ${titles.get(title)}`);
     titles.set(title, r);
-    if (!/Kuzyainvest/.test(title)) issues.push(`${r}: title without brand Kuzyainvest`);
+    if (!/Арсений Кузнецов/.test(title)) issues.push(`${r}: title without brand Арсений Кузнецов`);
   }
   if (!description) issues.push(`${r}: no description`);
-  else if (!is404 && (description.length < 140 || description.length > 170)) {
-    issues.push(`${r}: description length ${description.length} (need 140-170)`);
+  else {
+    if (descriptions.has(description)) issues.push(`${r}: duplicate description with ${descriptions.get(description)}`);
+    descriptions.set(description, r);
+    if (!is404 && (description.length < 140 || description.length > 170)) {
+      issues.push(`${r}: description length ${description.length} (need 140-170)`);
+    }
+  }
+  const h1Count = (html.match(/<h1[\s>]/g) || []).length;
+  if (h1Count !== 1) issues.push(`${r}: ${h1Count} H1 (need exactly 1)`);
+  const robots = html.match(/<meta name="robots" content="([^"]*)"/)?.[1] || '';
+  if (is404) { if (!/noindex/.test(robots)) issues.push(`${r}: 404 must have meta robots noindex`); }
+  else if (!/index/.test(robots) || !/follow/.test(robots)) issues.push(`${r}: meta robots must be index,follow`);
+  if (!is404) {
+    if (!html.includes('yandex-verification')) issues.push(`${r}: no yandex-verification`);
+    if (!html.includes('google-site-verification')) issues.push(`${r}: no google-site-verification`);
+  }
+  if (!is404 && r !== 'index.html') {
+    if (!/class="breadcrumbs"/.test(html)) issues.push(`${r}: no visible breadcrumbs`);
+    if (!/"BreadcrumbList"/.test(html)) issues.push(`${r}: no BreadcrumbList JSON-LD`);
+  }
+  if (/class="faq-item"/.test(html)) {
+    if (!/"FAQPage"/.test(html)) issues.push(`${r}: visible FAQ but no FAQPage JSON-LD`);
+    for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      try {
+        const data = JSON.parse(m[1]);
+        const questions = [];
+        const walk = (node) => {
+          if (Array.isArray(node)) node.forEach(walk);
+          else if (node && typeof node === 'object') {
+            if (node['@type'] === 'FAQPage' && Array.isArray(node.mainEntity)) {
+              for (const q of node.mainEntity) if (q && q.name) questions.push(q.name);
+            }
+            Object.values(node).forEach(walk);
+          }
+        };
+        walk(data);
+        for (const q of questions) if (!html.includes(q)) issues.push(`${r}: FAQ question not visible: ${q.slice(0, 40)}`);
+      } catch (error) {}
+    }
   }
 
   if (!is404) {
@@ -123,6 +161,12 @@ for (const { file, r, html } of publicPages) {
       if (!og[key]) issues.push(`${r}: missing ${key}`);
     }
     if (og['og:url'] && canonical && og['og:url'] !== canonical) issues.push(`${r}: og:url (${og['og:url']}) != canonical`);
+    if (canonical && /localhost|github\.io|http:\/\//.test(canonical)) issues.push(`${r}: bad canonical ${canonical}`);
+    if (og['og:url'] && /localhost|github\.io|http:\/\//.test(og['og:url'])) issues.push(`${r}: bad og:url ${og['og:url']}`);
+    if (og['og:image'] && /localhost|github\.io|http:\/\//.test(og['og:image'])) issues.push(`${r}: bad og:image ${og['og:image']}`);
+    for (const key of ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image']) {
+      if (!new RegExp(`<meta name="${key}" content="[^"]+"`).test(html)) issues.push(`${r}: missing ${key}`);
+    }
     if (og['og:image']) {
       const local = urlToLocal(og['og:image']);
       if (!local) issues.push(`${r}: og:image is not on ${BASE}`);
@@ -168,9 +212,10 @@ for (const { file, r, html } of publicPages) {
     try { JSON.parse(m[1]); } catch (error) { issues.push(`${r}: invalid JSON-LD (${error.message})`); }
   }
 
-  if (r.startsWith('articles/') && r.endsWith('/index.html')) {
+  if (r.startsWith('articles/') && r.endsWith('/index.html') && r !== 'articles/index.html') {
     if (!/"@type":\s*"Article"/.test(html)) issues.push(`${r}: no Article JSON-LD`);
     if (!/"@type":\s*"BreadcrumbList"/.test(html)) issues.push(`${r}: no BreadcrumbList JSON-LD`);
+    if (!/"@type":\s*"FAQPage"/.test(html)) issues.push(`${r}: no FAQPage JSON-LD`);
     const h2 = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)];
     if (h2.length >= 6 && !/class="article-toc"/.test(html)) issues.push(`${r}: ${h2.length} H2 but no article-toc`);
     const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
@@ -179,7 +224,7 @@ for (const { file, r, html } of publicPages) {
         if (!ids.has(a[1])) issues.push(`${r}: TOC anchor #${a[1]} has no matching id`);
       }
     }
-    const body = html.match(/<div class="article-body">([\s\S]*?)<\/div>\s*<nav class="article-related"/s)?.[1] || '';
+    const body = html.match(/<div class="article-body">([\s\S]*?)<\/div>\s*(?:<section class="article-faq"[\s\S]*?<\/section>\s*)?<nav class="article-related"/s)?.[1] || '';
     const text = body.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ');
     const words = text.split(/\s+/).filter(Boolean).length;
     console.log(`${r.padEnd(56)} ~${words} слов, ~${Math.round(words / 160)} мин`);
@@ -194,6 +239,7 @@ const seenLocs = new Set();
 for (const loc of locs) {
   if (seenLocs.has(loc)) issues.push(`sitemap.xml: duplicate ${loc}`);
   seenLocs.add(loc);
+  if (/[?#]|\.html/.test(loc)) issues.push(`sitemap.xml: non-clean URL ${loc}`);
   const local = urlToLocal(loc);
   if (!local) issues.push(`sitemap.xml: non-site URL ${loc}`);
   else if (!fs.existsSync(local)) issues.push(`sitemap.xml: missing local file for ${loc}`);

@@ -23,7 +23,7 @@
 | 404 | `noindex`, отдельная страница |
 | Open Graph | полный набор на всех индексируемых страницах; `og:image` — PNG 1200×630 |
 | Структура URL | чистые URL: папки с `index.html`; старые `.html`-адреса — редирект-заглушки |
-| JSON-LD | `Person` на главной, `WebApplication` на калькуляторе, `Article` и `BreadcrumbList` на первой статье |
+| JSON-LD | `WebSite`, `Person`, `WebPage`, `FAQPage` на главной; `CollectionPage` + `ItemList` на `/tools/` и `/articles/`; `WebApplication` + `BreadcrumbList` + `FAQPage` на калькуляторе; `Article` + `BreadcrumbList` + `FAQPage` в статьях; `AboutPage`/`ContactPage`/`WebPage` + `BreadcrumbList` на служебных страницах; `llms.txt` в корне |
 | Иконка сайта | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`; подключены на всех страницах |
 | Яндекс Метрика | счётчик `114938252` на всех 10 публичных HTML-страницах (без редирект-заглушек) |
 | События и цели Метрики | события `partner_click`, `tool_open`, `tool_calculate` отправляются из кода; `partner_click` настроена, регистрацию `tool_open` и `tool_calculate` в кабинете нужно проверить |
@@ -81,7 +81,7 @@ Sitemap: https://kuzyainvest.ru/sitemap.xml
 
 | Тег | Требование |
 |---|---|
-| `<title>` | Уникальный, тема + бренд `Kuzyainvest`, ориентир 50–70 символов |
+| `<title>` | Уникальный, тема + бренд `Арсений Кузнецов`, ориентир 50–70 символов |
 | `description` | Уникальный, 140–170 символов (для индексируемых страниц), конкретная польза |
 | `og:title`, `og:description` | Соответствуют странице |
 | `og:image` | Абсолютный URL, PNG 1200×630 (SVG для соцсетей не подходит) |
@@ -249,7 +249,7 @@ Sitemap: https://kuzyainvest.ru/sitemap.xml
 
 ### До публикации
 
-- [ ] Уникальный title с брендом `Kuzyainvest` и description 140–170 символов.
+- [ ] Уникальный title с брендом `Арсений Кузнецов` и description 140–170 символов.
 - [ ] Страница лежит в папке с `index.html` (чистый URL), старые адреса при переезде — редирект-заглушки.
 - [ ] Canonical на канонический URL.
 - [ ] Один H1, логичные H2/H3.

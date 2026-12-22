@@ -9,7 +9,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{TITLE}} — Kuzyainvest</title>
+  <title>{{TITLE}} — Арсений Кузнецов</title>
   <meta name="description" content="{{DESCRIPTION}}">
   <meta name="theme-color" content="#0a0a0a">
   <meta property="og:title" content="{{OG_TITLE}}">
@@ -20,8 +20,16 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{{OG_IMAGE_ALT}}">
-  <meta property="og:site_name" content="Kuzyainvest">
-  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Арсений Кузнецов">
+    <meta property="og:locale" content="ru_RU">
+  <meta name="robots" content="index,follow">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{OG_TITLE}}">
+  <meta name="twitter:description" content="{{OG_DESCRIPTION}}">
+  <meta name="twitter:image" content="https://kuzyainvest.ru/assets/img/{{OG_IMAGE_FILE}}">
+  <meta name="yandex-verification" content="d4e162e66dd99f55">
+  <meta name="yandex-verification" content="bigwonl2velystqj">
+  <meta name="google-site-verification" content="ZXbjuq7z7fbXEBdz2Y79IWZ9NvctsRDDxjCwLzAe-9s">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -42,14 +50,14 @@
         "inLanguage": "ru",
         "articleSection": "{{SECTION}}",
         "author": { "@type": "Person", "name": "Арсений Кузнецов", "url": "https://kuzyainvest.ru/about/" },
-        "publisher": { "@type": "Organization", "name": "Kuzyainvest", "url": "https://kuzyainvest.ru/" },
+        "publisher": { "@type": "Person", "@id": "https://kuzyainvest.ru/#person", "name": "Арсений Кузнецов", "url": "https://kuzyainvest.ru/about/" },
         "mainEntityOfPage": "https://kuzyainvest.ru/articles/{{SLUG}}/"
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://kuzyainvest.ru/" },
-          { "@type": "ListItem", "position": 2, "name": "Статьи", "item": "https://kuzyainvest.ru/#materials" },
+          { "@type": "ListItem", "position": 2, "name": "Статьи", "item": "https://kuzyainvest.ru/articles/" },
           { "@type": "ListItem", "position": 3, "name": "{{BREADCRUMB}}" }
         ]
       }
@@ -69,11 +77,11 @@
   <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="../../" aria-label="На главную"><span class="brand-mark">АК</span><span>Арсений<br><em>Кузнецов</em></span></a>
-    <nav class="desktop-nav" aria-label="Основная навигация"><a href="../../#materials">Статьи</a><a href="../../tools/">Инструменты</a><a href="../../about/">Об авторе</a><a href="../../#principles">Подход</a></nav>
+    <nav class="desktop-nav" aria-label="Основная навигация"><a href="../../articles/">Статьи</a><a href="../../tools/">Инструменты</a><a href="../../about/">Об авторе</a></nav>
     <button class="menu-button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
   </header>
   <main class="container article-page">
-    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="../../">Главная</a><span>/</span><a href="../../#materials">Статьи</a><span>/</span><span>{{BREADCRUMB}}</span></nav>
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="../../">Главная</a><span>/</span><a href="../../articles/">Статьи</a><span>/</span><span>{{BREADCRUMB}}</span></nav>
     <p class="eyebrow">{{SECTION}} · {{READ_TIME}} минут</p>
     <h1>{{H1}}<br><i>{{H1_ITALIC}}</i></h1>
     <p class="article-lead">{{SHORT_ANSWER_AND_PROMISE}}</p>

@@ -10,7 +10,7 @@ Kuzyainvest — русскоязычное финансовое медиа дл�
 - Хостинг: GitHub Pages
 - Репозиторий: `arsenikuzya-star/arseny-finance`
 - Ветка: `main`
-- Бренд сайта: `Kuzyainvest` (в `<title>`), автор: Арсений Кузнецов (байлайн, «Об авторе», JSON-LD `author`)
+- Бренд сайта: `Арсений Кузнецов` — личное имя автора (в `<title>`, Open Graph, `og:site_name`, JSON-LD `Person`, `site.webmanifest`); домен остаётся `https://kuzyainvest.ru`
 
 ## Где документация
 
@@ -31,7 +31,8 @@ Kuzyainvest — русскоязычное финансовое медиа дл�
 ## Текущее состояние (15 декабря 2026)
 
 - Сайт работает на `https://kuzyainvest.ru`, HTTPS, GitHub Pages, **чистые URL** (папки с `index.html`).
-- 10 публичных HTML-страниц: главная `/`, `about/`, `contacts/`, `disclosure/`, `privacy/`, `404.html`, каталог `tools/`, `tools/credit-calculator/`, `articles/dosrochnoe-pogashenie-kredita/`, `articles/finansovaya-podushka/`.
+- 11 публичных HTML-страниц: главная `/`, `about/`, `contacts/`, `disclosure/`, `privacy/`, `404.html`, каталог `tools/`, `tools/credit-calculator/`, хаб статей `articles/`, `articles/dosrochnoe-pogashenie-kredita/`, `articles/finansovaya-podushka/`.
+- SEO/GEO-слой (23.12.2026): `meta robots index,follow`, Twitter Card, `WebSite`/`Person`/`WebPage`/`BreadcrumbList`/`FAQPage`/`CollectionPage` JSON-LD, видимые хлебные крошки на внутренних страницах, FAQ-блоки на главной, в каталоге, калькуляторе и статьях, `llms.txt`, расширенный `robots.txt` с Allow для ИИ-ботов, хаб статей `/articles/`.
 - 6 редирект-заглушек старых `.html`-адресов (`about.html`, `contacts.html`, `disclosure.html`, `privacy.html`, `tools/credit-calculator.html`, `articles/dosrochnoe-pogashenie-kredita.html`) — не удалять, пока поисковики не завершат переобход.
 - В `sitemap.xml` 9 URL (без 404 и заглушек).
 - Опубликованы 2 статьи: о досрочном погашении кредита и о финансовой подушке ("Финансовая подушка: сколько денег держать на чёрный день и где хранить").
