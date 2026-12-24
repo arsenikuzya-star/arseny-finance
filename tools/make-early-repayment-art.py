@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Собирает обложку и иллюстрацию статьи о досрочном погашении.
+"""Собирает обложку, иллюстрацию и карточку статьи о досрочном погашении.
 
 Запуск:
     python tools/make-early-repayment-art.py
@@ -7,6 +7,9 @@
 Скрипт пересчитывает графики по той же аннуитетной модели, что и калькулятор,
 и встраивает в SVG сабсеты Manrope и DM Mono (OFL), чтобы типографика
 не зависела от шрифтов на устройстве читателя.
+
+Оформление — серия «Blue Plate»: крупные подписи (от 22 px), светлый текст
+вместо серого, акцентные синие плашки для ключевых мыслей.
 """
 
 from __future__ import annotations
@@ -36,8 +39,11 @@ FONT_URLS = {
 
 ACCENT = "#2589FF"
 WHITE = "#f4f2ec"
-MUTED = "#96948e"
-MUTED_2 = "#6f6d68"
+LIGHT = "#d5d9e2"      # читаемый вторичный текст
+DIM = "#aeb4c0"        # только для домена и служебных подписей
+INK = "#06101E"        # тёмный текст на синей плашке
+MUTED = "#96948e"      # оставлено для совместимости импортов
+MUTED_2 = "#6f6d68"    # оставлено для совместимости импортов
 
 
 # --------------------------------------------------------------------------
@@ -172,8 +178,8 @@ text{font-kerning:normal}
 
 def build_cover(std, term, pay, dm_chars):
     W, H = 1600, 900
-    x0, x1 = 676, 1504
-    y_top, y_bot = 420, 780
+    x0, x1 = 700, 1504
+    y_top, y_bot = 444, 772
     plot_w = x1 - x0
     plot_h = y_bot - y_top
     months = 240
@@ -202,104 +208,108 @@ def build_cover(std, term, pay, dm_chars):
 
     fork_x, fork_y = px(12), py(term["balances"][12])
     payoff_x = px(term["months"])
-    payoff_label_x = payoff_x + 17
+    payoff_label_x = payoff_x + 16
 
     dm_chars.update("0123456789 .,₽·—kuzyainvest.ru")
 
     body = f"""
 <rect width="{W}" height="{H}" fill="url(#cbg)"/>
-<ellipse cx="1175" cy="672" rx="480" ry="330" fill="url(#cglow)"/>
+<ellipse cx="1180" cy="650" rx="500" ry="340" fill="url(#cglow)"/>
 
 <!-- сетка графика -->
-<g stroke="#1b1b1b" stroke-width="1">
-  <line x1="{x0}" y1="420" x2="{x1}" y2="420"/>
-  <line x1="{x0}" y1="510" x2="{x1}" y2="510"/>
-  <line x1="{x0}" y1="600" x2="{x1}" y2="600"/>
-  <line x1="{x0}" y1="690" x2="{x1}" y2="690"/>
+<g stroke="#1c2028" stroke-width="1">
+  <line x1="{x0}" y1="{y_top}" x2="{x1}" y2="{y_top}"/>
+  <line x1="{x0}" y1="{num(y_top + plot_h * 0.25)}" x2="{x1}" y2="{num(y_top + plot_h * 0.25)}"/>
+  <line x1="{x0}" y1="{num(y_top + plot_h * 0.5)}" x2="{x1}" y2="{num(y_top + plot_h * 0.5)}"/>
+  <line x1="{x0}" y1="{num(y_top + plot_h * 0.75)}" x2="{x1}" y2="{num(y_top + plot_h * 0.75)}"/>
   <line x1="{num(px(60))}" y1="{y_top}" x2="{num(px(60))}" y2="{y_bot}"/>
   <line x1="{num(px(120))}" y1="{y_top}" x2="{num(px(120))}" y2="{y_bot}"/>
   <line x1="{num(px(180))}" y1="{y_top}" x2="{num(px(180))}" y2="{y_bot}"/>
 </g>
-<line x1="{x0}" y1="{y_bot}" x2="{x1}" y2="{y_bot}" stroke="#343434" stroke-width="1"/>
+<line x1="{x0}" y1="{y_bot}" x2="{x1}" y2="{y_bot}" stroke="#3b404b" stroke-width="1"/>
 
 <!-- график -->
 <path d="{area_path}" fill="url(#cfill)"/>
-<path d="{pay_path}" fill="none" stroke="#e8e5de" stroke-width="2.6" stroke-dasharray="9 8" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/>
-<path d="{term_path}" fill="none" stroke="{ACCENT}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".13"/>
-<path d="{term_path}" fill="none" stroke="{ACCENT}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="{pay_path}" fill="none" stroke="#e8e5de" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+<path d="{term_path}" fill="none" stroke="{ACCENT}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="{term_path}" fill="none" stroke="{ACCENT}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 
 <!-- маркеры -->
-<circle cx="{x0}" cy="{y_top}" r="4" fill="#e8e5de"/>
-<circle cx="{num(fork_x)}" cy="{num(fork_y)}" r="6.5" fill="{ACCENT}" stroke="#0a0a0a" stroke-width="3"/>
-<line x1="{num(payoff_x)}" y1="{y_bot}" x2="{num(payoff_x)}" y2="734" stroke="{ACCENT}" stroke-width="1.4" stroke-dasharray="2 5" opacity=".55"/>
-<circle cx="{num(payoff_x)}" cy="{y_bot}" r="15" fill="none" stroke="{ACCENT}" stroke-width="1.2" opacity=".3"/>
-<circle cx="{num(payoff_x)}" cy="{y_bot}" r="5.2" fill="{ACCENT}" stroke="#0a0a0a" stroke-width="2.5"/>
-<circle cx="{x1}" cy="{y_bot}" r="4.5" fill="#e8e5de" stroke="#0a0a0a" stroke-width="2"/>
+<circle cx="{x0}" cy="{y_top}" r="5" fill="#e8e5de"/>
+<circle cx="{num(fork_x)}" cy="{num(fork_y)}" r="7.5" fill="{ACCENT}" stroke="#0a0d14" stroke-width="3"/>
+<line x1="{num(payoff_x)}" y1="{y_bot}" x2="{num(payoff_x)}" y2="702" stroke="{ACCENT}" stroke-width="1.6" stroke-dasharray="2 5" opacity=".7"/>
+<circle cx="{num(payoff_x)}" cy="{y_bot}" r="17" fill="none" stroke="{ACCENT}" stroke-width="1.5" opacity=".45"/>
+<circle cx="{num(payoff_x)}" cy="{y_bot}" r="6.5" fill="{ACCENT}" stroke="#0a0d14" stroke-width="2.5"/>
+<circle cx="{x1}" cy="{y_bot}" r="5" fill="#e8e5de" stroke="#0a0d14" stroke-width="2"/>
 
 <!-- ось X -->
-<g stroke="#3a3a3a" stroke-width="1">
-  <line x1="{x0}" y1="{y_bot}" x2="{x0}" y2="{y_bot + 7}"/>
-  <line x1="{num(px(60))}" y1="{y_bot}" x2="{num(px(60))}" y2="{y_bot + 7}"/>
-  <line x1="{num(px(120))}" y1="{y_bot}" x2="{num(px(120))}" y2="{y_bot + 7}"/>
-  <line x1="{num(px(180))}" y1="{y_bot}" x2="{num(px(180))}" y2="{y_bot + 7}"/>
-  <line x1="{x1}" y1="{y_bot}" x2="{x1}" y2="{y_bot + 7}"/>
+<g stroke="#4a505c" stroke-width="1">
+  <line x1="{x0}" y1="{y_bot}" x2="{x0}" y2="{y_bot + 8}"/>
+  <line x1="{num(px(60))}" y1="{y_bot}" x2="{num(px(60))}" y2="{y_bot + 8}"/>
+  <line x1="{num(px(120))}" y1="{y_bot}" x2="{num(px(120))}" y2="{y_bot + 8}"/>
+  <line x1="{num(px(180))}" y1="{y_bot}" x2="{num(px(180))}" y2="{y_bot + 8}"/>
+  <line x1="{x1}" y1="{y_bot}" x2="{x1}" y2="{y_bot + 8}"/>
 </g>
-<line x1="{num(payoff_x)}" y1="{y_bot}" x2="{num(payoff_x)}" y2="{y_bot + 9}" stroke="{ACCENT}" stroke-width="2"/>
-<g class="m" font-size="15" font-weight="500" fill="#8a8882">
-  <text x="{x0}" y="814" class="dm" font-weight="400">0</text>
-  <text x="{num(px(60))}" y="814" text-anchor="middle"><tspan class="dm" font-weight="400">5</tspan> лет</text>
-  <text x="{num(px(120))}" y="814" text-anchor="middle"><tspan class="dm" font-weight="400">10</tspan> лет</text>
-  <text x="{num(px(180))}" y="814" text-anchor="middle"><tspan class="dm" font-weight="400">15</tspan> лет</text>
-  <text x="{x1}" y="814" text-anchor="end"><tspan class="dm" font-weight="400">20</tspan> лет</text>
+<g class="m" font-size="23" font-weight="500" fill="{LIGHT}">
+  <text x="{x0}" y="818" class="dm" font-weight="400">0</text>
+  <text x="{num(px(60))}" y="818" text-anchor="middle"><tspan class="dm" font-weight="400">5</tspan> лет</text>
+  <text x="{num(px(120))}" y="818" text-anchor="middle"><tspan class="dm" font-weight="400">10</tspan> лет</text>
+  <text x="{num(px(180))}" y="818" text-anchor="middle"><tspan class="dm" font-weight="400">15</tspan> лет</text>
+  <text x="{x1}" y="818" text-anchor="end"><tspan class="dm" font-weight="400">20</tspan> лет</text>
 </g>
 
 <!-- подпись точки закрытия -->
-<text x="{num(payoff_label_x)}" y="726" class="m" font-size="20" font-weight="800" fill="{WHITE}" letter-spacing="-.3">12 лет 5 мес</text>
-<text x="{num(payoff_label_x)}" y="748" class="m" font-size="14" font-weight="700" fill="{ACCENT}" letter-spacing="1.3">ДОЛГ ЗАКРЫТ</text>
+<text x="{num(payoff_label_x)}" y="690" class="m" font-size="32" font-weight="800" fill="{WHITE}" letter-spacing="-.4">12 лет 5 мес</text>
+<rect x="{num(payoff_label_x)}" y="703" width="224" height="46" rx="12" fill="{ACCENT}"/>
+<text x="{num(payoff_label_x + 112)}" y="733" text-anchor="middle" class="m" font-size="20" font-weight="800" fill="{INK}" letter-spacing="1.2">ДОЛГ ЗАКРЫТ</text>
 
 <!-- шапка -->
-<rect x="96" y="92" width="8" height="8" fill="{ACCENT}"/>
-<text x="116" y="103" class="m" font-size="14" font-weight="700" letter-spacing="2.1" fill="#b9b6af">КРЕДИТЫ · РАЗБОР</text>
-<text x="{x1}" y="103" text-anchor="end" class="dm" font-size="14" fill="{MUTED_2}">kuzyainvest.ru</text>
+<rect x="90" y="64" width="330" height="48" rx="24" fill="{ACCENT}"/>
+<text x="255" y="96" text-anchor="middle" class="m" font-size="21" font-weight="800" fill="{INK}" letter-spacing="1.5">КРЕДИТЫ · РАЗБОР</text>
+<text x="1504" y="98" text-anchor="end" class="dm" font-size="20" fill="{DIM}">kuzyainvest.ru</text>
 
 <!-- заголовок -->
-<text x="92" y="282" class="serif" font-size="130" letter-spacing="-3" fill="{ACCENT}">Срок</text>
-<text x="98" y="350" class="m" font-size="28" font-weight="500" fill="{MUTED_2}">или</text>
-<text x="92" y="492" class="serif" font-size="130" letter-spacing="-3" fill="{WHITE}">платёж?</text>
-<text x="96" y="574" class="m" font-size="22" fill="#aaa7a0">Один досрочный взнос <tspan font-weight="700" fill="{WHITE}">500 000 ₽</tspan> через год —</text>
-<text x="96" y="604" class="m" font-size="22" fill="#aaa7a0">и две разные даты закрытия кредита.</text>
+<text x="90" y="276" class="serif" font-size="132" letter-spacing="-3" fill="{ACCENT}">Срок</text>
+<text x="98" y="330" class="m" font-size="34" font-weight="600" fill="{WHITE}">или</text>
+<text x="90" y="466" class="serif" font-size="132" letter-spacing="-3" fill="{WHITE}">платёж?</text>
+<text x="96" y="556" class="m" font-size="30" font-weight="500" fill="{LIGHT}">Один досрочный взнос <tspan font-weight="800" fill="{WHITE}">500 000 ₽</tspan></text>
+<text x="96" y="598" class="m" font-size="30" font-weight="500" fill="{LIGHT}">через год — и две разные даты</text>
+<text x="96" y="640" class="m" font-size="30" font-weight="500" fill="{LIGHT}">закрытия кредита.</text>
+
+<!-- плашка с дополнением -->
+<rect x="96" y="690" width="560" height="108" rx="18" fill="{ACCENT}"/>
+<text x="124" y="730" class="m" font-size="21" font-weight="800" fill="{INK}" letter-spacing="1.4">ПЕРЕПЛАТА ЗА КРЕДИТ</text>
+<text x="124" y="774" class="m" font-size="29" font-weight="800" fill="{INK}">6,97 млн ₽ вместо 13,52 млн ₽</text>
 
 <!-- главная цифра -->
-<text x="{x1}" y="160" text-anchor="end" class="m" font-size="14" font-weight="700" letter-spacing="1.9" fill="{MUTED}">ЭКОНОМИЯ НА ПРОЦЕНТАХ</text>
-<text x="{x1}" y="246" text-anchor="end" class="m" font-size="72" font-weight="800" letter-spacing="-2.6" fill="{WHITE}">6,55<tspan font-size="40" font-weight="600" letter-spacing="0" fill="{MUTED}"> млн ₽</tspan></text>
-<text x="{x1}" y="294" text-anchor="end" class="m" font-size="17" fill="{MUTED}">если сокращать срок кредита</text>
+<text x="1504" y="158" text-anchor="end" class="m" font-size="22" font-weight="800" letter-spacing="1.5" fill="{ACCENT}">ЭКОНОМИЯ НА ПРОЦЕНТАХ</text>
+<text x="1504" y="272" text-anchor="end" class="m" font-size="104" font-weight="800" letter-spacing="-3" fill="{WHITE}">6,55<tspan font-size="46" font-weight="600" letter-spacing="0" fill="{LIGHT}"> млн ₽</tspan></text>
+<text x="1504" y="322" text-anchor="end" class="m" font-size="28" font-weight="500" fill="{LIGHT}">если сокращать срок кредита</text>
 
-<!-- легенда и выноска -->
-<circle cx="{x0}" cy="389" r="4.5" fill="{ACCENT}"/>
-<text x="{x0 + 15}" y="394" class="m" font-size="15" fill="#b9b6af">взнос <tspan class="dm" font-weight="500" fill="{WHITE}">500 000 ₽</tspan> через 12 месяцев</text>
-<g>
-  <line x1="1157" y1="389" x2="1189" y2="389" stroke="{ACCENT}" stroke-width="3.5" stroke-linecap="round"/>
-  <text x="1199" y="394" class="m" font-size="14.5" font-weight="500" fill="#c3c0ba">сократить срок</text>
-  <line x1="1329" y1="389" x2="1361" y2="389" stroke="#e8e5de" stroke-width="2.4" stroke-dasharray="7 5" stroke-linecap="round"/>
-  <text x="1371" y="394" class="m" font-size="14.5" font-weight="500" fill="#c3c0ba">уменьшить платёж</text>
-</g>
+<!-- легенда и пояснение -->
+<line x1="{x0}" y1="382" x2="{num(x0 + 42)}" y2="382" stroke="{ACCENT}" stroke-width="5" stroke-linecap="round"/>
+<text x="{num(x0 + 54)}" y="391" class="m" font-size="22" font-weight="600" fill="{WHITE}">сократить срок</text>
+<line x1="{x0 + 246}" y1="382" x2="{num(x0 + 288)}" y2="382" stroke="#e8e5de" stroke-width="3" stroke-dasharray="8 6" stroke-linecap="round"/>
+<text x="{num(x0 + 300)}" y="391" class="m" font-size="22" font-weight="600" fill="{WHITE}">уменьшить платёж</text>
+<circle cx="{num(x0 + 5)}" cy="420" r="5.5" fill="{ACCENT}"/>
+<text x="{num(x0 + 20)}" y="428" class="m" font-size="22" font-weight="500" fill="{LIGHT}">взнос <tspan font-weight="800" fill="{WHITE}">500 000 ₽</tspan> через 12 месяцев</text>
 """
 
     defs = f"""
 <defs>
   <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#121212"/>
-    <stop offset=".55" stop-color="#0b0b0b"/>
-    <stop offset="1" stop-color="#080808"/>
+    <stop offset="0" stop-color="#14161b"/>
+    <stop offset=".55" stop-color="#0c0d11"/>
+    <stop offset="1" stop-color="#08090c"/>
   </linearGradient>
   <radialGradient id="cglow" cx=".5" cy=".5" r=".5">
-    <stop offset="0" stop-color="{ACCENT}" stop-opacity=".17"/>
-    <stop offset=".55" stop-color="{ACCENT}" stop-opacity=".05"/>
+    <stop offset="0" stop-color="{ACCENT}" stop-opacity=".2"/>
+    <stop offset=".55" stop-color="{ACCENT}" stop-opacity=".06"/>
     <stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="cfill" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="{ACCENT}" stop-opacity=".24"/>
-    <stop offset=".6" stop-color="{ACCENT}" stop-opacity=".07"/>
+    <stop offset="0" stop-color="{ACCENT}" stop-opacity=".28"/>
+    <stop offset=".6" stop-color="{ACCENT}" stop-opacity=".08"/>
     <stop offset="1" stop-color="{ACCENT}" stop-opacity=".01"/>
   </linearGradient>
 </defs>"""
@@ -307,7 +317,7 @@ def build_cover(std, term, pay, dm_chars):
     font_css = build_font_css(body, dm_chars)
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="ctitle cdesc">
 <title id="ctitle">Досрочное погашение кредита: что выгоднее — срок или платёж</title>
-<desc id="cdesc">Обложка статьи. Синяя линия — остаток долга, если сокращать срок: после взноса 500 000 ₽ через 12 месяцев долг закрывается через 12 лет 5 месяцев. Светлый пунктир — если уменьшать платёж: долг тянется все 20 лет. Экономия на процентах при сокращении срока — 6,55 млн ₽.</desc>
+<desc id="cdesc">Обложка статьи. Синяя линия — остаток долга, если сокращать срок: после взноса 500 000 ₽ через 12 месяцев долг закрывается через 12 лет 5 месяцев. Светлый пунктир — если уменьшать платёж: долг тянется все 20 лет. Экономия на процентах — 6,55 млн ₽, переплата 6,97 млн ₽ вместо 13,52 млн ₽.</desc>
 <style>{font_css}
 {BASE_CSS}</style>{defs}{body}
 </svg>
@@ -321,8 +331,8 @@ def build_cover(std, term, pay, dm_chars):
 
 def build_figure(std, term, pay, dm_chars):
     W, H = 1200, 640
-    x0, x1 = 92, 1144
-    y_top, y_bot = 176, 532
+    x0, x1 = 96, 1144
+    y_top, y_bot = 228, 482
     plot_w = x1 - x0
     plot_h = y_bot - y_top
     months = 240
@@ -353,105 +363,103 @@ def build_figure(std, term, pay, dm_chars):
 
     fork_x, fork_y = px(12), py(term["balances"][12])
     payoff_x = px(term["months"])
-    payoff_label_x = payoff_x + 17
+    payoff_label_x = payoff_x + 16
 
     dm_chars.update("0123456789 .,₽·—")
 
     body = f"""
 <rect width="{W}" height="{H}" fill="url(#fbg)"/>
-<ellipse cx="760" cy="520" rx="360" ry="210" fill="url(#fglow)"/>
+<ellipse cx="760" cy="540" rx="420" ry="240" fill="url(#fglow)"/>
 
 <!-- сетка -->
-<g stroke="#191919" stroke-width="1">
+<g stroke="#1d2129" stroke-width="1">
   <line x1="{num(px(60))}" y1="{y_top}" x2="{num(px(60))}" y2="{y_bot}"/>
   <line x1="{num(px(120))}" y1="{y_top}" x2="{num(px(120))}" y2="{y_bot}"/>
   <line x1="{num(px(180))}" y1="{y_top}" x2="{num(px(180))}" y2="{y_bot}"/>
-  <line x1="{x0}" y1="265" x2="{x1}" y2="265"/>
-  <line x1="{x0}" y1="443" x2="{x1}" y2="443"/>
+  <line x1="{x0}" y1="{num(y_top + plot_h * 0.5)}" x2="{x1}" y2="{num(y_top + plot_h * 0.5)}"/>
 </g>
-<line x1="{x0}" y1="176" x2="{x1}" y2="176" stroke="#1e1e1e" stroke-width="1"/>
-<line x1="{x0}" y1="354" x2="{x1}" y2="354" stroke="#242424" stroke-width="1" stroke-dasharray="3 7"/>
-<line x1="{x0}" y1="{y_bot}" x2="{x1}" y2="{y_bot}" stroke="#363636" stroke-width="1"/>
-<line x1="{num(fork_x)}" y1="{y_top}" x2="{num(fork_x)}" y2="{y_bot}" stroke="{ACCENT}" stroke-width="1" stroke-dasharray="2 6" opacity=".28"/>
+<line x1="{x0}" y1="{y_top}" x2="{x1}" y2="{y_top}" stroke="#2a2e37" stroke-width="1"/>
+<line x1="{x0}" y1="{y_bot}" x2="{x1}" y2="{y_bot}" stroke="#4a505c" stroke-width="1"/>
+<line x1="{num(fork_x)}" y1="{y_top}" x2="{num(fork_x)}" y2="{y_bot}" stroke="{ACCENT}" stroke-width="1.2" stroke-dasharray="3 7" opacity=".45"/>
 
-<!-- подписи оси Y -->
-<text x="56" y="158" class="m" font-size="14" font-weight="700" letter-spacing="1.5" fill="{MUTED_2}">ОСТАТОК ДОЛГА, МЛН ₽</text>
-<g class="dm" font-size="15.5" font-weight="400" fill="#8a8882" text-anchor="end">
-  <text x="80" y="181">5,0</text>
-  <text x="80" y="359">2,5</text>
-  <text x="80" y="537">0</text>
+<!-- подпись оси Y -->
+<text x="56" y="212" class="m" font-size="20" font-weight="700" letter-spacing=".4" fill="{LIGHT}">ОСТАТОК ДОЛГА, МЛН ₽</text>
+<g class="dm" font-size="22" font-weight="400" fill="{LIGHT}" text-anchor="end">
+  <text x="80" y="{num(y_top + 8)}">5,0</text>
+  <text x="80" y="{num(y_top + plot_h * 0.5 + 8)}">2,5</text>
+  <text x="80" y="{y_bot}">0</text>
 </g>
 
 <!-- подписи оси X -->
-<g class="m" font-size="15.5" font-weight="500" fill="#8a8882">
-  <text x="{x0}" y="560">0</text>
-  <text x="{num(px(60))}" y="560" text-anchor="middle"><tspan class="dm" font-weight="400">5</tspan> лет</text>
-  <text x="{num(px(120))}" y="560" text-anchor="middle"><tspan class="dm" font-weight="400">10</tspan> лет</text>
-  <text x="{num(px(180))}" y="560" text-anchor="middle"><tspan class="dm" font-weight="400">15</tspan> лет</text>
-  <text x="{x1}" y="560" text-anchor="end"><tspan class="dm" font-weight="400">20</tspan> лет</text>
+<g class="m" font-size="22" font-weight="500" fill="{LIGHT}">
+  <text x="{x0}" y="520">0</text>
+  <text x="{num(px(60))}" y="520" text-anchor="middle"><tspan class="dm" font-weight="400">5</tspan> лет</text>
+  <text x="{num(px(120))}" y="520" text-anchor="middle"><tspan class="dm" font-weight="400">10</tspan> лет</text>
+  <text x="{num(px(180))}" y="520" text-anchor="middle"><tspan class="dm" font-weight="400">15</tspan> лет</text>
+  <text x="{x1}" y="520" text-anchor="end"><tspan class="dm" font-weight="400">20</tspan> лет</text>
 </g>
 
 <!-- график -->
 <path d="{term_area}" fill="url(#ffill)"/>
-<path d="{std_path}" fill="none" stroke="{MUTED_2}" stroke-width="2.2" stroke-dasharray="2 6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="{pay_path}" fill="none" stroke="{WHITE}" stroke-width="2.2" stroke-dasharray="8 6" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
-<path d="{term_path}" fill="none" stroke="{ACCENT}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".12"/>
-<path d="{term_path}" fill="none" stroke="{ACCENT}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="{std_path}" fill="none" stroke="#868b96" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="{pay_path}" fill="none" stroke="{WHITE}" stroke-width="3.2" stroke-dasharray="10 7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="{term_path}" fill="none" stroke="{ACCENT}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+<path d="{term_path}" fill="none" stroke="{ACCENT}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 
-<!-- маркер взноса -->
-<line x1="{num(fork_x)}" y1="{num(fork_y + 10)}" x2="{num(fork_x)}" y2="296" stroke="{ACCENT}" stroke-width="1.2" stroke-dasharray="2 4" opacity=".6"/>
-<circle cx="{num(fork_x)}" cy="{num(py(std['balances'][12]))}" r="3" fill="{WHITE}"/>
-<circle cx="{num(fork_x)}" cy="{num(fork_y)}" r="5.5" fill="{ACCENT}" stroke="#0c0c0c" stroke-width="2.5"/>
-<text x="160" y="302" class="m" font-size="15.5" font-weight="600" fill="#a9c9ff">досрочный взнос</text>
-<text x="160" y="333" class="dm" font-size="23" font-weight="500" fill="{WHITE}">500 000 ₽</text>
+<!-- маркер взноса и выноска -->
+<circle cx="{num(fork_x)}" cy="{num(py(std['balances'][12]))}" r="4" fill="{WHITE}"/>
+<circle cx="{num(fork_x)}" cy="{num(fork_y)}" r="7" fill="{ACCENT}" stroke="#0c1016" stroke-width="3"/>
+<text x="162" y="326" class="m" font-size="22" font-weight="600" fill="#a9c9ff">досрочный взнос</text>
+<text x="162" y="368" class="dm" font-size="34" font-weight="500" fill="{WHITE}">500 000 ₽</text>
 
 <!-- точка закрытия -->
-<circle cx="{num(payoff_x)}" cy="{y_bot}" r="13" fill="none" stroke="{ACCENT}" stroke-width="1.2" opacity=".32"/>
-<circle cx="{num(payoff_x)}" cy="{y_bot}" r="5.5" fill="{ACCENT}" stroke="#0c0c0c" stroke-width="2.5"/>
-<text x="{num(payoff_label_x)}" y="500" class="m" font-size="20" font-weight="800" fill="{WHITE}" letter-spacing="-.2">12 лет 5 мес</text>
-<text x="{num(payoff_label_x)}" y="524" class="m" font-size="14" font-weight="700" fill="{ACCENT}" letter-spacing="1.4">ДОЛГ ЗАКРЫТ</text>
-<circle cx="{x1}" cy="{y_bot}" r="4" fill="{WHITE}" stroke="#0c0c0c" stroke-width="2"/>
+<circle cx="{num(payoff_x)}" cy="{y_bot}" r="14" fill="none" stroke="{ACCENT}" stroke-width="1.5" opacity=".5"/>
+<circle cx="{num(payoff_x)}" cy="{y_bot}" r="6.5" fill="{ACCENT}" stroke="#0c1016" stroke-width="2.5"/>
+<text x="{num(payoff_label_x)}" y="404" class="m" font-size="32" font-weight="800" fill="{WHITE}" letter-spacing="-.3">12 лет 5 мес</text>
+<rect x="{num(payoff_label_x)}" y="418" width="204" height="42" rx="10" fill="{ACCENT}"/>
+<text x="{num(payoff_label_x + 102)}" y="446" text-anchor="middle" class="m" font-size="19" font-weight="800" fill="{INK}" letter-spacing="1.1">ДОЛГ ЗАКРЫТ</text>
+<circle cx="{x1}" cy="{y_bot}" r="5" fill="{WHITE}" stroke="#0c1016" stroke-width="2"/>
 
 <!-- шапка -->
-<text x="56" y="60" class="m" font-size="15.5" font-weight="700" letter-spacing="1.7" fill="{ACCENT}">ВЗНОС <tspan class="dm" font-weight="500" fill="{WHITE}">500 000 ₽</tspan> НА 12-М МЕСЯЦЕ</text>
-<text x="54" y="120" class="serif" font-size="50" letter-spacing="-1" fill="{WHITE}">Один платёж — две даты</text>
+<rect x="56" y="34" width="10" height="10" fill="{ACCENT}"/>
+<text x="76" y="46" class="m" font-size="22" font-weight="800" letter-spacing="1.3" fill="{ACCENT}">ВЗНОС <tspan class="dm" font-weight="500" fill="{WHITE}">500 000 ₽</tspan> НА 12-М МЕСЯЦЕ</text>
+<text x="54" y="118" class="serif" font-size="56" letter-spacing="-1" fill="{WHITE}">Один платёж — две даты</text>
 
 <!-- легенда -->
-<g class="m" font-size="17" font-weight="500">
-  <line x1="840" y1="59" x2="876" y2="59" stroke="{ACCENT}" stroke-width="3.5" stroke-linecap="round"/>
-  <text x="886" y="64" fill="{WHITE}">сократить срок</text>
-  <line x1="840" y1="91" x2="876" y2="91" stroke="{WHITE}" stroke-width="2.2" stroke-dasharray="7 5" stroke-linecap="round"/>
-  <text x="886" y="96" fill="#d5d2cb">уменьшить платёж</text>
-  <line x1="840" y1="123" x2="876" y2="123" stroke="{MUTED_2}" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round"/>
-  <text x="886" y="128" fill="{MUTED}">без досрочного погашения</text>
+<g class="m" font-size="22" font-weight="500">
+  <line x1="56" y1="164" x2="98" y2="164" stroke="{ACCENT}" stroke-width="5" stroke-linecap="round"/>
+  <text x="110" y="172" fill="{WHITE}">сократить срок</text>
+  <line x1="292" y1="164" x2="334" y2="164" stroke="{WHITE}" stroke-width="3" stroke-dasharray="9 6" stroke-linecap="round"/>
+  <text x="346" y="172" fill="{WHITE}">уменьшить платёж</text>
+  <line x1="580" y1="164" x2="622" y2="164" stroke="#868b96" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>
+  <text x="634" y="172" fill="{LIGHT}">без досрочного погашения</text>
 </g>
 
 <!-- итоги -->
-<line x1="56" y1="574" x2="{x1}" y2="574" stroke="#222" stroke-width="1"/>
+<line x1="56" y1="544" x2="{x1}" y2="544" stroke="#2a2e37" stroke-width="1"/>
 <g class="m">
-  <text x="56" y="591" font-size="15" font-weight="700" letter-spacing="1.1" fill="{MUTED_2}">ПЕРЕПЛАТА БЕЗ ДОСРОЧНЫХ</text>
-  <text x="56" y="624" font-size="22" font-weight="800" fill="#c3c0ba">13,52 млн ₽</text>
-  <text x="444" y="591" font-size="15" font-weight="700" letter-spacing="1.1" fill="{ACCENT}">ЕСЛИ СОКРАЩАТЬ СРОК</text>
-  <text x="444" y="624" font-size="22" font-weight="800" fill="{WHITE}">6,97 млн ₽</text>
-  <text x="824" y="591" font-size="15" font-weight="700" letter-spacing="1.1" fill="{MUTED_2}">ЕСЛИ УМЕНЬШАТЬ ПЛАТЁЖ</text>
-  <text x="824" y="624" font-size="22" font-weight="800" fill="#c3c0ba">12,25 млн ₽</text>
+  <text x="56" y="578" font-size="20" font-weight="700" letter-spacing=".9" fill="{LIGHT}">БЕЗ ДОСРОЧНЫХ</text>
+  <text x="56" y="618" font-size="34" font-weight="800" fill="{WHITE}">13,52 млн ₽</text>
+  <text x="452" y="578" font-size="20" font-weight="700" letter-spacing=".9" fill="{ACCENT}">ЕСЛИ СОКРАЩАТЬ СРОК</text>
+  <text x="452" y="618" font-size="34" font-weight="800" fill="{WHITE}">6,97 млн ₽</text>
+  <text x="850" y="578" font-size="20" font-weight="700" letter-spacing=".9" fill="{LIGHT}">ЕСЛИ УМЕНЬШАТЬ ПЛАТЁЖ</text>
+  <text x="850" y="618" font-size="34" font-weight="800" fill="{WHITE}">12,25 млн ₽</text>
 </g>
 """
-
     defs = f"""
 <defs>
   <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#111111"/>
-    <stop offset=".6" stop-color="#0b0b0b"/>
-    <stop offset="1" stop-color="#090909"/>
+    <stop offset="0" stop-color="#14161b"/>
+    <stop offset=".6" stop-color="#0c0d11"/>
+    <stop offset="1" stop-color="#090a0d"/>
   </linearGradient>
   <radialGradient id="fglow" cx=".5" cy=".5" r=".5">
-    <stop offset="0" stop-color="{ACCENT}" stop-opacity=".12"/>
+    <stop offset="0" stop-color="{ACCENT}" stop-opacity=".14"/>
     <stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="ffill" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="{ACCENT}" stop-opacity=".22"/>
-    <stop offset=".65" stop-color="{ACCENT}" stop-opacity=".06"/>
+    <stop offset="0" stop-color="{ACCENT}" stop-opacity=".26"/>
+    <stop offset=".65" stop-color="{ACCENT}" stop-opacity=".07"/>
     <stop offset="1" stop-color="{ACCENT}" stop-opacity=".01"/>
   </linearGradient>
 </defs>"""
@@ -473,135 +481,51 @@ def build_figure(std, term, pay, dm_chars):
 
 def build_card(std, term, pay, dm_chars):
     W, H = 1600, 900
-    x0, x1 = 850, 1300
-    y_top, y_bot = 404, 652
-    plot_w = x1 - x0
-    plot_h = y_bot - y_top
-    months = 240
-    principal = 5_000_000
-
-    def px(month):
-        return x0 + plot_w * month / months
-
-    def py(balance):
-        return y_bot - plot_h * balance / principal
-
-    def path(points):
-        return "M" + " L".join(f"{num(x)},{num(y)}" for x, y in points)
-
-    def curve(extra_balances, end_month):
-        points = [(px(m), py(std["balances"][m])) for m in range(0, 13)]
-        points.append((px(12), py(extra_balances[12])))
-        points.extend((px(m), py(extra_balances[m])) for m in range(13, end_month + 1))
-        return points
-
-    term_points = curve(term["balances"], term["months"])
-    pay_points = curve(pay["balances"], pay["months"])
-    term_path = path(term_points)
-    pay_path = path(pay_points)
-    area_path = f"{term_path} L{num(px(term['months']))},{y_bot} L{x0},{y_bot} Z"
-
-    fork_x, fork_y = px(12), py(term["balances"][12])
-    payoff_x = px(term["months"])
-    payoff_label_x = payoff_x + 13
-
     dm_chars.update("0123456789 .,₽·—kuzyainvest.ru")
 
     body = f"""
 <rect width="{W}" height="{H}" fill="url(#kbg)"/>
-<ellipse cx="1080" cy="610" rx="520" ry="340" fill="url(#kglow)"/>
+<ellipse cx="1090" cy="590" rx="540" ry="360" fill="url(#kglow)"/>
 
-<!-- сетка графика -->
-<g stroke="#1b1b1b" stroke-width="1">
-  <line x1="{x0}" y1="404" x2="{x1}" y2="404"/>
-  <line x1="{x0}" y1="466" x2="{x1}" y2="466"/>
-  <line x1="{x0}" y1="528" x2="{x1}" y2="528"/>
-  <line x1="{x0}" y1="590" x2="{x1}" y2="590"/>
-  <line x1="{num(px(60))}" y1="{y_top}" x2="{num(px(60))}" y2="{y_bot}"/>
-  <line x1="{num(px(120))}" y1="{y_top}" x2="{num(px(120))}" y2="{y_bot}"/>
-  <line x1="{num(px(180))}" y1="{y_top}" x2="{num(px(180))}" y2="{y_bot}"/>
-</g>
-<line x1="{x0}" y1="{y_bot}" x2="{x1}" y2="{y_bot}" stroke="#343434" stroke-width="1"/>
-
-<!-- график -->
-<path d="{area_path}" fill="url(#kfill)"/>
-<path d="{pay_path}" fill="none" stroke="#e8e5de" stroke-width="2.4" stroke-dasharray="8 7" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/>
-<path d="{term_path}" fill="none" stroke="{ACCENT}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".14"/>
-<path d="{term_path}" fill="none" stroke="{ACCENT}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-
-<!-- маркеры -->
-<circle cx="{x0}" cy="{y_top}" r="3.6" fill="#e8e5de"/>
-<circle cx="{num(fork_x)}" cy="{num(fork_y)}" r="5.5" fill="{ACCENT}" stroke="#0a0a0a" stroke-width="2.5"/>
-<line x1="{num(payoff_x)}" y1="{y_bot}" x2="{num(payoff_x)}" y2="620" stroke="{ACCENT}" stroke-width="1.3" stroke-dasharray="2 4" opacity=".55"/>
-<circle cx="{num(payoff_x)}" cy="{y_bot}" r="12.5" fill="none" stroke="{ACCENT}" stroke-width="1.2" opacity=".3"/>
-<circle cx="{num(payoff_x)}" cy="{y_bot}" r="4.6" fill="{ACCENT}" stroke="#0a0a0a" stroke-width="2.3"/>
-<circle cx="{x1}" cy="{y_bot}" r="4" fill="#e8e5de" stroke="#0a0a0a" stroke-width="2"/>
-
-<!-- ось X -->
-<g stroke="#3a3a3a" stroke-width="1">
-  <line x1="{x0}" y1="{y_bot}" x2="{x0}" y2="{y_bot + 6}"/>
-  <line x1="{num(px(60))}" y1="{y_bot}" x2="{num(px(60))}" y2="{y_bot + 6}"/>
-  <line x1="{num(px(120))}" y1="{y_bot}" x2="{num(px(120))}" y2="{y_bot + 6}"/>
-  <line x1="{num(px(180))}" y1="{y_bot}" x2="{num(px(180))}" y2="{y_bot + 6}"/>
-  <line x1="{x1}" y1="{y_bot}" x2="{x1}" y2="{y_bot + 6}"/>
-</g>
-<g class="m" font-size="14" font-weight="500" fill="#8a8882">
-  <text x="{x0}" y="678" class="dm" font-weight="400">0</text>
-  <text x="{num(px(60))}" y="678" text-anchor="middle"><tspan class="dm" font-weight="400">5</tspan> лет</text>
-  <text x="{num(px(120))}" y="678" text-anchor="middle"><tspan class="dm" font-weight="400">10</tspan> лет</text>
-  <text x="{num(px(180))}" y="678" text-anchor="middle"><tspan class="dm" font-weight="400">15</tspan> лет</text>
-  <text x="{x1}" y="678" text-anchor="end"><tspan class="dm" font-weight="400">20</tspan> лет</text>
-</g>
-
-<!-- подпись точки закрытия -->
-<text x="{num(payoff_label_x)}" y="616" class="m" font-size="16" font-weight="800" fill="{WHITE}" letter-spacing="-.2">12 лет 5 мес</text>
-<text x="{num(payoff_label_x)}" y="635" class="m" font-size="14" font-weight="700" fill="{ACCENT}" letter-spacing="1.2">ДОЛГ ЗАКРЫТ</text>
-
-<!-- шапка -->
-<rect x="300" y="240" width="8" height="8" fill="{ACCENT}"/>
-<text x="320" y="250" class="m" font-size="15" font-weight="700" letter-spacing="2.1" fill="#b9b6af">КРЕДИТЫ · РАЗБОР</text>
+<!-- плашка-рубрика -->
+<rect x="298" y="222" width="350" height="48" rx="24" fill="{ACCENT}"/>
+<text x="473" y="254" text-anchor="middle" class="m" font-size="21" font-weight="800" fill="{INK}" letter-spacing="1.4">КРЕДИТЫ · РАЗБОР</text>
 
 <!-- заголовок -->
-<text x="298" y="382" class="serif" font-size="120" letter-spacing="-3" fill="{ACCENT}">Срок</text>
-<text x="304" y="434" class="m" font-size="26" font-weight="500" fill="{MUTED_2}">или</text>
-<text x="298" y="562" class="serif" font-size="120" letter-spacing="-3" fill="{WHITE}">платёж?</text>
-<text x="300" y="640" class="m" font-size="19" fill="#aaa7a0">Один взнос — две даты закрытия</text>
+<text x="296" y="404" class="serif" font-size="134" letter-spacing="-3" fill="{ACCENT}">Срок</text>
+<text x="302" y="454" class="m" font-size="34" font-weight="600" fill="{WHITE}">или</text>
+<text x="296" y="594" class="serif" font-size="134" letter-spacing="-3" fill="{WHITE}">платёж?</text>
+<text x="300" y="654" class="m" font-size="30" font-weight="500" fill="{LIGHT}">Один взнос — две даты закрытия</text>
 
 <!-- главная цифра -->
-<text x="{x1}" y="246" text-anchor="end" class="m" font-size="14" font-weight="700" letter-spacing="1.8" fill="{MUTED}">ЭКОНОМИЯ НА ПРОЦЕНТАХ</text>
-<text x="{x1}" y="326" text-anchor="end" class="m" font-size="60" font-weight="800" letter-spacing="-2.2" fill="{WHITE}">6,55<tspan font-size="34" font-weight="600" letter-spacing="0" fill="{MUTED}"> млн ₽</tspan></text>
-<text x="{x1}" y="366" text-anchor="end" class="m" font-size="15" fill="{MUTED}">если сокращать срок кредита</text>
+<text x="1300" y="264" text-anchor="end" class="m" font-size="28" font-weight="800" letter-spacing="1.3" fill="{ACCENT}">ЭКОНОМИЯ НА ПРОЦЕНТАХ</text>
+<text x="1300" y="356" text-anchor="end" class="m" font-size="84" font-weight="800" letter-spacing="-2.5" fill="{WHITE}">6,55<tspan font-size="42" font-weight="600" letter-spacing="0" fill="{LIGHT}"> млн ₽</tspan></text>
+<text x="1300" y="402" text-anchor="end" class="m" font-size="27" font-weight="500" fill="{LIGHT}">если сокращать срок кредита</text>
 
-<!-- легенда -->
-<line x1="{x0}" y1="387" x2="{x0 + 26}" y2="387" stroke="{ACCENT}" stroke-width="3.5" stroke-linecap="round"/>
-<text x="{x0 + 34}" y="392" class="m" font-size="14" font-weight="500" fill="#c3c0ba">срок</text>
-<line x1="{x0 + 88}" y1="387" x2="{x0 + 114}" y2="387" stroke="#e8e5de" stroke-width="2.2" stroke-dasharray="6 4" stroke-linecap="round"/>
-<text x="{x0 + 122}" y="392" class="m" font-size="14" font-weight="500" fill="#c3c0ba">платёж</text>
+<!-- синяя плашка-дополнение -->
+<rect x="900" y="432" width="400" height="130" rx="18" fill="{ACCENT}"/>
+<text x="1100" y="492" text-anchor="middle" class="m" font-size="48" font-weight="800" fill="{INK}" letter-spacing="-1">12 лет 5 мес</text>
+<text x="1100" y="536" text-anchor="middle" class="m" font-size="24" font-weight="800" fill="{INK}" letter-spacing="1.3">ДОЛГ ЗАКРЫТ</text>
 """
 
     defs = f"""
 <defs>
   <linearGradient id="kbg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#121212"/>
-    <stop offset=".55" stop-color="#0b0b0b"/>
-    <stop offset="1" stop-color="#080808"/>
+    <stop offset="0" stop-color="#14161b"/>
+    <stop offset=".55" stop-color="#0c0d11"/>
+    <stop offset="1" stop-color="#08090c"/>
   </linearGradient>
   <radialGradient id="kglow" cx=".5" cy=".5" r=".5">
-    <stop offset="0" stop-color="{ACCENT}" stop-opacity=".16"/>
+    <stop offset="0" stop-color="{ACCENT}" stop-opacity=".18"/>
     <stop offset=".55" stop-color="{ACCENT}" stop-opacity=".05"/>
     <stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/>
   </radialGradient>
-  <linearGradient id="kfill" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="{ACCENT}" stop-opacity=".24"/>
-    <stop offset=".6" stop-color="{ACCENT}" stop-opacity=".07"/>
-    <stop offset="1" stop-color="{ACCENT}" stop-opacity=".01"/>
-  </linearGradient>
 </defs>"""
 
     font_css = build_font_css(body, dm_chars)
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="ktitle kdesc">
 <title id="ktitle">Досрочное погашение кредита: срок или платёж</title>
-<desc id="kdesc">Синяя линия остатка долга при сокращении срока приходит к нулю через 12 лет 5 месяцев, пунктир при уменьшении платежа тянется 20 лет. Экономия на процентах — 6,55 млн ₽.</desc>
+<desc id="kdesc">Один взнос 500 000 ₽ через год: при сокращении срока долг закрывается через 12 лет 5 месяцев, экономия на процентах — 6,55 млн ₽. Если уменьшать платёж, кредит длится 20 лет.</desc>
 <style>{font_css}
 {BASE_CSS}</style>{defs}{body}
 </svg>
