@@ -196,6 +196,8 @@ a{color:inherit}
 .article-body p{margin:0 0 22px}
 .article-body a{color:var(--white);text-decoration:none;border-bottom:1px solid rgba(150,148,142,.18);background-image:linear-gradient(90deg,var(--accent),var(--accent));background-size:0% 1px;background-position:left bottom;background-repeat:no-repeat;transition:color .2s,background-size .35s var(--ease),border-color .25s}
 .article-body a:hover{color:var(--accent);border-color:rgba(37,137,255,.55);background-size:50% 1px}
+.article-body a.partner-link,.partner-link{color:var(--accent);border-bottom-color:rgba(37,137,255,.45);background-image:none;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(37,137,255,.45)}
+.article-body a.partner-link:hover,.partner-link:hover{color:var(--white);border-bottom-color:var(--white);text-decoration-color:var(--white)}
 .article-body ul,.article-body ol{margin:0 0 26px;padding-left:24px}
 .article-body li{margin-bottom:11px}
 .article-body li::marker{color:var(--accent)}
