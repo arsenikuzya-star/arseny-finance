@@ -43,7 +43,7 @@ def build_cover(dm_chars):
 <!-- плашка с примером -->
 <rect x="96" y="666" width="672" height="146" rx="18" fill="{ACCENT}"/>
 <text x="124" y="708" class="m" font-size="21" font-weight="800" fill="{INK}" letter-spacing="1.4">ПРИМЕР</text>
-<text x="124" y="750" class="m" font-size="29" font-weight="800" fill="{INK}">3 560 ₽ в магазине → 53 мили</text>
+<text x="124" y="750" class="m" font-size="29" font-weight="800" fill="{INK}">4 000 ₽ в магазине → 60 миль</text>
 <text x="124" y="790" class="m" font-size="26" font-weight="600" fill="{INK}">при кэшбэке 1,5% в категории</text>
 
 <!-- главная цифра -->
@@ -89,7 +89,7 @@ def build_cover(dm_chars):
     font_css = base.build_font_css(body, dm_chars)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="ctitle cdesc">
 <title id="ctitle">Мили карты All Airlines — это не километры</title>
-<desc id="cdesc">Обложка статьи. Мили — бонус за покупки: за 3 560 ₽ в магазине при кэшбэке 1,5% начисляют 53 мили. В Т-Банк Путешествиях курс компенсации 1 миля = 1 ₽ за авиабилеты. Минимальная компенсация — 6 000 миль, билет должен стоить от 4 000 ₽.</desc>
+<desc id="cdesc">Обложка статьи. Мили — бонус за покупки: за 4 000 ₽ в магазине при кэшбэке 1,5% начисляют 60 миль. В Т-Банк Путешествиях курс компенсации 1 миля = 1 ₽ за авиабилеты. Минимальная компенсация — 6 000 миль, билет должен стоить от 4 000 ₽.</desc>
 <style>{font_css}
 {base.BASE_CSS}</style>{defs}{body}
 </svg>
@@ -112,7 +112,7 @@ def build_card(dm_chars):
 <text x="296" y="510" class="serif" font-size="88" letter-spacing="-2.4" fill="{WHITE}">не километры</text>
 <text x="300" y="590" class="m" font-size="30" font-weight="500" fill="{LIGHT}">Как дебетовая карта All Airlines</text>
 <text x="300" y="634" class="m" font-size="30" font-weight="500" fill="{LIGHT}">начисляет мили за покупки</text>
-<text x="300" y="678" class="m" font-size="24" font-weight="500" fill="{LIGHT}">3 560 ₽ в магазине → 53 мили</text>
+<text x="300" y="678" class="m" font-size="24" font-weight="500" fill="{LIGHT}">4 000 ₽ в магазине → 60 миль</text>
 
 <!-- главная цифра -->
 <text x="1300" y="264" text-anchor="end" class="m" font-size="28" font-weight="800" letter-spacing="1.3" fill="{ACCENT}">КУРС В ПУТЕШЕСТВИЯХ</text>
@@ -168,8 +168,8 @@ def build_figure(dm_chars):
 
 <!-- пример -->
 <text x="56" y="226" class="m" font-size="20" font-weight="800" letter-spacing="1.1" fill="{ACCENT}">ПРИМЕР</text>
-<text x="196" y="226" class="m" font-size="24" font-weight="700" fill="{WHITE}">3 560 ₽ в магазине · ставка 1,5%</text>
-<text x="196" y="264" class="m" font-size="24" font-weight="500" fill="{LIGHT}">3 560 ÷ 100 × 1,5 = 53,4 → <tspan font-weight="800" fill="{WHITE}">53 мили</tspan></text>
+<text x="196" y="226" class="m" font-size="24" font-weight="700" fill="{WHITE}">4 000 ₽ в магазине · ставка 1,5%</text>
+<text x="196" y="264" class="m" font-size="24" font-weight="500" fill="{LIGHT}">4 000 ÷ 100 × 1,5 = 60 → <tspan font-weight="800" fill="{WHITE}">60 миль</tspan></text>
 <line x1="56" y1="296" x2="1144" y2="296" stroke="#2a2e37"/>
 
 <!-- траты за месяц -->
@@ -203,7 +203,7 @@ def build_figure(dm_chars):
     font_css = base.build_font_css(body, dm_chars)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="title desc">
 <title id="title">Сколько миль начислят за траты по карте All Airlines</title>
-<desc id="desc">Пример расчёта миль: покупка 3 560 ₽ в магазине при ставке 1,5% даёт 53 мили. При тратах 144 000 ₽ в месяц это 2 160 миль за месяц и 6 480 миль за 3 месяца — больше порога компенсации 6 000 миль. Билет от 4 000 ₽, в Т-Банк Путешествиях 1 миля = 1 ₽; на сторонних сайтах 6 000 миль за билет 4 000–6 000 ₽.</desc>
+<desc id="desc">Пример расчёта миль: покупка 4 000 ₽ в магазине при ставке 1,5% даёт 60 миль. При тратах 144 000 ₽ в месяц это 2 160 миль за месяц и 6 480 миль за 3 месяца — больше порога компенсации 6 000 миль. Билет от 4 000 ₽, в Т-Банк Путешествиях 1 миля = 1 ₽; на сторонних сайтах 6 000 миль за билет 4 000–6 000 ₽.</desc>
 <style>{font_css}
 {base.BASE_CSS}</style>{defs}{body}
 </svg>

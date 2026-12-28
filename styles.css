@@ -236,6 +236,26 @@ a{color:inherit}
 .checklist li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-family:var(--mono);font-size:14px}
 .article-note{position:relative;font:500 13px/1.7 var(--sans);color:var(--muted);border-top:1px solid var(--line);padding-top:24px;margin-top:70px!important;letter-spacing:.005em}
 .article-note::before{content:"";position:absolute;left:0;top:-1px;width:36px;height:3px;background:var(--accent)}
+/* ---------- article sources ---------- */
+.article-sources{position:relative;margin:64px 0 0;padding:28px 28px 24px;border:1px solid rgba(37,137,255,.38);border-radius:18px;background:linear-gradient(155deg,rgba(37,137,255,.16),rgba(37,137,255,.045) 46%,rgba(12,11,9,.25));box-shadow:0 22px 60px rgba(0,0,0,.32)}
+.article-sources::before{content:"";position:absolute;left:28px;top:-1px;width:72px;height:3px;background:var(--accent);border-radius:0 0 3px 3px}
+.article-sources-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;margin-bottom:18px}
+.article-sources-kicker{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0!important;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--white)}
+.article-sources-kicker .eyebrow-dot{margin:0;width:8px;height:8px;animation:live-pulse 2.4s ease-in-out infinite}
+.article-sources-badge{display:inline-block;padding:4px 9px;border:1px solid rgba(37,137,255,.5);border-radius:999px;font:500 10px var(--mono);letter-spacing:.1em;color:var(--accent);background:rgba(37,137,255,.1)}
+.article-sources-meta{margin:0!important;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.article-sources-list{list-style:none!important;margin:0 0 18px!important;padding:0!important;display:grid;gap:10px}
+.article-sources-list li{margin:0!important;padding:0}
+.article-body .article-sources-list a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 16px;border:1px solid rgba(255,255,255,.13);border-radius:11px;background:rgba(9,9,9,.52);color:var(--white);font-size:15px;line-height:1.45;letter-spacing:-.01em;text-decoration:none;background-image:none;box-shadow:none;transition:border-color .25s var(--ease),background .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease)}
+.article-body .article-sources-list a:hover{border-color:var(--accent);background:rgba(37,137,255,.15);color:var(--white);transform:translateY(-1px);box-shadow:0 10px 26px rgba(37,137,255,.16);background-size:0 0}
+.article-body .article-sources-list a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.article-source-name{flex:1 1 auto;min-width:0;font-weight:600}
+.article-source-domain{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font:500 11px var(--mono);letter-spacing:.03em;color:var(--accent);white-space:nowrap}
+.article-source-arrow{font-size:14px;line-height:1;transition:transform .25s var(--ease)}
+.article-body .article-sources-list a:hover .article-source-arrow{transform:translate(2px,-2px)}
+.article-sources-note{margin:0!important;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font:500 12.5px/1.7 var(--sans);color:var(--muted);letter-spacing:.005em}
+.article-body .article-sources-note a{display:inline;padding:0;border:0;background:none;color:var(--white);font-size:inherit;text-decoration:underline;text-underline-offset:3px;box-shadow:none;transform:none}
+.article-body .article-sources-note a:hover{color:var(--accent)}
 .article-cta{margin:60px 0 0;padding:34px;background:var(--paper);color:#141414;display:flex;justify-content:space-between;align-items:center;gap:26px}
 .article-cta p{margin:0;font-size:16px;line-height:1.5;max-width:420px}
 .article-cta p b{display:block;font-size:22px;letter-spacing:-.03em;margin-bottom:6px}
@@ -326,6 +346,12 @@ a{color:inherit}
   .article-figure--wide{margin-left:0;margin-right:0}
   .article-cta{display:block;padding:26px}
   .article-cta a{display:inline-block;margin-top:20px}
+  .article-sources{margin-top:52px;padding:22px 18px 20px;border-radius:14px}
+  .article-sources::before{left:18px}
+  .article-sources-head{gap:8px}
+  .article-sources-meta{white-space:normal}
+  .article-body .article-sources-list a{flex-direction:column;align-items:flex-start;gap:7px;padding:12px 14px;font-size:14.5px}
+  .article-source-domain{white-space:normal}
   .article-related{margin-top:56px}
   .page-hero{padding:80px 0 40px}
   .page-body{padding-bottom:60px}

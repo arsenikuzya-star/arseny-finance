@@ -58,7 +58,7 @@ def build_cover(dm_chars):
 <text x="848" y="410" class="m" font-size="21" font-weight="800" fill="{ACCENT}" letter-spacing="1.4">2 · ДОСРОЧНОЕ ПОГАШЕНИЕ</text>
 <text x="848" y="450" class="m" font-size="30" font-weight="800" fill="{WHITE}">если резерв уже собран</text>
 <text x="848" y="486" class="m" font-size="23" font-weight="500" fill="{LIGHT}">в примере: взнос 200 000 ₽ через год</text>
-<text x="848" y="516" class="m" font-size="23" font-weight="500" fill="{LIGHT}">экономит 163 884 ₽ на процентах</text>
+<text x="848" y="516" class="m" font-size="23" font-weight="500" fill="{LIGHT}">экономит 168 788 ₽ на процентах</text>
 
 <rect x="820" y="548" width="684" height="112" rx="18" fill="#1c2028" stroke="#2e3440"/>
 <text x="848" y="584" class="m" font-size="21" font-weight="800" fill="{ACCENT}" letter-spacing="1.4">3 · ВКЛАД</text>
@@ -82,7 +82,7 @@ def build_cover(dm_chars):
     font_css = base.build_font_css(body, dm_chars)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="ctitle cdesc">
 <title id="ctitle">Подушка или досрочное погашение: что сначала</title>
-<desc id="cdesc">Обложка статьи. Порядок действий: сначала подушка безопасности на 3–6 месяцев обязательных расходов, затем досрочное погашение, если резерв уже собран, и вклад, если его доходность выше ставки по кредиту. В примере взнос 200 000 ₽ через год экономит 163 884 ₽ на процентах.</desc>
+<desc id="cdesc">Обложка статьи. Порядок действий: сначала подушка безопасности на 3–6 месяцев обязательных расходов, затем досрочное погашение, если резерв уже собран, и вклад, если его доходность выше ставки по кредиту. В примере взнос 200 000 ₽ через год экономит 168 788 ₽ на процентах.</desc>
 <style>{font_css}
 {base.BASE_CSS}</style>{defs}{body}
 </svg>
@@ -168,7 +168,7 @@ def build_figure(dm_chars):
 <text x="450" y="278" class="m" font-size="29" font-weight="800" fill="{WHITE}">погашение</text>
 <text x="450" y="314" class="m" font-size="19" font-weight="500" fill="{LIGHT}">сокращайте срок —</text>
 <text x="450" y="338" class="m" font-size="19" font-weight="500" fill="{LIGHT}">экономия больше</text>
-<text x="450" y="382" class="m" font-size="32" font-weight="800" fill="{WHITE}">163 884 ₽</text>
+<text x="450" y="382" class="m" font-size="32" font-weight="800" fill="{WHITE}">168 788 ₽</text>
 <text x="450" y="406" class="m" font-size="18" font-weight="500" fill="{LIGHT}">экономия в примере</text>
 
 <!-- шаг 3 -->
@@ -209,7 +209,7 @@ def build_figure(dm_chars):
     font_css = base.build_font_css(body, dm_chars)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="title desc">
 <title id="title">Подушка или досрочное погашение: порядок шагов</title>
-<desc id="desc">Схема: шаг 1 — подушка 3–6 месяцев обязательных расходов (при ипотеке и детях — от 6 месяцев). Шаг 2 — досрочное погашение, если резерв собран: в примере взнос 200 000 ₽ экономит 163 884 ₽. Шаг 3 — вклад, если доходность после налога выше ставки по кредиту: 149 001 ₽ за 48 месяцев. Сравнивайте доходность и ликвидность.</desc>
+<desc id="desc">Схема: шаг 1 — подушка 3–6 месяцев обязательных расходов (при ипотеке и детях — от 6 месяцев). Шаг 2 — досрочное погашение, если резерв собран: в примере взнос 200 000 ₽ экономит 168 788 ₽. Шаг 3 — вклад, если доходность после налога выше ставки по кредиту: 149 001 ₽ за 48 месяцев. Сравнивайте доходность и ликвидность.</desc>
 <style>{font_css}
 {base.BASE_CSS}</style>{defs}{body}
 </svg>
