@@ -47,6 +47,11 @@ if (filters.length && cards.length) {
         card.classList.remove('visible');
       }
     });
+    const status = document.getElementById('filter-status');
+    if (status) {
+      const shown = Array.from(cards).filter((card) => !card.classList.contains('hidden')).length;
+      status.textContent = 'Показано статей: ' + shown + ' из ' + cards.length;
+    }
   }));
 }
 
