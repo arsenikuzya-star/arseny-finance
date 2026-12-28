@@ -6,3 +6,5 @@ desktop.ini
 node_modules/
 .font-cache/
 __pycache__/
+# Ключи и токены API (Метрика, Вебмастер, Search Console) — не коммитить
+.secrets/
