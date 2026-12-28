@@ -221,13 +221,22 @@ a{color:inherit}
 .article-figure img{width:100%;height:auto;filter:contrast(1.02)}
 .article-figure figcaption{font:500 13.5px/1.55 var(--sans);color:#c9c6bf;padding:2px 0 0 14px;border-left:2px solid var(--accent);margin-top:12px;letter-spacing:.005em}
 .article-figure--wide{margin-left:-8%;margin-right:-8%}
-.article-table{width:100%;border-collapse:collapse;margin:38px 0;font-size:15px;line-height:1.5}
-.article-table th{font:700 11.5px var(--sans);text-transform:uppercase;letter-spacing:.09em;color:#c9c6bf;text-align:left;padding:12px 14px;border-bottom:1px solid #3a3a3a}
-.article-table td{padding:13px 14px;border-bottom:1px solid var(--line);color:#d0cdc6;vertical-align:top}
-.article-table td:first-child{color:var(--white)}
-.article-table tr:hover td{background:#101010}
-.table-scroll{overflow-x:auto;margin:38px 0}
-.table-scroll .article-table{margin:0;min-width:520px}
+/* ---------- data cards (instead of tables) ---------- */
+.data-cards{display:grid;gap:10px;margin:34px 0}
+.data-card{border:1px solid var(--line);background:var(--surface);padding:18px 20px}
+.data-card-title{font-size:17px;line-height:1.3;letter-spacing:-.02em;font-weight:600;color:var(--white);margin:0 0 12px}
+.data-card-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px 22px;margin:0}
+.data-card-fields>div{min-width:0}
+.data-card-fields dt{font:600 12px/1.35 var(--sans);letter-spacing:.01em;color:var(--muted-2);margin:0 0 3px}
+.data-card-fields dd{margin:0;font-size:15px;line-height:1.45;color:#dedbd4;font-weight:500;overflow-wrap:anywhere}
+.data-cards--myth .data-card-title{margin-bottom:7px}
+.data-cards--myth .data-card-answer{margin:0;font-size:15px;line-height:1.55;color:#c9c6bf}
+.data-cards--split{grid-template-columns:repeat(2,minmax(0,1fr))}
+.data-cards--split .data-card-title{margin-bottom:12px}
+.data-cards--split ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.data-cards--split li{position:relative;padding-left:16px;font-size:15px;line-height:1.45;color:#dedbd4}
+.data-cards--split li::before{content:"";position:absolute;left:0;top:.52em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.data-cards--split .data-card--muted li::before{background:#5f5d58}
 .checklist{list-style:none;padding:0;margin:0 0 26px}
 .checklist li{position:relative;padding-left:30px;margin-bottom:12px}
 .checklist li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-family:var(--mono);font-size:14px}
@@ -372,19 +381,14 @@ a{color:inherit}
   .page-hero{padding:80px 0 40px}
   .page-body{padding-bottom:60px}
   .ticker{margin-top:0}
-  .table-scroll{overflow-x:visible;margin:34px 0;border-radius:10px}
-  .table-scroll::-webkit-scrollbar{display:none}
-  .table-scroll{scrollbar-width:none}
-  .article-table{display:block;width:100%;min-width:0;margin:0;font-size:15px}
-  .table-scroll .article-table{min-width:0;margin:0}
-  .article-table thead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .article-table tbody{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  .article-table tr{display:grid;grid-template-columns:1fr;gap:8px 0;padding:18px 18px 16px;border-bottom:1px solid var(--line)}
-  .article-table tr:last-child{border-bottom:0}
-  .article-table td{display:block;width:100%;min-width:0;padding:6px 0;border-bottom:0;color:#d0cdc6;vertical-align:baseline;overflow-wrap:anywhere;word-break:break-word;white-space:normal}
-  .article-table td:first-child{display:block;color:var(--white);font-weight:600;font-size:16px;padding-bottom:2px}
-  .article-table td:nth-child(n+2){font-size:15px;color:var(--muted)}
-  .article-table td:nth-child(2)::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:middle}
+  .data-cards{gap:8px;margin:28px 0}
+  .data-card{padding:16px}
+  .data-card-title{font-size:16px;margin-bottom:10px}
+  .data-card-fields{grid-template-columns:1fr;gap:10px}
+  .data-card-fields dt{font-size:11.5px}
+  .data-card-fields dd{font-size:15px}
+  .data-cards--split{grid-template-columns:1fr}
+  .data-cards--myth .data-card-answer{font-size:15px}
 }
 @media(hover:none){
   .article-card:hover{transform:none;box-shadow:none;background:var(--surface);border-color:var(--line-soft)}
